@@ -1,6 +1,13 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29l
+- Instellingen → Rassen: per ras kies je "Geen lijnen", "Klein ras" of "Hoofdras".
+  - Hoofdras: 3 lijnen × 3 merries (9 fokmerries), 3 dekhengsten, 4 tegelijk drachtig, geen aparte vers-bloedplek.
+  - Klein ras: 3 lijnen × 1 merrie (3 fokmerries), 3 dekhengsten, 1 tegelijk drachtig.
+  - Geen lijnen: gewoon op SDG, zoals vroeger.
+  De getallen kun je daarna nog zelf aanpassen.
+
 ## Versie 2026-11-29k
 - Alles rond lijnen werkt nu alleen als je zelf bij een ras "Hoofdras" aanvinkt (⚙️ Instellingen → Rassen). Wie niet met lijnen werkt, merkt niets van de stam-regels, het maximum per lijn, lijnmakers, lijnhengsten en de regel voor niet-nuttige hengsten.
 - "Lage merries meteen weg" staat standaard alleen aan als je met lijnen werkt; je kunt het altijd zelf aan- of uitzetten.
