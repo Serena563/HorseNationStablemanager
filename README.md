@@ -1,6 +1,10 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29i
+- Lijnen: paarden die weggaan (⚠️/❌) staan weer in het stamboompje van hun stam, doorgestreept met "gaat weg". Ze tellen niet mee voor het raster en het rondje.
+- Stalplan: strengere regel voor nuttige hengsten. Een dekhengst blijft als hij bij minstens 2 van je fokmerries past, of (bij een hoofdras) de beste eigen hengst is die bij een hele stam past, zodat je rondje kan draaien. Anders kan hij de deur uit (na zijn laatste veulens).
+
 ## Versie 2026-11-29h
 - Opgeruimd: oude, niet meer gebruikte stukjes code en instellingen (oude broer/zus-sleutel, opvolger-teller, "Dekdienst in opleiding"-grens, "Wachten op laatste veulen"). Je merkt er niets van in het gebruik.
 - Vandaag: de uitleg bij "Dekdienst in opleiding" past nu bij de regel: eerst alleen voor je eigen merries, openzetten voor anderen pas met fokbonus.
