@@ -1,6 +1,26 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29h
+- Opgeruimd: oude, niet meer gebruikte stukjes code en instellingen (oude broer/zus-sleutel, opvolger-teller, "Dekdienst in opleiding"-grens, "Wachten op laatste veulen"). Je merkt er niets van in het gebruik.
+- Vandaag: de uitleg bij "Dekdienst in opleiding" past nu bij de regel: eerst alleen voor je eigen merries, openzetten voor anderen pas met fokbonus.
+
+## Versie 2026-11-29g
+- "Kladblok automatisch bijwerken" staat nu standaard uit. Zet het zelf aan bij ⚙️ Instellingen → Mijn stal.
+- Stalplan (alle rassen): een dekhengst die familie is van al je fokmerries van dat ras is niet nuttig voor je eigen stal en kan de deur uit (na zijn laatste veulens). Zijn plek komt vrij voor een hengst die wel bij je merries past. Preferent-hengsten blijven.
+- Lijnen: stammen volgen de moeders nu zo ver terug als ze bekend zijn (tot 12 generaties).
+
+## Versie 2026-11-29f: stalplan opgeruimd
+- Kladblok automatisch bijwerken (instelling, standaard aan): paarden die weg kunnen krijgen ⚠️, fokmerries die 🔥 mogen krijgen 🔥, dekhengsten met fokbonus ❤️, en alles met fokbonus dat je naar een weiland verhuist gaat in de fokdienst (🔥/❤️). ❌ laat de app altijd staan. Wat de app vandaag zelf heeft aangepast, staat bovenaan het Stalplan.
+- Een fokmerrie die vervangen wordt en niet meer gedekt hoeft te worden, staat in het Stalplan als "niet meer dekken" (oranje) of "kan weg" (rood). Kan weg zodra haar vervanger 🔥 heeft, of meteen als ze laag zit (instelling "Lage merries meteen weg"), ook als de vervanger al klaar is.
+- Stammen liggen vaster: de app kijkt 6 generaties terug langs de moeders (was 3), zodat een stam niet van naam verandert als er een paard weggaat. Kleuren horen vast bij een stam en zijn overal gelijk (Lijnen, raster, rondje, Stalplan).
+- Woorden: in de Lijnen-tab heet een groep paarden die familie zijn nu "familiegroep". "Lijn" betekent overal stam (moederlijn), net als bij de instelling Lijnen en het rondje.
+- Hoofdrassen: een dekhengst of jonge hengst die familie is van al je fokmerries telt niet als bruikbare dekhengst; een betere hengst mag zijn plek overnemen.
+- Instellingen "Lage merries meteen weg" en "Kladblok automatisch bijwerken" worden nu echt onthouden (eerder werkte uitzetten niet).
+
+## Versie 2026-11-29e
+- Stalplan: paarden die op ⚠️/❌ staan of weg gaan, krijgen nu ook het bolletje van de stam van hun moeder (bijv. Warvane, zoon van Violet). Eerder kregen ze ten onrechte het open rondje.
+
 ## Versie 2026-11-29d
 - Losse fokmerries (geen familie in je stal, zoals Brassella) krijgen een eigen stamkleur, in Lijnen én in het Stalplan.
 - Paarden zonder stam in je stal (zoals gekochte hengsten) krijgen een grijs open rondje ○.
