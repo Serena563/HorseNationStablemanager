@@ -1,6 +1,9 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29a
+- Stalplan: als een merrie in opleiding geen plek krijgt omdat haar stam al vertegenwoordigd is door een opvuller of door merries op de Preferent-route, zegt de app dat nu (in plaats van "haar stam heeft nog geen fokmerrie").
+
 ## Versie 2026-11-28a
 - Stalplan (hoofdrassen): "per vader maximaal één dochter of zoon" geldt nu per stam. Halfzussen van dezelfde vader in verschillende stammen (zoals Qvenhild en Ulyra, allebei van Xyrrak) mogen dus allebei blijven; dat past bij het rondje. Per moeder blijft het maximaal één.
 
