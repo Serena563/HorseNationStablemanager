@@ -1,6 +1,12 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29c
+- Plakken van je stallijst: paarden die nog in je Kladblok staan maar niet meer in de stallijst, staan nu in een blok "Niet meer in je stallijst". Per paard kies je Markt, Handelaar, Overleden, Anders of "Staat er nog". Weg betekent: uit je Kladblok, maar bewaard in je database. Heb je niet alle paarden gekopieerd (minder dan "Aantal paarden"), dan waarschuwt de app eerst.
+
+## Versie 2026-11-29b
+- Stalplan: elk paard heeft het gekleurde bolletje van zijn stam (dezelfde kleur als in Lijnen), zodat je meteen ziet wie bij welke lijn hoort. Paarden zonder stam (los) hebben geen bolletje.
+
 ## Versie 2026-11-29a
 - Stalplan: als een merrie in opleiding geen plek krijgt omdat haar stam al vertegenwoordigd is door een opvuller of door merries op de Preferent-route, zegt de app dat nu (in plaats van "haar stam heeft nog geen fokmerrie").
 
