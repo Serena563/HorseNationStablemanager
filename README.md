@@ -1,6 +1,15 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29k
+- Alles rond lijnen werkt nu alleen als je zelf bij een ras "Hoofdras" aanvinkt (⚙️ Instellingen → Rassen). Wie niet met lijnen werkt, merkt niets van de stam-regels, het maximum per lijn, lijnmakers, lijnhengsten en de regel voor niet-nuttige hengsten.
+- "Lage merries meteen weg" staat standaard alleen aan als je met lijnen werkt; je kunt het altijd zelf aan- of uitzetten.
+- Let op: heb je de Friezen, Tinkers of Belgen als hoofdras gebruikt, vink dan bij die rassen "Hoofdras" één keer aan.
+
+## Versie 2026-11-29j
+- Instellingen → Rassen (hoofdras): naast "Lijnen" nu ook "Merries per lijn". Samen bepalen ze je aantal fokmerries (lijnen × merries) en dekhengsten (1 per lijn). Een stam krijgt nooit meer fokmerries dan het maximum per lijn; de beste van de stam houden de plek, de rest valt onder de streep.
+- Hoofdrassen: de regel "per vader maximaal één dochter" is weg. Halfzussen van dezelfde vader mogen allemaal blijven (binnen het maximum per lijn); het rondje zorgt dat ze nooit met familie gedekt worden. Per moeder blijft het maximaal één dochter en één zoon.
+
 ## Versie 2026-11-29i
 - Lijnen: paarden die weggaan (⚠️/❌) staan weer in het stamboompje van hun stam, doorgestreept met "gaat weg". Ze tellen niet mee voor het raster en het rondje.
 - Stalplan: strengere regel voor nuttige hengsten. Een dekhengst blijft als hij bij minstens 2 van je fokmerries past, of (bij een hoofdras) de beste eigen hengst is die bij een hele stam past, zodat je rondje kan draaien. Anders kan hij de deur uit (na zijn laatste veulens).
