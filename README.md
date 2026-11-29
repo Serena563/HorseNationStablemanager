@@ -1,6 +1,10 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29m
+- Kladblok automatisch bijwerken: een ⚠️ die de app zelf heeft gezet, wordt weer teruggezet als het Stalplan het paard toch weer wil houden (bijv. Ulyra). Eerder bleef zo'n ⚠️ voor altijd staan, omdat het Stalplan het paard dan zelf ook als "gaat weg" zag. De app onthoudt welke status het paard had, en zet die terug.
+- Stamboom plakken: herkent nu ook dekhengsten waarbij de stalnaam áchter de naam vastzit (zoals ArendinaTipi = Tipi Arendina).
+
 ## Versie 2026-11-29l
 - Instellingen → Rassen: per ras kies je "Geen lijnen", "Klein ras" of "Hoofdras".
   - Hoofdras: 3 lijnen × 3 merries (9 fokmerries), 3 dekhengsten, 4 tegelijk drachtig, geen aparte vers-bloedplek.

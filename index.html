@@ -2763,16 +2763,19 @@ function hnRasStateAll(groups,ext){if(HN_RSC.g===groups&&HN_RSC.x===ext&&HN_RSC.
   var kn=L.map(function(h){return hnKnown(h,map,3)}),avgK=kn.reduce(function(a,b){return a+b},0)/(kn.length||1);
   out[k]={ras:R[k].ras,L:L,lines:lines,per:per,mares:mares,stal:stal,pairs:pairs,stuck:stuck,warn:mares.length>0&&(stuck.length>0),avgK:avgK,nStal:stal.length,nDb:db.length}});
  HN_RSC={g:groups,x:ext,v:out};return out}
-var HN_STC={g:null,x:null,v:null};function hnAutoStatus(groups,ext){var sp=hnSP();if(sp.autoStatus!==!0||!sp.hard)return null;var A=null;try{A=hnStalAdvice(groups,ext||[],!0)}catch(e){return null}if(!A||!A.hard)return null;var H=A.hard,P={},log=[],aw=Object.assign({},sp.autoWarn||{});
- var loc={};groups.forEach(function(g){g.subgroups.forEach(function(sg){sg.items.forEach(function(h){loc[h.id]=g.loc})})});
+var HN_STC={g:null,x:null,v:null};function hnAutoStatus(groups,ext){var sp=hnSP();if(sp.autoStatus!==!0||!sp.hard)return null;var aw=Object.assign({},sp.autoWarn||{}),real={},loc={};
+ groups.forEach(function(g){g.subgroups.forEach(function(sg){sg.items.forEach(function(h){real[h.id]=h.status||"none";loc[h.id]=g.loc})})});
+ Object.keys(aw).forEach(function(id){if(real[id]!=="warn")delete aw[id]});
+ var G2=groups.map(function(g){return Object.assign({},g,{subgroups:g.subgroups.map(function(sg){return Object.assign({},sg,{items:sg.items.map(function(h){return aw[h.id]?Object.assign({},h,{status:typeof aw[h.id]==="string"?aw[h.id]:"none"}):h})})})})});
+ var A=null;try{A=hnStalAdvice(G2,ext||[],!0)}catch(e){return null}if(!A||!A.hard)return null;var H=A.hard,P={},log=[];
  var heart={};Object.keys(H.R||{}).forEach(function(k){var X=H.R[k];(X.Hk||[]).concat(X.repl||[],X.fill||[]).forEach(function(h){if(h.gender==="H")heart[h.id]=1})});
- var sym={warn:"⚠️",fire:"🔥",heart:"❤️",none:"geen status"};
- (A.advice||[]).forEach(function(a){var h=a.h;if(!h||!h.id)return;var st=h.status||"none",want=null;if(st==="cross")return;
+ var sym={warn:"⚠️",fire:"🔥",heart:"❤️",none:"geen status",dekopl:"🎓"};
+ (A.advice||[]).forEach(function(a){var h=a.h;if(!h||!h.id||real[h.id]===void 0)return;var st=real[h.id],base=h.status||"none",want=null;if(st==="cross")return;
   var kz=(sp.keuze||{})[h.id],kv=kz&&typeof kz==="object"?kz.v:kz;
   if(a.verdict==="weg"||kv==="weg"){if(st!=="warn"&&!hnPrefOn(h))want="warn"}
-  else{var base=st==="warn"&&aw[h.id]?"none":st,w2=null;if(hnFok(h)){if(h.gender!=="H"&&(H.fireIds[h.id]!==void 0||loc[h.id]==="wei"))w2="fire";if(h.gender==="H"&&(heart[h.id]||loc[h.id]==="wei"))w2="heart"}
+  else{var w2=null;if(hnFok(h)){if(h.gender!=="H"&&(H.fireIds[h.id]!==void 0||loc[h.id]==="wei"))w2="fire";if(h.gender==="H"&&(heart[h.id]||loc[h.id]==="wei"))w2="heart"}
    if(w2&&(base==="none"||base==="dekopl"))want=w2;else if(base!==st)want=base}
-  if(want&&want!==st){P[h.id]={status:want};log.push(h.name+" "+sym[want]);if(want==="warn")aw[h.id]=1;else delete aw[h.id]}});
+  if(want&&want!==st){P[h.id]={status:want};log.push(h.name+" "+(sym[want]||want));if(want==="warn")aw[h.id]=st;else delete aw[h.id]}});
  return{P:P,aw:aw,log:log}}
 function hnApplyAuto(groups,ext,setGroups){var r=hnAutoStatus(groups,ext);if(!r)return;var sp=hnSP();if(JSON.stringify(r.aw)!==JSON.stringify(sp.autoWarn||{})||r.log.length)hnSPSave(Object.assign({autoWarn:r.aw},r.log.length?{autoLog:{date:hnToday(),t:(window.HN_AL=(window.HN_AL&&window.HN_AL.d===hnToday()?window.HN_AL:{d:hnToday(),t:((sp.autoLog&&sp.autoLog.date===hnToday()&&sp.autoLog.t)||[]).slice()}),window.HN_AL.t=window.HN_AL.t.concat(r.log).slice(-30),window.HN_AL.t)}}:{}));if(!Object.keys(r.P).length)return;setGroups(function(gs){return gs.map(function(g){return Object.assign({},g,{subgroups:g.subgroups.map(function(sg){return Object.assign({},sg,{items:sg.items.map(function(h){return r.P[h.id]?Object.assign({},h,r.P[h.id]):h})})})})})})}
 function hnHashC(k){var h=5381;for(var i=0;i<k.length;i++)h=((h<<5)+h+k.charCodeAt(i))|0;return Math.abs(h)}
@@ -4424,7 +4427,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-11-29l";
+var HN_VERSION="2026-11-29m";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};
@@ -4477,16 +4480,16 @@ function hnParseStal(text){var lines=text.replace(/\r/g,"").split("\n"),out=[];
   if(!t||HN_PSYM[t]||t==="\u2013")continue;if(/^\uD83C\uDFF7|Stalnaam & Initialen/.test(t))break;grp=t}
  out.forEach(function(r){if(r.group===void 0)r.group=""});
  var im=text.match(/Initialen:\s*([^\n(]+?)\s*\((achtervoegsel|voorvoegsel)\)/i);var tm=text.match(/Aantal paarden\s+(\d+)\s+paarden/i);return out.length?{type:"stal",rows:out,init:im?im[1].trim():"",side:im?im[2].toLowerCase():"",total:tm?+tm[1]:null}:null}
-function hnPlanTree(P,all,overwrite){var byHid={},byName={};var put=function(k,h){if(k&&(!byName[k]||h.inStal&&!byName[k].inStal))byName[k]=h};all.forEach(function(h){if(h.hnid)byHid[String(h.hnid)]=h;put(Se(h.name),h);put("ns:"+hnNS(h.name),h);if(h.stalnaam){put(Se(h.stalnaam+" "+h.name),h);put(Se(h.name+" "+h.stalnaam),h);put("ns:"+hnNS(h.stalnaam+h.name),h)}});
+function hnPlanTree(P,all,overwrite){var byHid={},byName={};var put=function(k,h){if(k&&(!byName[k]||h.inStal&&!byName[k].inStal))byName[k]=h};all.forEach(function(h){if(h.hnid)byHid[String(h.hnid)]=h;put(Se(h.name),h);put("ns:"+hnNS(h.name),h);if(h.stalnaam){put(Se(h.stalnaam+" "+h.name),h);put(Se(h.name+" "+h.stalnaam),h);put("ns:"+hnNS(h.stalnaam+h.name),h);put("ns:"+hnNS(h.name+h.stalnaam),h)}});
  var look=function(n){return byName[Se(n.name)]||(n.stalnaam?byName[Se(n.stalnaam+" "+n.name)]||byName[Se(n.name+" "+n.stalnaam)]:null)||null};
  var seen={},uniq=[];P.nodes.forEach(function(n){var k=n.hid||("n:"+Se(n.name));if(seen[k]){var o=seen[k];if(!o.sire&&n.sire)o.sire=n.sire;if(!o.dam&&n.dam)o.dam=n.dam;return}seen[k]=n;uniq.push(n)});
- uniq.forEach(function(n){n.ex=(n.hid&&byHid[n.hid])||(function(){var ks=[Se(n.name)];if(n.stalnaam){ks.push(Se(n.stalnaam+" "+n.name),Se(n.name+" "+n.stalnaam),"ns:"+hnNS(n.stalnaam+n.name))}var c=all.filter(function(h){if(!h.name)return!1;var hk=[Se(h.name),"ns:"+hnNS(h.name)];if(h.stalnaam){hk.push(Se(h.stalnaam+" "+h.name),Se(h.name+" "+h.stalnaam),"ns:"+hnNS(h.stalnaam+h.name))}return hk.some(function(k){return ks.indexOf(k)>=0})}).filter(function(h){return!(n.hid&&h.hnid&&String(h.hnid)!==String(n.hid))}).filter(function(h){var bad=function(f,pn){return!!(pn&&h[f]&&Se(h[f])!==Se(pn.name)&&!(pn.stalnaam&&(Se(h[f])===Se(pn.stalnaam+" "+pn.name)||Se(h[f])===Se(pn.name+" "+pn.stalnaam))))};return!(bad("sireName",n.sire)||bad("damName",n.dam))});var g=c.filter(function(h){return h.gender===n.gender});return g.find(function(h){return h.inStal})||g[0]||c.find(function(h){return h.inStal})||c[0]||null})();n.tname=n.ex?n.ex.name:n.name});
+ uniq.forEach(function(n){n.ex=(n.hid&&byHid[n.hid])||(function(){var ks=[Se(n.name)];if(n.stalnaam){ks.push(Se(n.stalnaam+" "+n.name),Se(n.name+" "+n.stalnaam),"ns:"+hnNS(n.stalnaam+n.name),"ns:"+hnNS(n.name+n.stalnaam))}var c=all.filter(function(h){if(!h.name)return!1;var hk=[Se(h.name),"ns:"+hnNS(h.name)];if(h.stalnaam){hk.push(Se(h.stalnaam+" "+h.name),Se(h.name+" "+h.stalnaam),"ns:"+hnNS(h.stalnaam+h.name),"ns:"+hnNS(h.name+h.stalnaam))}return hk.some(function(k){return ks.indexOf(k)>=0})}).filter(function(h){return!(n.hid&&h.hnid&&String(h.hnid)!==String(n.hid))}).filter(function(h){var bad=function(f,pn){return!!(pn&&h[f]&&Se(h[f])!==Se(pn.name)&&!(pn.stalnaam&&(Se(h[f])===Se(pn.stalnaam+" "+pn.name)||Se(h[f])===Se(pn.name+" "+pn.stalnaam))))};return!(bad("sireName",n.sire)||bad("damName",n.dam))});var g=c.filter(function(h){return h.gender===n.gender});return g.find(function(h){return h.inStal})||g[0]||c.find(function(h){return h.inStal})||c[0]||null})();n.tname=n.ex?n.ex.name:n.name});
  var DL=[];P.nodes.forEach(function(n){if(DL.indexOf(n.ind)<0)DL.push(n.ind)});DL.sort(function(a,b){return a-b});var maxD=DL.length-1,pedOf=function(n){if(P.partial||!P.root||maxD<1)return"";var dp=DL.indexOf(n.ind);if(dp<0||dp>=maxD)return"";if(!n.sire&&!n.dam)return"stamboomloos";if(!n.sire||!n.dam)return"bijna";return""};
  var res=[];uniq.forEach(function(n){var PG=pedOf(n);var sn=n.sire?(seen[n.sire.hid||"n:"+Se(n.sire.name)]||n.sire).tname:"",dn=n.dam?(seen[n.dam.hid||"n:"+Se(n.dam.name)]||n.dam).tname:"";
   var sh=n.sire&&n.sire.hid||"",dh=n.dam&&n.dam.hid||"";
   if(!n.ex){res.push({n:n,isNew:!0,data:{id:M(),kind:"horse",name:n.name,gender:n.gender,ras:n.ras,stal:"",sireName:sn,damName:dn,sireHnid:sh,damHnid:dh,sdg:hnSdgStr(n.S,n.D,n.G),sdgS:n.S!==null?String(n.S):"",sdgD:n.D!==null?String(n.D):"",sdgG:n.G!==null?String(n.G):"",note:"",predicaat:n.pred,geboortedatum:"",leeftijd:"",leeftijdDatum:"",niveaus:{dres:0,spr:0,rei:0,tra:0,wp:0},hnid:n.hid||"",stalnaam:n.stalnaam||"",pedigree:PG||"none"}});return}
   var h=n.ex,patch={},chg=[],diff=[];
-  if(n.hid&&!h.hnid)patch.hnid=n.hid;if(sh&&String(h.sireHnid||"")!==String(sh))patch.sireHnid=sh;if(dh&&String(h.damHnid||"")!==String(dh))patch.damHnid=dh;if(n.stalnaam&&!h.stalnaam&&hnNS(h.name)!==hnNS(n.stalnaam+n.name)){patch.stalnaam=n.stalnaam;chg.push("stalnaam "+n.stalnaam)}
+  if(n.hid&&!h.hnid)patch.hnid=n.hid;if(sh&&String(h.sireHnid||"")!==String(sh))patch.sireHnid=sh;if(dh&&String(h.damHnid||"")!==String(dh))patch.damHnid=dh;if(n.stalnaam&&!h.stalnaam&&hnNS(h.name)!==hnNS(n.stalnaam+n.name)&&hnNS(h.name)!==hnNS(n.name+n.stalnaam)){patch.stalnaam=n.stalnaam;chg.push("stalnaam "+n.stalnaam)}
   var par=function(f,v,lab){if(!v)return;if(!h[f]){patch[f]=v;chg.push(lab+" "+v)}else if(Se(h[f])!==Se(v)&&!(n[f==="sireName"?"sire":"dam"]&&n[f==="sireName"?"sire":"dam"].ex&&Se(h[f])===Se(xt(n[f==="sireName"?"sire":"dam"].ex)))){diff.push(lab+": app "+h[f]+", spel "+v);if(overwrite)patch[f]=v}};
   par("sireName",sn,"vader");par("damName",dn,"moeder");
   if(n.pred&&hnRank(n.pred)>hnRank(h.predicaat)){patch.predicaat=n.pred;chg.push("predicaat "+HN_PRED[hnRank(n.pred)].name)}
