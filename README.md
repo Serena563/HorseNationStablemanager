@@ -1,6 +1,10 @@
 # Horse Nation Stalmanagement
 
 
+## Versie 2026-11-29d
+- Losse fokmerries (geen familie in je stal, zoals Brassella) krijgen een eigen stamkleur, in Lijnen én in het Stalplan.
+- Paarden zonder stam in je stal (zoals gekochte hengsten) krijgen een grijs open rondje ○.
+
 ## Versie 2026-11-29c
 - Plakken van je stallijst: paarden die nog in je Kladblok staan maar niet meer in de stallijst, staan nu in een blok "Niet meer in je stallijst". Per paard kies je Markt, Handelaar, Overleden, Anders of "Staat er nog". Weg betekent: uit je Kladblok, maar bewaard in je database. Heb je niet alle paarden gekopieerd (minder dan "Aantal paarden"), dan waarschuwt de app eerst.
 
