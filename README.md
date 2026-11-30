@@ -1,6 +1,22 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-11-30b
+**Alleen als je met harde regels én stammen werkt** (een ras op Klein ras of Hoofdras). Voor wie zonder stammen werkt, blijft dit zoals het was.
+- **Altijd de echte reden:** staat een paard op ⚠️, dan laat het Stalplan nu de echte reden zien (bijvoorbeeld "niet nuttig voor je eigen stal") in plaats van "Staat op ⚠️". Zou het plan het paard eigenlijk houden, dan staat dat er ook.
+- **Eén knop:** "Kan weg" zet het paard op ⚠️ in je Kladblok, "Houden" haalt het ⚠️ weer weg en zet de oude status terug. Er is geen Twijfel-knop meer.
+- **Eén vertreklijst:** in het Stalplan staan de vertrekkers nu in één lijst, "Gaat weg", met "Kan nu weg" en "Na het veulen". In de blokken per ras staat alleen het aantal.
+- **Minder verkooptekst:** geen berekening "eerst trainen tot fokbonus" meer bij rassen met stammen, en geen "houden tot dan kan lonen" bij paarden die weggaan. "Liever de Paardenmarkt" alleen als een paard echt bij je top zit.
+
+**Voor iedereen**
+- Is het advies veranderd sinds je eigen keuze, dan zie je nu 🔔 in plaats van ⚠️. ⚠️ betekent alleen nog "gaat weg".
+- Met harde regels klopt de Uitleg van het Stalplan nu met hoe de app echt rekent.
+- De zin "Plan: … veulenplekken in de stal" staat er niet meer als je met weilanden werkt.
+- Bij drachtig in het Stalplan staat erbij hoeveel merries buiten de rondes drachtig zijn (Preferent).
+- De knop "Status bijwerken" verdwijnt als Kladblok automatisch bijwerken aan staat; dat doet hetzelfde.
+- Trainingspad staat nu onder Trainen.
+- In Plakken staat de Paardenmarkt nu ook in het lijstje pagina's die je kunt plakken.
+
 ## Versie 2026-11-30a
 - **Instellingen, rassen:** zet je een ras op Klein ras of Hoofdras en daarna terug op Geen stammen, dan krijg je je oude getallen (merries, hengsten, drachtig) weer terug.
 - **Preferent:** onderaan het tabblad Preferent staat nu ingeklapt het Preferent-traject: alle paarden met 30+ SDG, met per paard hoeveel eisen het al haalt.
