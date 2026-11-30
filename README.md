@@ -1,5 +1,35 @@
-# Horse Nation Stalmanagement
+# Horse Nation Stalmanager
 
+
+## Versie 2026-11-30a
+- **Instellingen, rassen:** zet je een ras op Klein ras of Hoofdras en daarna terug op Geen stammen, dan krijg je je oude getallen (merries, hengsten, drachtig) weer terug.
+- **Preferent:** onderaan het tabblad Preferent staat nu ingeklapt het Preferent-traject: alle paarden met 30+ SDG, met per paard hoeveel eisen het al haalt.
+- **Stamboom:** de aanwijzing zegt nu "Kies een paard uit de lijst" (op de telefoon staat de lijst niet links).
+- **Handleiding:** er staat nu dat de app helemaal door een speler is gemaakt met openbare informatie van de site, en dat de makers van het spel er niets mee te maken hebben.
+
+## Versie 2026-11-29o
+Grote opruimronde.
+- **Naam:** de app heet overal Stalmanager (tabblad, zijbalk, icoon op je telefoon, back-upbestand, handleiding). Het Dropbox-bestand houdt zijn oude naam, zodat je gegevens blijven synchroniseren.
+- **Fout opgelost:** linksboven stond op elke pagina een restje tekst (een paardje met `">`).
+- **Fout opgelost:** klik je in het Stalplan op een paard, dan opent nu de nieuwe paardkaart rechts, en niet meer de oude bewerkweergave.
+- **Instellingen op elke pagina:** op de telefoon staat het tandwiel nu op elke pagina, ook als er een menu-knop naast staat.
+- **Stalplan:**
+  - Bovenaan staan stal, wei, PowerHouse en opleiding nu kort in één blok, met een link naar Weiland-indeling.
+  - Het lijstje "automatisch bijgewerkt" is ingeklapt en toont per paard alleen de laatste verandering.
+  - De melding over drachtig rekent nu per ras, net als de Dekplanner. Wie met weilanden werkt, ziet "Veulenplekken" niet meer in Instellingen (het werd daar niet gebruikt).
+  - Het Stalplan wordt onthouden tot er iets verandert, dus terugkeren naar de pagina gaat veel sneller.
+- **Fokken:**
+  - Het tabblad Familie zit nu in Stamboom, onder "Familie zoeken".
+  - Het tabblad Lijnen heet nu Stammen. Overal in de app heet een groep merries uit dezelfde moederlijn nu een **stam**: "Fokken met stammen", "Stammen", "Merries per stam".
+  - In Predicaten staat het Preferent-traject als verwijzing naar het tabblad Preferent (als je dat tabblad gebruikt).
+  - Op de telefoon zie je bij Dracht alle tabjes (ze lopen door op een tweede regel).
+- **Kleiner:** predicaat-labels (Ster, Keur, Elite) zijn beter leesbaar op tablet en computer. "Wie rijdt mee in de Teams" staat alleen nog in het tabblad Teams. Een paar oude, ongebruikte onderdelen zijn weggehaald.
+
+## Versie 2026-11-29n
+- Instellingen opgeruimd:
+  - "Stamboom telt mee" staat er alleen nog als je zonder harde regels werkt; met harde regels deed het niets.
+  - De keuzelijst "Hoofdras" heet nu "Ras bovenaan": die bepaalt alleen welk ras als eerste in je lijsten staat. Op "Automatisch" kiest hij je grootste ras met lijnen (Hoofdras); daarna komen je andere rassen met lijnen, dan de rest.
+  - Per ras staat de keuze Geen lijnen / Klein ras / Hoofdras nu bovenaan. Bij een ras met lijnen stel je alleen nog Lijnen, Merries per lijn en Max. drachtig in; Fokmerries en Dekhengsten rekent de app daar zelf uit. Vers bloed (beschermd) zie je bij een ras met lijnen alleen als je het al had ingevuld.
 
 ## Versie 2026-11-29m
 - Kladblok automatisch bijwerken: een ⚠️ die de app zelf heeft gezet, wordt weer teruggezet als het Stalplan het paard toch weer wil houden (bijv. Ulyra). Eerder bleef zo'n ⚠️ voor altijd staan, omdat het Stalplan het paard dan zelf ook als "gaat weg" zag. De app onthoudt welke status het paard had, en zet die terug.
