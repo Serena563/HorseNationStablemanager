@@ -2371,7 +2371,7 @@ body.nav-hide .hn-navwrap{transform:translateY(-110%)}
 .gone-acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.gone-acts .fok-btn{font-size:12px;padding:3px 8px}
 .hr-dot-o{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #888780;box-sizing:border-box;margin:0 4px 0 2px;flex:none;vertical-align:0}
 .lf-wegrow .wl-nm{opacity:.55;text-decoration:line-through}.lf-weg{color:#A32D2D}
-.hn-mh-btns{display:flex;gap:8px;flex:none}.sp-wegh{margin:10px 0 4px;font-size:15px}.sp-occ1{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.sp-occ1 .linkbtn{font-size:14px}.ras-soort{margin-top:6px}.ras-soort .fok-btn{margin:2px 4px 2px 0}
+.hn-mh-btns{display:flex;gap:8px;flex:none}.hr-wegline{margin:6px 0 2px;color:var(--muted,#7a6f63);font-size:14px}.hr-wegline .linkbtn{font-size:14px}.sp-wegh{margin:10px 0 4px;font-size:15px}.sp-occ1{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.sp-occ1 .linkbtn{font-size:14px}.ras-soort{margin-top:6px}.ras-soort .fok-btn{margin:2px 4px 2px 0}
 </style>
 </head>
 <body>
@@ -3992,7 +3992,7 @@ function HnHardBlock(props){var A=props.A,HD=A.hard,sp=A.sp;if(!HD)return null;v
      X.fill.length?row("Opvullers",0,null,X.fill.map(function(h){return chip(h,"fill","→ lege plek "+(h.gender==="H"?"dekhengst":"fokmerrie"))})):null,
      X.repl.length?row("Vervangers",0,null,X.repl.map(function(h){return chip(h,"repl","→ "+h._replTarget)})):null,X.Lh&&X.Lh.length?row("Lijnhengst",0,null,X.Lh.map(function(h){return chip(h,"fill","\uD83E\uDDEC voor "+h._lijnFor.length+" merrie"+(h._lijnFor.length===1?"":"s"))})):null,
      X.Pk.length||X.prefP.length?row("Voor Preferent",0,null,X.prefP.map(function(h){return chip(h,"keep","\uD83C\uDFC6 "+X.PI[h.id].elite+"/3")}).concat(X.Pk.map(function(h){return chip(h,"keep",h._prefVia?"\uD83C\uDFC6 "+h._prefVia.name+" \u2192 Ster":"\uD83C\uDFC6 "+h._prefOf.name+" \u2192 Elite")}))):null,
-     under.length&&!hnLU(sp)?row("Onder de streep",0,null,under.map(function(h){return chip(h,"weg")})):null,(function(){var P=A.byCat("ph",r);return P.length?row("PowerHouse (niet in de fokdienst)",0,null,P.map(function(h){return chip(h,"")})):null})(),
+     under.length&&!hnLU(sp)?row("Onder de streep",0,null,under.map(function(h){return chip(h,"weg")})):null,under.length&&hnLU(sp)?HnE("div",{className:"hr-wegline"},HnE("b",null,"Gaat weg: "),under.map(function(h,i){var TDx=hnToday(),pr=hnPreg(h,TDx),bd=pr&&h.bevallingsdatum?String(h.bevallingsdatum).slice(8,10)+"-"+String(h.bevallingsdatum).slice(5,7):"";return HnE(z.Fragment,{key:h.id},i?", ":null,HnE("button",{type:"button",className:"linkbtn",onClick:function(){hnKbGo(h.id)}},h.name),pr?" \uD83E\uDD30"+(bd?" (na "+bd+")":""):null)})):null,(function(){var P=A.byCat("ph",r);return P.length?row("PowerHouse (niet in de fokdienst)",0,null,P.map(function(h){return chip(h,"")})):null})(),
      HnE("div",{className:"hr-dek"},HnE("div",{className:"hr-dek-h"},HnE("b",null,"💞 Dekken"),HnE("span",{className:"pc-det"}," max. "+X.d+" tegelijk drachtig")),
       HnE("div",{className:"hr-groups"},X.groups.map(function(g,i){var S=X.GS[i]||{bl:[]},on=i===X.go,lab=on?" · nu dekken":S.allPreg?" · drachtig"+(S.due?" tot "+hnFmtDate(S.due).slice(0,5):""):i===X.cur?" · volgende":"";
        return HnE("div",{key:i,className:"hr-grp"+(on||i===X.cur&&X.go<0?" cur":"")},HnE("div",{className:"hr-grp-h"},"Groep "+L[i]+lab),HnE("div",{className:"hr-chips"},g.map(function(h){var bb=S.bl.find(function(x){return x.h===h});return chip(h,on?"go":"",h._subFor?"↻ "+h._subFor.name:bb&&bb.w.k!=="preg"?"⏳":null)})),
@@ -4447,7 +4447,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-11-30b";
+var HN_VERSION="2026-12-01a";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};

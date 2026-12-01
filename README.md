@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-01a
+- Stalplan (alleen als je met stammen werkt): in elk ras-blok staat weer één korte regel "Gaat weg: …" met de namen van de vertrekkers. Drachtige merries krijgen 🤰 met de datum waarna ze weg kunnen. Tik op een naam om het paard te openen. Zo zie je meteen wie er bij "x weg" en bij het aantal drachtig meetelt.
+
 ## Versie 2026-11-30b
 **Alleen als je met harde regels én stammen werkt** (een ras op Klein ras of Hoofdras). Voor wie zonder stammen werkt, blijft dit zoals het was.
 - **Altijd de echte reden:** staat een paard op ⚠️, dan laat het Stalplan nu de echte reden zien (bijvoorbeeld "niet nuttig voor je eigen stal") in plaats van "Staat op ⚠️". Zou het plan het paard eigenlijk houden, dan staat dat er ook.
