@@ -4066,7 +4066,7 @@ function hnHard(act,sp,rassen,map,LIM,own){var TD=hnToday(),by={},R={};LIM=LIM||
   var d=Math.max(1,+T.d||1),ng=Math.max(1,Math.ceil(G.length/d)),groups=[];for(var g=0;g<ng;g++)groups.push([]);
   var MG=(sp.dekGrp||{})[k]||{},mOf=function(h){var v=MG[h.id];if(v==null&&h._subFor)v=MG[h._subFor.id];v=v==null?-1:+v;return v>=0&&v<ng?v:-1};
   G.forEach(function(h){var v=mOf(h);if(v>=0&&groups[v].length<d){groups[v].push(h);h._grpMan=1}else delete h._grpMan});
-  G.forEach(function(h,i){if(h._grpMan)return;var a=i%ng;if(groups[a].length<d){groups[a].push(h);return}var bi=-1;for(var q=0;q<ng;q++){if(groups[q].length>=d)continue;if(bi<0||groups[q].length<groups[bi].length)bi=q}if(bi<0)bi=a;groups[bi].push(h)});
+  G.forEach(function(h,i){if(h._grpMan)return;if(HOOFD&&ng>1){var sk=stOf(h),bq=-1,bs=null;for(var q=0;q<ng;q++){if(groups[q].length>=d)continue;var sc=[groups[q].filter(function(x){return stOf(x)===sk}).length,groups[q].length,q];if(!bs||sc[0]<bs[0]||sc[0]===bs[0]&&(sc[1]<bs[1]||sc[1]===bs[1]&&sc[2]<bs[2])){bs=sc;bq=q}}if(bq>=0){groups[bq].push(h);return}}var a=i%ng;if(groups[a].length<d){groups[a].push(h);return}var bi=-1;for(var q=0;q<ng;q++){if(groups[q].length>=d)continue;if(bi<0||groups[q].length<groups[bi].length)bi=q}if(bi<0)bi=a;groups[bi].push(h)});
   var why=function(h){if(hnPreg(h,TD))return{k:"preg",t:"drachtig"+(h.bevallingsdatum?" tot "+hnFmtDate(h.bevallingsdatum).slice(0,5):""),d:h.bevallingsdatum||"9999"};
    if(h.gedekt||h.echoPositief)return{k:"oud",t:h.bevallingsdatum?"bevalling was "+hnFmtDate(h.bevallingsdatum).slice(0,5)+": haal Gedekt weg":"staat op gedekt zonder bevallingsdatum"};
    var rt=hnRustTot(h);if(rt)return{k:"rust",t:"rust na bevalling tot "+hnRustTxt(rt)};
@@ -4712,7 +4712,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-02d";
+var HN_VERSION="2026-12-02e";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};

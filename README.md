@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-02e
+- **Dekgroepen per stam** (alleen als je met stammen werkt): de app verdeelt de fokmerries zo over de dekgroepen dat elke groep zoveel mogelijk één merrie uit elke stam heeft. Zo krijgt elke stam bij elke beurt een veulen. Merries die je zelf in een groep hebt gezet, blijven daar staan.
+
 ## Versie 2026-12-02d
 - **Stalplan op de telefoon:** een paard met een lange naam (zoals Chamaecyparis) duwde het Stalplan zijwaarts uit beeld. De groepen bij Dekken staan op de telefoon nu onder elkaar, zodat alles past. Op de computer verandert niets.
 
