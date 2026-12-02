@@ -1,6 +1,20 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-01b
+**Nieuwe, rustigere opbouw op de computer.** Op de telefoon blijft alles zoals het was. Er is geen informatie weggehaald: wat dubbel stond, staat nu op één plek, en de details zie je met een klik.
+- **Paardkaart:** vier tabjes: Paard, Plan, Fokken en Training. Status, Daarnaast, Wanneer weg, Wacht nog op, Te koop via, Trainingspad en Snel invullen zijn keuzemenu's. Bij de fokbonus kies je Stap, Draf en Galop met drie knoppen. Opfokken of weg? kun je uitzetten bij Instellingen → Functies.
+- **Kladblok:** rustigere regels zonder gekleurde achtergrond. Ras en filter kies je met keuzemenu's.
+- **Vandaag:** vier blokjes (Stal, Wei, Drachtig, Kan weg) en daaronder altijd "Te doen": één regel per melding, open te klikken.
+- **Stalplan:** bovenaan blokjes voor stal, wei, PowerHouse en opleiding. Dekken per ras is één regel die je openklikt. Gaat weg is één regel per paard, met Houden en Kan weg erachter.
+- **Dracht:** drie tabjes: Drachtig, Dekken en Mijn hengsten. Onder Dekken kies je met "Bekijk" de Dekplanner, je Dekhengsten, Binnen of buiten? of Op weg naar 30. De Dekplanner is rustiger: de bevallingsdatum staat één keer bovenaan.
+- **Fokken:** in de Stamboom staan de knoppen bovenaan op één rij. Bij Predicaten staan de paarden die bijna klaar zijn bij elkaar, per eis die ze nog missen. Bij Namen kies je ras en thema met keuzemenu's. Stammen staat nu voor Namen.
+- **Trainingspad:** één regel per paard in een tabel; klik voor de hele route.
+- **Weiland-indeling:** de bevallingen staan per dag. **Plakken:** bij elke pagina zie je meteen waar je hem vindt en hoe vaak je hem plakt.
+- **Instellingen:** links een menu met de onderdelen, rechts één onderdeel tegelijk.
+- **Menu:** Trainen staat nu onder Stal.
+- **Opgelost:** het knopje "Per ras" bij Gaat weg was onleesbaar; bij Dekhengsten in het Stalplan vielen het getal en "geen" over elkaar.
+
 ## Versie 2026-12-01a
 - Stalplan (alleen als je met stammen werkt): in elk ras-blok staat weer één korte regel "Gaat weg: …" met de namen van de vertrekkers. Drachtige merries krijgen 🤰 met de datum waarna ze weg kunnen. Tik op een naam om het paard te openen. Zo zie je meteen wie er bij "x weg" en bij het aantal drachtig meetelt.
 
