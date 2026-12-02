@@ -1,6 +1,17 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-02b
+- **Stalplan, reden bij een vervangen merrie:** gaat een merrie weg omdat een betere haar plek overneemt, dan staat nu bovenaan "Wordt vervangen door …", en niet meer haar plaats in de ranglijst. Dat las alsof ze bleef.
+
+## Versie 2026-12-02a
+**Alleen als je met stammen werkt** (een ras op Klein ras of Hoofdras). Voor wie zonder stammen werkt, blijft het Stalplan zoals het was.
+- **Preferent-paarden in de stammen:** de merrie die zelf op de Preferent-route zit, telt nu mee als een van de plekken van haar stam en voor het aantal fokmerries van het ras. Ze kan nooit weg.
+- De dochters die nog nodig zijn voor die route, staan er tijdelijk extra bij. Ze nemen geen plek in en duwen niemand weg. Is hun taak klaar, dan doen ze gewoon mee om de plekken.
+- **Hooguit 2 dochters van dezelfde moeder** als vaste fokmerrie in één stam, zodat er altijd plek blijft voor een andere tak.
+- Preferent-paarden blijven buiten de rondes dekken: ze houden niemand tegen bij het maximum drachtig.
+- In het Stalplan staat de Preferent-stammerrie nu bij de Fokmerries van haar ras, met 🏆 erbij.
+
 ## Versie 2026-12-01b
 **Nieuwe, rustigere opbouw op de computer.** Op de telefoon blijft alles zoals het was. Er is geen informatie weggehaald: wat dubbel stond, staat nu op één plek, en de details zie je met een klik.
 - **Paardkaart:** vier tabjes: Paard, Plan, Fokken en Training. Status, Daarnaast, Wanneer weg, Wacht nog op, Te koop via, Trainingspad en Snel invullen zijn keuzemenu's. Bij de fokbonus kies je Stap, Draf en Galop met drie knoppen. Opfokken of weg? kun je uitzetten bij Instellingen → Functies.
