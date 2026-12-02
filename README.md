@@ -1,16 +1,25 @@
 # Horse Nation Stalmanager
 
 
-## Versie 2026-12-02b
-- **Stalplan, reden bij een vervangen merrie:** gaat een merrie weg omdat een betere haar plek overneemt, dan staat nu bovenaan "Wordt vervangen door …", en niet meer haar plaats in de ranglijst. Dat las alsof ze bleef.
+## Versie 2026-12-02d
+- **Stalplan op de telefoon:** een paard met een lange naam (zoals Chamaecyparis) duwde het Stalplan zijwaarts uit beeld. De groepen bij Dekken staan op de telefoon nu onder elkaar, zodat alles past. Op de computer verandert niets.
 
-## Versie 2026-12-02a
-**Alleen als je met stammen werkt** (een ras op Klein ras of Hoofdras). Voor wie zonder stammen werkt, blijft het Stalplan zoals het was.
-- **Preferent-paarden in de stammen:** de merrie die zelf op de Preferent-route zit, telt nu mee als een van de plekken van haar stam en voor het aantal fokmerries van het ras. Ze kan nooit weg.
+## Versie 2026-12-02c
+Deze versie voegt twee versies samen die tegelijk gemaakt waren: de tekens per lijn (2026-12-02a hieronder) en de aanpassingen voor Preferent in de stammen. Alles zit er nu in één versie in.
+- **Preferent-paarden in de stammen** (alleen als je met stammen werkt, een ras op Klein ras of Hoofdras; zonder stammen blijft het Stalplan zoals het was): de merrie die zelf op de Preferent-route zit, telt mee als een van de plekken van haar stam en voor het aantal fokmerries van het ras. Ze kan nooit weg.
 - De dochters die nog nodig zijn voor die route, staan er tijdelijk extra bij. Ze nemen geen plek in en duwen niemand weg. Is hun taak klaar, dan doen ze gewoon mee om de plekken.
 - **Hooguit 2 dochters van dezelfde moeder** als vaste fokmerrie in één stam, zodat er altijd plek blijft voor een andere tak.
 - Preferent-paarden blijven buiten de rondes dekken: ze houden niemand tegen bij het maximum drachtig.
-- In het Stalplan staat de Preferent-stammerrie nu bij de Fokmerries van haar ras, met 🏆 erbij.
+- In het Stalplan staat de Preferent-stammerrie bij de Fokmerries van haar ras, met 🏆 erbij.
+- **Reden bij een vervangen merrie:** gaat een merrie weg omdat een betere haar plek overneemt, dan staat bovenaan "Wordt vervangen door …", en niet meer haar plaats in de ranglijst.
+
+## Versie 2026-12-02a
+- **Teken per lijn:** elke stam kan een eigen teken (emoji) krijgen, bijvoorbeeld 🛡️ voor Viking. Het teken staat achter de naam van elk paard uit die stam, overal in de app: Kladblok, paardkaart, Dracht, Dekplanner, Lijnen en meer. Veulens krijgen het vanzelf via hun moeder. Ga met je muis op het teken staan om te zien welke lijn het is.
+- Je zet het teken op de Lijnen-pagina: klik een stam open, naast "Naam van deze stam" staat het vakje "Teken". Staat er L1, L2 of L3 in de lijnnaam, dan krijgt de stam vanzelf het standaardteken van dat ras. Een eigen teken typen kan altijd; leeg maken = terug naar het standaardteken.
+- **Legenda:** bovenaan de Lijnen-pagina en in het Kladblok onder "Legenda & kleuren" staat de legenda met per ras welk teken bij welke lijn en stam hoort.
+- **Namen volgen de stam:** bij een nieuw veulen kiest de app de namenlijst die bij de lijnnaam van de stam van de moeder past, en bij een hengst- of merrieveulen de hengsten- of merrielijst. In de keuzelijst staat dan "(stam van …)".
+- **Lijnnaam blijft hangen:** verandert de bovenste merrie van een stam (bijvoorbeeld na "→ eigen stam" of als een oude merrie weg is), dan neemt de stam de lijnnaam en het teken van haar voormoeder mee.
+- Lijnen: ook bij "Verder terug verwant" staat "→ eigen stam" achter een merrie.
 
 ## Versie 2026-12-01b
 **Nieuwe, rustigere opbouw op de computer.** Op de telefoon blijft alles zoals het was. Er is geen informatie weggehaald: wat dubbel stond, staat nu op één plek, en de details zie je met een klik.
