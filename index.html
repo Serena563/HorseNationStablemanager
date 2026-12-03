@@ -4712,7 +4712,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-02e";
+var HN_VERSION="2026-12-03a";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};
@@ -4774,7 +4774,7 @@ function hnPlanTree(P,all,overwrite){var byHid={},byName={};var put=function(k,h
   var sh=n.sire&&n.sire.hid||"",dh=n.dam&&n.dam.hid||"";
   if(!n.ex){res.push({n:n,isNew:!0,data:{id:M(),kind:"horse",name:n.name,gender:n.gender,ras:n.ras,stal:"",sireName:sn,damName:dn,sireHnid:sh,damHnid:dh,sdg:hnSdgStr(n.S,n.D,n.G),sdgS:n.S!==null?String(n.S):"",sdgD:n.D!==null?String(n.D):"",sdgG:n.G!==null?String(n.G):"",note:"",predicaat:n.pred,geboortedatum:"",leeftijd:"",leeftijdDatum:"",niveaus:{dres:0,spr:0,rei:0,tra:0,wp:0},hnid:n.hid||"",stalnaam:n.stalnaam||"",pedigree:PG||"none"}});return}
   var h=n.ex,patch={},chg=[],diff=[];
-  if(n.hid&&!h.hnid)patch.hnid=n.hid;if(sh&&String(h.sireHnid||"")!==String(sh))patch.sireHnid=sh;if(dh&&String(h.damHnid||"")!==String(dh))patch.damHnid=dh;if(n.stalnaam&&!h.stalnaam&&hnNS(h.name)!==hnNS(n.stalnaam+n.name)&&hnNS(h.name)!==hnNS(n.name+n.stalnaam)){patch.stalnaam=n.stalnaam;chg.push("stalnaam "+n.stalnaam)}
+  if(n.hid&&!h.hnid)patch.hnid=n.hid;if(sh&&String(h.sireHnid||"")!==String(sh))patch.sireHnid=sh;if(dh&&String(h.damHnid||"")!==String(dh))patch.damHnid=dh;if(n.stalnaam&&!h.stalnaam){if(hnNS(h.name)===hnNS(n.stalnaam+n.name)||hnNS(h.name)===hnNS(n.name+n.stalnaam)){if(!h.inStal&&n.name&&Se(n.name)!==Se(h.name)&&!all.some(function(x){return x.id!==h.id&&x.kind!=="note"&&Se(x.name)===Se(n.name)})){patch.name=n.name;patch.stalnaam=n.stalnaam;patch._ren=h.name;chg.push("naam verbeterd: "+n.name+" (stalnaam "+n.stalnaam+")")}}else{patch.stalnaam=n.stalnaam;chg.push("stalnaam "+n.stalnaam)}}
   var par=function(f,v,lab){if(!v)return;if(!h[f]){patch[f]=v;chg.push(lab+" "+v)}else if(Se(h[f])!==Se(v)&&!(n[f==="sireName"?"sire":"dam"]&&n[f==="sireName"?"sire":"dam"].ex&&Se(h[f])===Se(xt(n[f==="sireName"?"sire":"dam"].ex)))){diff.push(lab+": app "+h[f]+", spel "+v);if(overwrite)patch[f]=v}};
   par("sireName",sn,"vader");par("damName",dn,"moeder");
   if(n.pred&&hnRank(n.pred)>hnRank(h.predicaat)){patch.predicaat=n.pred;chg.push("predicaat "+HN_PRED[hnRank(n.pred)].name)}
@@ -4829,7 +4829,9 @@ function hnAddHorses(props,list,drop){if(list.length)props.setGroups(function(x)
  var fb=function(name){var g0=gs.find(function(g){return Se(g.name)===Se(name)&&g.type!=="notes"});if(!g0){g0={id:M(),name:name,type:"horses",subgroups:[]};gs.push(g0)}if(!g0.subgroups.length)g0.subgroups.push({id:M(),name:"",items:[]});return g0.subgroups[0]};
  list.forEach(function(a){var m=a.m||{},tgt=null;if(m.create)tgt=fb(m.create);else gs.forEach(function(g){if(g.id===m.gid&&g.type!=="notes")g.subgroups.forEach(function(sg){if(sg.id===m.sgid)tgt=sg})});if(!tgt)tgt=fb("Nieuw uit Horse Nation");tgt.items.push(a.item)});return gs});
  if(drop&&drop.length)props.setExternalHorses(function(x){return x.filter(function(h){return drop.indexOf(h.id)<0})})}
-function hnApplyPatches(props,patches,news){var fn=function(h){return patches[h.id]?Object.assign({},h,patches[h.id]):h};
+function hnApplyPatches(props,patches,news){var REN={};Object.keys(patches).forEach(function(id){var q=patches[id];if(q&&q._ren){if(q.name)REN[Se(q._ren)]=q.name;q=Object.assign({},q);delete q._ren;patches[id]=q}});var hasR=Object.keys(REN).length>0;
+ var rf=function(h){if(!hasR||!h||h.kind==="note")return h;var r=h;["sireName","damName","gedektMet"].forEach(function(f){var v=r[f];if(v&&REN[Se(v)]){if(r===h)r=Object.assign({},h);r[f]=REN[Se(v)]}});return r};
+ var fn=function(h){return rf(patches[h.id]?Object.assign({},h,patches[h.id]):h)};news=(news||[]).map(rf);
  props.setGroups(function(x){return x.map(function(g){return Object.assign({},g,{subgroups:g.subgroups.map(function(sg){return Object.assign({},sg,{items:sg.items.map(function(h){return h.kind==="horse"?fn(h):h})})})})})});
  props.setExternalHorses(function(x){return x.map(fn).concat(news||[])})}
 function hnMoneyP(v){var m=String(v||"").match(/[\d.]+/);if(!m)return null;var n=parseInt(m[0].replace(/\./g,""),10);return isNaN(n)?null:n}

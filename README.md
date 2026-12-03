@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-03a
+- **Aan elkaar geplakte namen worden hersteld:** bij het plakken van nakomelingen kan een paard binnenkomen als bijvoorbeeld "StormNewgold" (stalnaam en naam aan elkaar). Plak je later de stamboom van zo'n paard, dan zet de app het goed: naam "Newgold" met stalnaam "Storm". In het overzicht staat dan "naam verbeterd". Ook vader- en moedernamen bij andere paarden worden meteen aangepast. Bestaat de goede naam al bij een ander paard, dan laat de app het staan.
+
 ## Versie 2026-12-02e
 - **Dekgroepen per stam** (alleen als je met stammen werkt): de app verdeelt de fokmerries zo over de dekgroepen dat elke groep zoveel mogelijk één merrie uit elke stam heeft. Zo krijgt elke stam bij elke beurt een veulen. Merries die je zelf in een groep hebt gezet, blijven daar staan.
 
