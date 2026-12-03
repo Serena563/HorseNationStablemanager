@@ -1,6 +1,12 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-03b
+- **Markt kijkt naar je stammen** (bij "Nader bekijken", alleen als je met stammen werkt): per stam zie je met hoeveel fokmerries (of dekhengsten) het paard schoon is. Een hengst die schoon is met een stam zonder eigen dekhengst heet "lijnmaker". Bij een merrie zegt de app of ze bij een van je stammen hoort of een nieuwe stam wordt. Heb je al genoeg lijnen, dan is het advies "Twijfel: leuk paard, maar je lijnen hebben haar niet nodig".
+- **Exacte SDG telt:** in de marktlijst staan alleen afgeronde cijfers (bijvoorbeeld S11 D11 G11). Plak je de paardpagina, dan beoordeelt de app het paard opnieuw met de exacte SDG.
+- **Eigen inteelt telt niet meer mee voor het advies.** Het gaat erom dat je schoon verder fokt. Je ziet de eigen inteelt nog wel als informatie.
+- "Gedeelde voorouders" heet nu "Verre familie", met uitleg dat het alleen informatie is.
+
 ## Versie 2026-12-03a
 - **Aan elkaar geplakte namen worden hersteld:** bij het plakken van nakomelingen kan een paard binnenkomen als bijvoorbeeld "StormNewgold" (stalnaam en naam aan elkaar). Plak je later de stamboom van zo'n paard, dan zet de app het goed: naam "Newgold" met stalnaam "Storm". In het overzicht staat dan "naam verbeterd". Ook vader- en moedernamen bij andere paarden worden meteen aangepast. Bestaat de goede naam al bij een ander paard, dan laat de app het staan.
 

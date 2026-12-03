@@ -2574,6 +2574,11 @@ body.nav-hide .hn-navwrap{transform:translateY(-110%)}
 
 /* ---- 2026-12-02d: lange namen in Stalplan-chips op de telefoon ---- */
 @media(max-width:600px){.hr-groups{grid-template-columns:1fr}.hr-chip{min-width:0}.hr-chip .hr-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ---- 2026-12-03b: markt kijkt naar stammen ---- */
+.mk-stam{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.035)}
+.mk-stl{margin:4px 0 0;padding-left:18px}.mk-stl li{margin:2px 0}
+.mk-ok{color:#2f6b2a;font-weight:600}.mk-no{color:#9a3a26;font-weight:600}
 </style>
 </head>
 <body>
@@ -2832,7 +2837,7 @@ function hnMarktDeep(text,r,all,gm){var mi=text.indexOf(HN_TREE_MARK),tree=null;
  var out={age:age?hnNumP(age):null,exact:ex?hnNumP(ex):null,coi:coi!==null?hnNumP(coi):null,premie:pr,lvl:lvl,tree:!!(tree&&tree.root)};
  if(!out.tree)return out;
  var temp=[],seen={},mk=function(n){if(!n||!n.name)return;var k=Se(n.name);if(seen[k])return;seen[k]=1;temp.push({id:"mkt_"+(n.hid||k),kind:"horse",name:n.name,gender:n.gender,ras:n.ras,stal:"",sireName:n.sire?n.sire.name:"",damName:n.dam?n.dam.name:""});mk(n.sire);mk(n.dam)};mk(tree.root);
- var C=temp[0];C.name=tree.root.name;var base=all.filter(function(h){return!seen[Se(h.name)]}),map=hnHorseMap(base.concat(temp));
+ var C=temp[0];C.name=tree.root.name;out.damChain=[];(function(){var x=tree.root.dam,g=0;while(x&&g<8){if(x.name)out.damChain.push(x.name);x=x.dam;g++}})();var base=all.filter(function(h){return!seen[Se(h.name)]}),map=hnHorseMap(base.concat(temp));
  var R=Se(r.ras),part=all.filter(function(h){return h.inStal&&!h.sale&&Se(h.ras)===R&&h.gender!==C.gender&&(function(c){return c==="merrie"||c==="hengst"||c==="ph"})(hnCatOf(h,gm))});
  if(!part.length)part=all.filter(function(h){return h.inStal&&!h.sale&&Se(h.ras)===R&&h.gender!==C.gender});
  out.partners=part.map(function(p){var s=C.gender==="H"?C:p,m=C.gender==="H"?p:C,c=hnCoi(s,m,map),F=c?c.F:0,rel=null;try{rel=hnRelation(s,m,map,c)}catch(e){}return{h:p,F:F,rel:rel,shared:c&&c.shared?c.shared.map(function(x){return x.name}).slice(0,3):[]}}).sort(function(a,b){return a.F-b.F});
@@ -3126,8 +3131,17 @@ function HnMarktTab(props){var all=hnAllHorses(props.groups,props.externalHorses
  var paste=function(cur,setV){return function(e){var h=e.clipboardData&&e.clipboardData.getData("text/html");if(h&&/<li/i.test(h)&&/\/horses\/\d+/.test(h)){var md="";try{md=hnHtmlToMd(h)}catch(er){}if(md&&hnParseTree(md)){e.preventDefault();setV(cur.trim()?cur.replace(/\s+$/,"")+"\n\n"+HN_TREE_MARK+"\n"+md:md)}}}};
  var lvTxt=function(lv){return"D "+(lv.dres||"?")+" · S "+(lv.spr||"?")+" · XC "+(lv.xc||"?")+" · R "+(lv.rei||"?")+" · T "+(lv.tra||"?")+" · P "+(lv.wp||"?")};
  var card=function(x){var r=x.r,J=x.J,open=openK===x.key,dd=deep[x.key]||{},dp=dd.page||"",dt=dd.tree||"",d=dp+(dt.trim()?"\n\n"+HN_TREE_MARK+"\n"+dt:""),D=d.trim()?hnMarktDeep(d,r,all,gm):null,setD=function(k,v){var o=Object.assign({},deep),c=Object.assign({},o[x.key]||{});c[k]=v;o[x.key]=c;setDeep(o)},pgWrong=dp.trim()&&dp.indexOf("Eigenschappen")<0,trWrong=dt.trim()&&!(function(){try{return hnParseTree(dt)}catch(e){return null}})(),sp=hnSPRas(hnSP(),r.ras),slots=r.gender==="H"?sp.h:sp.m,free=slots!=null&&J.pool.L.length<slots;
-  var verdict=null;if(D&&D.partners){var bad=[];if(J.k<2)bad.push("niet beter dan wat je al hebt");if((D.coi||r.coi)>0)bad.push("zelf "+f1(D.coi!==null?D.coi:r.coi)+"% ingeteeld");if(D.partners.length&&D.free===0)bad.push("familie van al je "+(r.gender==="H"?"merries":"hengsten")+" van dit ras");var ok=!bad.length,half=D.partners.length&&D.free<D.partners.length/2;
-   verdict=HnE("div",{className:"mk-verdict "+(ok&&!half?"ok":ok?"mid":"no")},HnE("b",null,ok&&!half?"✅ Kopen waard":ok?"🤔 Twijfel":"❌ Niet kopen"),bad.length?" — "+bad.join(", "):half?" — maar familie van een groot deel van je "+(r.gender==="H"?"merries":"hengsten"):"",
+  var J0=J;if(D&&D.exact!=null&&x.O&&Math.abs(D.exact-r.sdg)>0.05){try{J=hnMarktJudge(Object.assign({},r,{sdg:D.exact}),x.O)}catch(e){}}var exTxt=J!==J0&&J.t!==J0.t?HnE("div",{className:"pc-det"},"Met de exacte SDG ("+f1(D.exact)+"): "+J.t+"."):null;var verdict=null,stamBlk=null,stamWhy=null;if(D&&D.partners&&hnHoofd(hnSP(),r.ras)){try{var R0=Se(r.ras),mp0=hnHorseMap(all),Lr=all.filter(function(h){return h.inStal&&!h.sale&&Se(h.ras)===R0}),FF=hnFamilies(Lr,mp0),pm0={};D.partners.forEach(function(q){pm0[q.h.id]=q});
+ var HS=r.gender==="H",dc=(D.damChain||[]).map(Se),myF=null;
+ var SR=FF.F.map(function(f){var rt=FF.node[f.root].h,mem=Lr.filter(function(h){return f.ids.indexOf(h.id)>=0}),fm=mem.filter(function(h){return h.gender==="M"&&hnCatOf(h,gm)==="merrie"}),tg=mem.filter(function(h){return pm0[h.id]}),cl=tg.filter(function(h){var q=pm0[h.id];return q.F<1e-9&&!q.rel}),dh=mem.some(function(h){return h.gender==="H"&&hnCatOf(h,gm)==="hengst"});if(!HS&&dc.length&&(dc.indexOf(Se(rt.name))>=0||mem.some(function(h){return dc.indexOf(Se(h.name))>=0})))myF=rt;return{rt:rt,mem:mem,fm:fm,tg:tg,cl:cl,dh:dh,naam:hnLnNaam(R0,rt,mp0)}}).filter(function(x){return x.fm.length});
+ var lab=function(x){var e=x.fm[0]?hnEmoSpan(x.fm[0]):null;return HnE("span",null,e," ",HnE("b",null,"Stam "+x.rt.name),x.naam?" · "+x.naam:"")};
+ var rws=SR.map(function(x){if(!x.tg.length)return HnE("li",{key:x.rt.name},lab(x)," — "+(HS?"geen fokmerries":"geen dekhengsten")+" om mee te vergelijken");var all1=x.cl.length===x.tg.length;return HnE("li",{key:x.rt.name},lab(x)," — ",HnE("span",{className:x.cl.length?"mk-ok":"mk-no"},x.cl.length+" van "+x.tg.length+" schoon"),HS&&all1&&!x.dh?" · lijnmaker: deze stam heeft nog geen eigen dekhengst":"",x.cl.length&&x.cl.length<x.tg.length?" ("+x.cl.map(function(h){return h.name}).join(", ")+")":"")});
+ var nLn=hnLijnen(hnSP(),r.ras),fits=SR.filter(function(x){return x.cl.length}).length,newSt=!HS&&!myF;
+ if(newSt&&SR.length>=nLn)stamWhy="ze wordt een nieuwe stam en je hebt al "+SR.length+" lijnen";
+ if(HS&&SR.length&&!fits)stamWhy="hij past bij geen van je stammen";
+ stamBlk=HnE("div",{className:"mk-stam"},HnE("div",{className:"mk-lab"},"🧬 Past bij je stammen"),HS?null:HnE("div",{className:"pc-det"},myF?"Ze hoort bij stam "+myF.name+" (zelfde moederlijn).":"Ze is geen familie van je stammen: ze wordt een nieuwe stam."+(SR.length>=nLn?" Je hebt al "+SR.length+" lijnen.":"")),HnE("ul",{className:"mk-stl"},rws))}catch(e){}}
+ if(D&&D.partners){var bad=[];if(J.k<2)bad.push("niet beter dan wat je al hebt");if(D.partners.length&&D.free===0)bad.push("familie van al je "+(r.gender==="H"?"merries":"hengsten")+" van dit ras");var ok=!bad.length,half=D.partners.length&&D.free<D.partners.length/2;if(ok&&stamWhy)half=!0;
+   verdict=HnE("div",{className:"mk-verdict "+(ok&&!half?"ok":ok?"mid":"no")},HnE("b",null,ok&&!half?"✅ Kopen waard":ok?"🤔 Twijfel":"❌ Niet kopen"),bad.length?" — "+bad.join(", "):stamWhy?" — leuk paard, maar "+stamWhy:half?" — maar familie van een groot deel van je "+(r.gender==="H"?"merries":"hengsten"):"",
     ok?HnE("div",null,free?"Je hebt nog plek ("+J.pool.L.length+" van "+slots+" "+J.rol+"plekken), dus er hoeft niemand weg.":J.repl?"Vervangt "+J.repl.name+" (SDG "+f1(km(J.repl))+") als "+J.rol+".":null):null)}
   return HnE("div",{key:x.key,className:"pred-card mk-card mk-k"+J.k},
    HnE("div",{className:"mk-head"},HnE("b",null,r.name),r.stal?HnE("span",{className:"pc-det"}," ("+r.stal+")"):null," ",r.gender==="H"?"♂":"♀",HnE("span",{className:"pc-det"}," "+r.ras+" · "+r.kleur)),
@@ -3143,7 +3157,10 @@ function HnMarktTab(props){var all=hnAllHorses(props.groups,props.externalHorses
      HnE("div",null,(D.age!==null?"Leeftijd "+f1(D.age).replace(",0","")+" jaar · ":"")+(D.exact!==null?"SDG exact "+f1(D.exact)+" · ":"")+(D.coi!==null?"inteelt "+f1(D.coi)+"%":"")+(D.premie?" · "+D.premie+"e premie":"")),
      !D.tree?HnE("p",{className:"sp-d"},"Nog geen stamboom. Plak de stamboom in vak 2."):HnE("div",null,
       D.partners.length?HnE("div",null,HnE("b",null,D.free+" van "+D.partners.length)," "+(r.gender==="H"?"merries":"hengsten")+" van jou zonder inteelt met dit paard.",HnE("ul",{className:"vd-list"},D.partners.map(function(p){return HnE("li",{key:p.h.id},p.h.name+": ",p.F<1e-9&&!p.rel?HnE("span",{className:"sp-k"},"0% ✓"):HnE("span",{className:"sp-d"},(p.F>0?f1(p.F*100)+"%":"")+(p.rel?" "+p.rel:"")+(p.shared.length?" (via "+p.shared.join(", ")+")":"")))}))):HnE("p",null,"Je hebt geen "+(r.gender==="H"?"merries":"hengsten")+" van dit ras om mee te vergelijken."),
-      HnE("div",{className:"pc-det"},D.sharedOwn.length?"Gedeelde voorouders met je eigen "+r.ras+"s: "+D.sharedOwn.slice(0,6).join(", ")+(D.sharedOwn.length>6?" …":""):"✓ Vers bloed: geen gedeelde voorouders met je eigen "+r.ras+"s (4 generaties)."),
+      HnE("div",{className:"pc-det"},D.sharedOwn.length?"Verre familie: deze voorouders staan ook ver terug bij je eigen "+r.ras+"-paarden: "+D.sharedOwn.slice(0,6).join(", ")+(D.sharedOwn.length>6?" en meer":"")+". Dat is alleen informatie; de inteelt hierboven telt.":"✓ Vers bloed: geen gedeelde voorouders met je eigen "+r.ras+"-paarden (4 generaties)."),
+      (D.coi||r.coi)>0?HnE("div",{className:"pc-det"},"Zelf "+f1(D.coi!==null?D.coi:r.coi)+"% inteelt. Dat telt niet mee: het gaat erom dat je met dit paard schoon verder fokt."):null,
+      exTxt,
+      stamBlk,
       verdict)):null):null)};
  return HnE("div",{className:"pred-tab mk-tab"},
   HnE(HnInfo,null,"Kopieer in Horse Nation de Paardenmarkt (alles selecteren) en plak hem hieronder. De app laat de paarden van jouw rassen zien die beter zijn dan je zwakste fokmerrie of dekhengst van dat ras. Klik op Nader bekijken en plak de paardpagina en stamboom; dan zegt de app of kopen de moeite waard is en wie hij vervangt. De app leest alleen wat jij plakt."),
@@ -4712,7 +4729,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-03a";
+var HN_VERSION="2026-12-03b";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};
