@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<script>/* Alleen voor de eigenaar: op GitHub alleen zichtbaar na het wachtwoord in de Stalmanager */window.__LOCK=(function(){try{if(!/github\.io$/.test(location.hostname))return!1;return!(localStorage.getItem('hn-v-k')&&localStorage.getItem('hn-v-h')!=='1')}catch(e){return!0}})();if(window.__LOCK)document.documentElement.style.display='none';</script>
+<script>window.__ERRS=[];window.addEventListener('error',function(e){try{window.__ERRS.push((e.message||'fout')+(e.lineno?' (regel '+e.lineno+')':''))}catch(x){}});</script>
+<script>/* Alleen voor de eigenaar: op GitHub alleen zichtbaar na het wachtwoord in de Stalmanager */window.__LOCK=(function(){try{if(window.parent!==window&&window.parent.HN_RADAR_OK)return!window.parent.HN_RADAR_OK()}catch(e){}try{if(!/github\.io$/.test(location.hostname))return!1;return!(localStorage.getItem('hn-v-k')&&localStorage.getItem('hn-v-h')!=='1')}catch(e){return!0}})();if(window.__LOCK)document.documentElement.style.display='none';</script>
 
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -95,13 +96,41 @@ const STORE = 'hn-inteeltradar-v1';
 const G = 4; // het spel rekent inteelt over 4 generaties
 
 const DEFAULT_STALS = ['CMS','AC','Noble','Gold',"Tessa's",'HG',"Mari's",'Nova','FB-','HB','Tipi',"Full Moon's",'Of The Dreaming','CS','van Freli',"Riverwood's",'Moonstone’s','IW','van Stal Madro','MAJP',"K's Choice","Westenhof's",'*Vdk','TDH','Nemphs','van Sterrenstof',"AJ's",'BB','Nena’s','van Lieveren','van JNDD','L.','*CJ*',"FTF's","Vanilla Spice's",'D/B','SKS','AW','AE','HVH','*Ss*','TM','*kt*','CVD','Van Kruijssen','PPN','NL','RB','DD-','Suze C','rockstar horses','F.B.S.',"Allround's",'*SH*','Robel','Mmk','Van goud','NS','*DSD*','RR','van TGH','-LHR-','Topper','-SS-'];
+function fixState(st){ ['horses','nameIndex','snaps','alts','redirect'].forEach(k => { if(!st[k] || typeof st[k]!=='object' || Array.isArray(st[k])) st[k] = {}; }); ['coverings','questions','conflicts'].forEach(k => { if(!Array.isArray(st[k])) st[k] = []; }); if(!Array.isArray(st.stals)) st.stals = DEFAULT_STALS.slice(); return st; }
 function emptyState(){ return {horses:{}, nameIndex:{}, snaps:{}, breed:null, stals:DEFAULT_STALS.slice(), myStal:'Nova', coverings:[], alts:{}, redirect:{}, questions:[], conflicts:[]}; }
-function loadState(){
-  try{ const s = JSON.parse(localStorage.getItem(STORE)); if(s && s.horses){ const st = Object.assign(emptyState(), s); const have = new Set((st.stals||[]).map(x => String(x).toLowerCase())); DEFAULT_STALS.forEach(x => { if(!have.has(x.toLowerCase())){ st.stals.push(x); have.add(x.toLowerCase()); } }); return st; } }catch(e){}
+function loadState(raw){
+  try{ const s = JSON.parse(raw!==undefined ? raw : localStorage.getItem(STORE)); if(s && s.horses){ const st = fixState(Object.assign(emptyState(), s)); const have = new Set((st.stals||[]).map(x => String(x).toLowerCase())); DEFAULT_STALS.forEach(x => { if(!have.has(x.toLowerCase())){ st.stals.push(x); have.add(x.toLowerCase()); } }); return st; } }catch(e){}
   return emptyState();
 }
-function saveState(local){ if(!local) S.savedAt = Date.now(); try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} if(!local && typeof dbxQueue==='function') dbxQueue(); }
-let S = loadState();
+/* Opslag in IndexedDB: localStorage is op een iPhone maar ~5 MB en die delen we met de Stalmanager */
+const IDB = {
+  db: null, ok: typeof indexedDB !== 'undefined',
+  open(){ if(this.db) return Promise.resolve(this.db); return new Promise((res, rej) => { try{ const r = indexedDB.open('hn-inteeltradar', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error); }catch(e){ rej(e); } }); },
+  async get(k){ const db = await this.open(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  async set(k, v){ const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+};
+let useIDB = false, idbTimer = null;
+function saveState(local){
+  if(!local) S.savedAt = Date.now();
+  if(useIDB){ clearTimeout(idbTimer); idbTimer = setTimeout(() => { IDB.set(STORE, JSON.stringify(S)).catch(e => console.warn('opslaan', e)); }, 250); }
+  else { try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+  if(!local && typeof dbxQueue==='function') dbxQueue();
+}
+async function loadStateAsync(){
+  let raw = null;
+  try{ raw = await Promise.race([IDB.get(STORE), new Promise((_, rej) => setTimeout(() => rej(new Error('IndexedDB reageert niet')), 4000))]); useIDB = true; }catch(e){ useIDB = false; }
+  let ls = null; try{ ls = localStorage.getItem(STORE); }catch(e){}
+  if(useIDB && ls){
+    // eenmalig verhuizen uit localStorage, zodat de Stalmanager weer ruimte heeft
+    const a = loadState(raw || 'null'), b = loadState(ls);
+    const pick = (b.savedAt||0) > (a.savedAt||0) || !raw ? ls : raw;
+    try{ await IDB.set(STORE, pick); localStorage.removeItem(STORE); }catch(e){ console.warn('verhuizen', e); }
+    raw = pick;
+  }
+  if(useIDB) try{ localStorage.setItem('hn-radar-used', '1'); }catch(e){}
+  return useIDB ? loadState(raw || 'null') : loadState();
+}
+let S = emptyState();
 
 const nameKey = s => (s||'').normalize('NFKC').toLowerCase().replace(/[♂♀✝✨†]/g,'').replace(/\s+/g,'');
 const stripMarks = s => String(s||'').replace(/\s*[✝✨†]+/g,'').trim();
@@ -1129,7 +1158,7 @@ function importData(inp){
 }
 function handleJson(obj){
   const kind = readJsonData(obj);
-  if(kind==='radar'){ S = Object.assign(emptyState(), obj); try{ cleanupData(); }catch(e){} Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); lastMsg = {html:'Backup van de Inteelt Radar teruggezet.'}; return; }
+  if(kind==='radar'){ S = fixState(Object.assign(emptyState(), obj)); try{ cleanupData(); }catch(e){} Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); lastMsg = {html:'Backup van de Inteelt Radar teruggezet.'}; return; }
   if(kind==='stal'){
     const g0 = S.breed ? group(S.breed) : null, before = g0 ? [...g0.M, ...g0.F].filter(x => known(x.k, G)).length : 0;
     const r = applyStalmanager(obj);
@@ -2087,7 +2116,7 @@ async function dbxSync(){
   dbxState = Object.assign(dbxState, {busy:true, msg:'Bezig met ophalen…', err:false}); render();
   try{
     const R = await dbxDownload(IR_PATH);
-    if(R && R.horses && (R.savedAt||0) > (S.savedAt||0)) S = Object.assign(emptyState(), R);
+    if(R && R.horses && (R.savedAt||0) > (S.savedAt||0)) S = fixState(Object.assign(emptyState(), R));
     const sm = await dbxDownload(SM_PATH);
     let info = '';
     if(sm){ const r = applyStalmanager(sm); if(!r.error){ info = `${r.n} paarden uit de Stalmanager bijgewerkt.`; Object.keys(S.snaps).forEach(refreshSnapStats); } }
@@ -2260,24 +2289,40 @@ function ingest(text, html){
   return {ok: !(lastMsg && lastMsg.err), msg: tmp.textContent.trim()};
 }
 window.HNR = {
-  version: 2,
+  version: 3, ready: false,
   syncSM, check: checkHorse, ingest,
   advice(){ syncSM(); updateNews(); saveState(true); return publishAdvice(); },
   show(t){ if(t) tab = t; render(); }
 };
 window.addEventListener('storage', e => {
-  if(e.key===STORE){ S = loadState(); PC = {}; PL = {}; render(); }
+  if(e.key===STORE && !useIDB){ S = loadState(); PC = {}; PL = {}; render(); }
 });
 
+// Vangnet: een fout in één tabblad mag nooit een leeg scherm geven
+const _render0 = render;
+render = function(){
+  try{ fixState(S); _render0(); return true; }
+  catch(e){
+    console.error(e); window.__ERRS.push('Weergave: ' + e.message);
+    const v = document.getElementById('view');
+    if(v) v.innerHTML = `<div class="card"><h2>Er ging iets mis</h2><p class="small">${esc(e.message)}</p><p class="small muted">${esc(String(e.stack||'').split('\n').slice(0,3).join(' · '))}</p><p class="small">Stuur een screenshot hiervan. Andere tabbladen werken misschien wel.</p></div>`;
+    return false;
+  }
+};
+(async () => {
+  document.getElementById('view').innerHTML = '<div class="card"><p class="muted">Laden…</p></div>';
+  try{ S = await loadStateAsync(); }catch(e){ window.__ERRS.push('Laden: ' + e.message); S = loadState(); }
+  if(window.HNR) HNR.ready = true;
 // Eerst iets laten zien, dan pas rekenen (anders blijft het scherm op een telefoon lang leeg)
-render();
-setTimeout(() => {
-  try{ if(S.cleanV !== CLEAN_V){ cleanupData(); saveState(true); } }catch(e){}
-  try{ const r = syncSM(); if(r && !r.same && !r.error && r.n) lastMsg = lastMsg || {html:`${r.n} paarden uit je Stalmanager bijgewerkt.`}; }catch(e){}
-  try{ updateNews(); saveState(true); publishAdvice(); }catch(e){ console.warn(e); }
-  render();
-  if(!inFrame) dbxBoot(); else if(inSM && dbxConnected()) dbxSync();
-}, 40);
+  if(!render()){ try{ cleanupData(); saveState(true); }catch(e){} render(); }
+  setTimeout(() => {
+    try{ if(S.cleanV !== CLEAN_V){ cleanupData(); saveState(true); } }catch(e){}
+    try{ const r = syncSM(); if(r && !r.same && !r.error && r.n) lastMsg = lastMsg || {html:`${r.n} paarden uit je Stalmanager bijgewerkt.`}; }catch(e){}
+    try{ updateNews(); saveState(true); publishAdvice(); }catch(e){ console.warn(e); }
+    render();
+    if(!inFrame) dbxBoot(); else if(inSM && dbxConnected()) dbxSync();
+  }, 40);
+})();
 </script>
 </body>
 </html>
