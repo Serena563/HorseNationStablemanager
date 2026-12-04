@@ -427,7 +427,7 @@ function parseTop(text){
     if(/^Hengsten$/i.test(t)){ sex='M'; e=null; continue; }
     if(/^Merries$/i.test(t)){ sex='F'; e=null; continue; }
     if(!sex) continue;
-    const coi = t.match(/([\d.,]+)\s*%\s*S(\d+)\s*D(\d+)\s*G(\d+)(?:\s+([\d.,]+)\s*jaar)?/);
+    const coi = t.match(/([\d.,]+)\s*%\s*S(\d+)\s*D(\d+)\s*G(\d+)(?:\s+([\d.,]+)\s*(?:jaar|jr))?/);
     const rk = t.match(/^(🥇|🥈|🥉|\d{1,2})(?:\s+(.*))?$/u);
     if(rk && !coi && (!e || e.done)){
       const rank = {'🥇':1,'🥈':2,'🥉':3}[rk[1]] || +rk[1];
@@ -445,8 +445,19 @@ function parseTop(text){
     const display = x.raw.replace(/⟦\d+⟧/g,'').replace(/[♂♀]/g,'').trim();
     return {rank:x.rank, sex:x.sex, id:idm?idm[1]:null, display, nk:nameKey(display), owner:x.owner.join(' ').replace(/⟦\d+⟧/g,'').trim(), coi:x.coi, sdg:x.sdg, age:x.age, pred:x.pred};
   });
+  let guessed = false;
+  if(!breed && out.length){
+    // Op de telefoon wordt de naam van het ras niet mee gekopieerd: raad het ras aan de paarden die ik al ken
+    const votes = {};
+    out.forEach(x => { candidatesFor(x.display).forEach(k => { const h = S.horses[live(k)]; if(h && h.breed){ const b = h.breed; votes[b] = (votes[b]||0) + 1; } }); });
+    if(avg) Object.keys(S.snaps).forEach(b => { const sn = latestSnap(b); if(sn && sn.avg && sn.avg.s===avg.s && sn.avg.d===avg.d && sn.avg.g===avg.g) votes[b] = (votes[b]||0) + 3; });
+    const best = Object.entries(votes).sort((a, z) => z[1] - a[1])[0];
+    if(best){ breed = best[0]; guessed = true; }
+    else if(Object.keys(S.snaps).length===1){ breed = Object.keys(S.snaps)[0]; guessed = true; }
+  }
+  if(!breed && out.length) return {error:'Ik kon niet zien van welk ras deze toplijst is. Op de telefoon wordt de naam van het ras niet mee gekopieerd. Kopieer de pagina vanaf de regel met het ras (bijvoorbeeld "Fries (628)"), of plak hem één keer vanaf een computer.'};
   if(!breed || !out.length) return {error:'Ik kon de toplijst niet lezen. Kopieer de hele pagina (Toplijsten → Per ras) en probeer het nog eens.'};
-  return {breed, avg, list:out};
+  return {breed, avg, list:out, guessed};
 }
 function applyTop(T){
   const used = new Set();
@@ -1126,7 +1137,7 @@ function doPaste(){
         (weg.length ? `\nUit de top: ${weg.map(x => lbl(x.display)).join(', ')}` : '') +
         (hoger.length ? `\nMeer inteelt dan vorige keer: ${hoger.map(x => lbl(x.display)).join(', ')}` : '');
     }
-    lastMsg = {html:`Toplijst <b>${esc(T.breed)}</b> ingelezen: ${nM} hengsten en ${nF} merries (stand van vandaag).${change}`};
+    lastMsg = {html:`Toplijst <b>${esc(T.breed)}</b> ingelezen: ${nM} hengsten en ${nF} merries (stand van vandaag).${T.guessed ? ` Het ras stond er niet bij; ik heb aan de paarden gezien dat het ${esc(T.breed)} is.` : ''}${change}`};
   } else {
     const P = parsePedigree(text);
     if(P.error){ lastMsg = {err:true, html:esc(P.error)}; return render(); }
