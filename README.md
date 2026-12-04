@@ -1,11 +1,13 @@
 # Horse Nation Stalmanager
 
 
-## Versie 2026-12-04a
-- **Advies van de Inteelt Radar:** de Inteelt Radar zet zijn advies in Dropbox (`inteelt-radar-advies.json`). De Stalmanager haalt het op bij elke sync en laat het zien:
-  - bij **Fokken → Dracht**, onder Nu dekken: wat nu verstandig is (dekken, dicht houden, het kopen waard, stambomen aanvullen);
-  - **bij het paard**, in het blok "🧭 Inteelt Radar": de beste partner zonder inteelt, het verwachte veulen, en hoeveel generaties tot de top 10 en de nummer 1.
-- Het advies wordt alleen gelezen. De Stalmanager verandert er niets aan; bijwerken doe je in de Radar.
+## Versie 2026-12-04d
+- Kleine verbeteringen achter de schermen.
+
+## Versie 2026-12-04b
+- **Markt herkent je eigen paarden:** staat er een paard op de markt dat ook in je stal staat (zelfde naam en stalnaam), dan staat er "📤 Je eigen paard" in plaats van een koopadvies.
+- **Markt vergelijkt binnen de stam** (bij "Nader bekijken", alleen als je met stammen werkt): hoort een merrie bij een van je stammen, dan vergelijkt de app haar met de merries van die stam. Heeft die stam al genoeg betere merries, dan is het advies "Niet kopen", met welke merrie beter is.
+- "Verre familie" heet nu "Familie" en zegt dat de voorouders in de stambomen van je eigen paarden zitten.
 
 ## Versie 2026-12-03b
 - **Markt kijkt naar je stammen** (bij "Nader bekijken", alleen als je met stammen werkt): per stam zie je met hoeveel fokmerries (of dekhengsten) het paard schoon is. Een hengst die schoon is met een stam zonder eigen dekhengst heet "lijnmaker". Bij een merrie zegt de app of ze bij een van je stammen hoort of een nieuwe stam wordt. Heb je al genoeg lijnen, dan is het advies "Twijfel: leuk paard, maar je lijnen hebben haar niet nodig".

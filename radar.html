@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<script>/* Alleen voor de eigenaar: op GitHub alleen zichtbaar na het wachtwoord in de Stalmanager */window.__LOCK=(function(){try{if(!/github\.io$/.test(location.hostname))return!1;return!(localStorage.getItem('hn-v-k')&&localStorage.getItem('hn-v-h')!=='1')}catch(e){return!0}})();if(window.__LOCK)document.documentElement.style.display='none';</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inteelt Radar · Horse Nation</title>
+<style>
+:root{
+  --bg:#f3f1ea; --card:#fffdf8; --line:#e2ddd0; --text:#2f3326; --muted:#7b7d6f;
+  --moss:#5b6b3a; --moss-l:#e8ecdc;
+  --c0:#dfe9cf; --c1:#f6ecc4; --c2:#f4d6b4; --c3:#eebcb1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--moss);color:#fff;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.2px;flex:1}
+header select{font:inherit;padding:5px 8px;border-radius:8px;border:0;background:#fff;color:var(--text)}
+nav{display:flex;gap:4px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{font:inherit;border:0;background:none;padding:7px 12px;border-radius:8px;color:var(--muted);white-space:nowrap;cursor:pointer}
+nav button.on{background:var(--moss-l);color:var(--moss);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+textarea{width:100%;min-height:180px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--text)}
+.btn{font:inherit;border:0;background:var(--moss);color:#fff;padding:8px 14px;border-radius:9px;cursor:pointer}
+.btn.ghost{background:var(--moss-l);color:var(--moss)}
+.btn.warn{background:#f1e1dc;color:#8a3b2a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--moss-l);white-space:pre-line}
+.msg.err{background:#f6e3dc}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600}
+tr.click,span.click{cursor:pointer}
+span.click:hover{text-decoration:underline}
+tr.click:hover td{background:#f7f5ee}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--moss-l);color:var(--moss);margin-left:4px}
+.stal{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px;background:#efe7d6;color:#7a5a24;margin-right:5px;vertical-align:1px}
+.nm{color:#a08a5a;font-size:12px;margin-left:3px;cursor:help}
+.tag.grey{background:#ecebe5;color:var(--muted)}
+.coi0{background:var(--c0)} .coi1{background:var(--c1)} .coi2{background:var(--c2)} .coi3{background:var(--c3)}
+.pill{display:inline-block;padding:1px 7px;border-radius:7px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px;font-weight:600}
+/* matrix */
+.mx{border-collapse:separate;border-spacing:3px;width:auto}
+.mx th,.mx td{border:0;padding:0}
+.mx td.cell{width:46px;height:34px;text-align:center;border-radius:6px;font-size:12px;font-variant-numeric:tabular-nums}
+.mx td.cell.own{outline:2px solid var(--moss);outline-offset:-2px}
+.mx td.cell.unk{background:#efede6;color:var(--muted)}
+.mx th.col{height:130px;vertical-align:bottom}
+.mx th.col span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;max-height:125px;overflow:hidden;white-space:nowrap;font-weight:500;color:var(--text)}
+.mx th.rowh{text-align:right;padding-right:8px;white-space:nowrap;font-weight:500;color:var(--text);position:sticky;left:0;background:var(--card);max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* tree */
+.tree{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:6px;min-width:700px}
+.gen{display:flex;flex-direction:column;gap:4px}
+.slot{flex:1;border:1px solid var(--line);border-radius:8px;padding:5px 7px;font-size:12px;background:#fff;display:flex;flex-direction:column;justify-content:center;min-height:30px}
+.slot.empty{background:transparent;border-style:dashed;color:var(--muted)}
+.slot b{font-weight:600;font-size:12px}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(40,42,32,.45);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow-y:auto;z-index:20}
+#modal[hidden]{display:none}
+#modal .box{background:var(--card);border-radius:14px;max-width:1000px;width:100%;padding:16px 18px;position:relative}
+#modal .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:var(--moss);display:inline-block;vertical-align:middle}
+svg text{font:11px -apple-system,sans-serif;fill:var(--muted)}
+@media (max-width:600px){ main{padding:10px} .card{padding:12px} th,td{padding:6px 5px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inteelt Radar</h1>
+  <select id="breedSel" aria-label="Ras"></select>
+</header>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<div id="modal" hidden><div class="box"><button class="x" onclick="closeModal()">×</button><div id="mbody"></div></div></div>
+
+<script id="core">
+if(window.__LOCK) throw new Error("niet beschikbaar");
+/* ===== Kern: opslag, inlezen, berekenen ===== */
+const STORE = 'hn-inteeltradar-v1';
+const G = 4; // het spel rekent inteelt over 4 generaties
+
+const DEFAULT_STALS = ['CMS','AC','Noble','Gold',"Tessa's",'HG',"Mari's",'Nova','FB-','HB','Tipi',"Full Moon's",'Of The Dreaming','CS','van Freli',"Riverwood's",'Moonstone’s','IW','van Stal Madro','MAJP',"K's Choice","Westenhof's",'*Vdk','TDH','Nemphs','van Sterrenstof',"AJ's",'BB','Nena’s','van Lieveren','van JNDD','L.','*CJ*',"FTF's","Vanilla Spice's",'D/B','SKS','AW','AE','HVH','*Ss*','TM','*kt*','CVD','Van Kruijssen','PPN','NL','RB','DD-','Suze C','rockstar horses','F.B.S.',"Allround's",'*SH*','Robel','Mmk','Van goud','NS','*DSD*','RR','van TGH','-LHR-','Topper','-SS-'];
+function emptyState(){ return {horses:{}, nameIndex:{}, snaps:{}, breed:null, stals:DEFAULT_STALS.slice(), myStal:'Nova', coverings:[], alts:{}, redirect:{}, questions:[], conflicts:[]}; }
+function loadState(){
+  try{ const s = JSON.parse(localStorage.getItem(STORE)); if(s && s.horses){ const st = Object.assign(emptyState(), s); const have = new Set((st.stals||[]).map(x => String(x).toLowerCase())); DEFAULT_STALS.forEach(x => { if(!have.has(x.toLowerCase())){ st.stals.push(x); have.add(x.toLowerCase()); } }); return st; } }catch(e){}
+  return emptyState();
+}
+function saveState(local){ if(!local) S.savedAt = Date.now(); try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} if(!local && typeof dbxQueue==='function') dbxQueue(); }
+let S = loadState();
+
+const nameKey = s => (s||'').normalize('NFKC').toLowerCase().replace(/[♂♀✝✨†]/g,'').replace(/\s+/g,'');
+const stripMarks = s => String(s||'').replace(/\s*[✝✨†]+/g,'').trim();
+const hasCross = s => /[✝†]/.test(String(s||''));
+const num = s => parseFloat(String(s).replace(/\./g,'').replace(',','.'));
+const r2 = x => Math.round(x*100)/100;
+const fmt = x => (x==null||isNaN(x)) ? '–' : r2(x).toFixed(2).replace('.',',') + '%';
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const LINK = /\[([^\]]*)\]\(([^)]*)\)/g;
+
+/* --- stalnamen (voor- of achter de naam, vaak in sierletters) --- */
+const plain = s => String(s||'').normalize('NFKC').trim();
+function learnStal(st){
+  st = plain(st); if(!st || st.length < 2 || st.length > 30) return;
+  S.stals = S.stals || DEFAULT_STALS.slice();
+  if(!S.stals.some(x => x.toLowerCase()===st.toLowerCase())) S.stals.push(st);
+}
+function splitName(display){
+  const d = String(display||'').trim(), stals = (S.stals||DEFAULT_STALS).slice().sort((a,b) => b.length - a.length);
+  for(const st of stals){
+    const L = st.toLowerCase();
+    for(let i = 1; i < d.length; i++){
+      if(plain(d.slice(0,i))===st || (st.length > 3 && plain(d.slice(0,i)).toLowerCase()===L)){ const base = d.slice(i).trim(); if(base && !/^[a-zà-ÿ]/.test(base)) return {stal:st, base}; break; }
+      if(plain(d.slice(0,i)).length > st.length) break;
+    }
+    for(let i = d.length-1; i > 0; i--){
+      if(plain(d.slice(i))===st || (st.length > 3 && plain(d.slice(i)).toLowerCase()===L)){ const base = d.slice(0,i).replace(/[.\s]+$/,''); if(base) return {stal:st, base}; break; }
+      if(plain(d.slice(i)).length > st.length) break;
+    }
+  }
+  return {stal:null, base:d};
+}
+function horseParts(h){ return h && h.stal && h.base ? {stal:h.stal, base:h.base} : splitName(h ? h.name : ''); }
+
+/* --- paarden-database --- */
+function mergeInto(oldK, newK){
+  const o = S.horses[oldK]; if(!o || oldK===newK) return;
+  const n = S.horses[newK] || (S.horses[newK] = {key:newK});
+  for(const f in o){
+    if(f==='key') continue;
+    if(f==='pedDepth'){ n.pedDepth = Math.max(n.pedDepth||0, o.pedDepth||0); continue; }
+    if(n[f]===undefined || n[f]===null || n[f]==='') n[f] = o[f];
+  }
+  for(const k in S.horses){ const h=S.horses[k]; if(h.sire===oldK) h.sire=newK; if(h.dam===oldK) h.dam=newK; }
+  for(const nk in S.nameIndex) if(S.nameIndex[nk]===oldK) S.nameIndex[nk]=newK;
+  (S.coverings||[]).forEach(c => { if(c.sire===oldK) c.sire=newK; if(c.dam===oldK) c.dam=newK; });
+  for(const b in S.snaps) S.snaps[b].forEach(sn => sn.list.forEach(e => { if(e.key===oldK) e.key = newK; }));
+  for(const nk in (S.alts||{})) S.alts[nk] = [...new Set(S.alts[nk].map(k => k===oldK ? newK : k))];
+  S.redirect = S.redirect || {}; S.redirect[oldK] = newK;
+  delete S.horses[oldK];
+}
+const live = k => { let i = 0; while(k && S.redirect && S.redirect[k] && i++ < 50) k = S.redirect[k]; return k; };
+const isRetired = o => /Horse Nation|Verwijderde gebruiker/i.test(String(o||''));
+const cleanOwner = o => String(o||'').replace(/^[\s–\-]+/, '').replace(/\s*★\s*$/, '').trim();
+function setOwner(h, o){ o = cleanOwner(o); if(!o) return; if(/^(jij|serena)$/i.test(o)){ h.ownerMe = true; h.mine = true; return; } h.owner = o; if(isRetired(o)) h.retired = true; else delete h.retired; }
+
+/* --- controle: dubbele namen, twijfel, stamboom-conflicten --- */
+function markDistinct(a, b){ S.distinct = S.distinct || {}; S.distinct[[a,b].sort().join('|')] = 1; }
+function isDistinct(a, b){ a = live(a); b = live(b); const D = S.distinct||{}; for(const sig in D){ const [x,y] = sig.split('|').map(live); if((x===a && y===b) || (x===b && y===a)) return true; } return false; }
+function addAlt(nk, k){ S.alts = S.alts || {}; const a = S.alts[nk] = S.alts[nk] || []; if(!a.includes(k)) a.push(k); }
+function sdgDiff(a, b){ return Math.max(Math.abs(a.s-b.s), Math.abs(a.d-b.d), Math.abs(a.g-b.g)); }
+// <0: kan niet hetzelfde paard zijn; hoger = beter passend
+function matchScore(h, info){
+  if(!h) return null; if(!info) return 0;
+  if(info.id && h.id && String(info.id)!==String(h.id)) return null;
+  if(info.sex && h.sex && info.sex!==h.sex) return null;
+  if(info.breed && h.breed && !sameBreed(info.breed, h.breed)) return null;
+  let sc = 0;
+  if(info.sdg && h.sdg){ const d = sdgDiff(info.sdg, h.sdg); if(d > 1.5) return null; sc -= d; }
+  if(info.owner && h.owner && !h.ownerMe && !/^(jij|serena)$/i.test(info.owner) && info.owner!==h.owner) sc -= .3;
+  return sc;
+}
+function candidatesFor(display){
+  const nk = nameKey(display), sp = splitName(display), base = nameKey(sp.base), set = new Set();
+  const k0 = live(S.nameIndex[nk]); if(k0 && S.horses[k0]) set.add(k0);
+  ((S.alts||{})[nk]||[]).forEach(k => { k = live(k); if(S.horses[k]) set.add(k); });
+  if(!set.size && base) for(const h of Object.values(S.horses)){
+    if(h.virtual) continue; const hp = horseParts(h);
+    if(nameKey(hp.base)===base && (!sp.stal || !hp.stal || nameKey(hp.stal)===nameKey(sp.stal))) set.add(h.key);
+  }
+  return [...set];
+}
+function addQuestion(display, cands, chosen, ctx, info){
+  S.questions = S.questions || [];
+  const sig = nameKey(display) + '|' + cands.slice().sort().join(',');
+  if(S.questions.some(q => q.sig===sig)) return;
+  S.questions.push({sig, display, cands, chosen, ctx, info, date: today()});
+}
+function sameHorse(a, b){
+  a = live(a); b = live(b); const A = S.horses[a], B = S.horses[b];
+  if(!A || !B || a===b) return a===b;
+  if(A.id && B.id) return A.id===B.id;
+  if(nameKey(horseParts(A).base)!==nameKey(horseParts(B).base)) return false;
+  const sa = horseParts(A).stal, sb = horseParts(B).stal; if(sa && sb && nameKey(sa)!==nameKey(sb)) return false;
+  return matchScore(A, {sex:B.sex, breed:B.breed, sdg:B.sdg}) !== null;
+}
+function mergeSame(a, b){ a = live(a); b = live(b); if(a===b) return a; const into = S.horses[a].id ? a : S.horses[b].id ? b : a; mergeInto(into===a ? b : a, into); return into; }
+// Stalmanager wijkt af van Horse Nation: niet overschrijven, wel bijhouden zodat je het in de Stalmanager kunt rechtzetten
+// een nieuwe stamboom van Horse Nation verbetert een oude koppeling: automatisch, alleen bijhouden
+function addFix(k, role, oldK, newK, src){
+  if(oldK && newK && sameHorse(oldK, newK)){ mergeSame(oldK, newK); return; }
+  S.fixes = S.fixes || []; S.fixes.push({k, role, old: oldK, neu: newK, src, date: today()}); if(S.fixes.length > 300) S.fixes = S.fixes.slice(-300);
+}
+function addSmDiff(k, role, hnK, smK){
+  if(hnK && smK && sameHorse(hnK, smK)){ mergeSame(hnK, smK); return; }
+  S.smDiffs = S.smDiffs || []; const sig = [k, role, smK].join('|');
+  if(!S.smDiffs.some(d => d.sig===sig)) S.smDiffs.push({sig, k, role, hn: hnK, sm: smK, date: today()});
+}
+function addConflict(k, role, oldK, newK, src){
+  if(oldK && newK && sameHorse(oldK, newK)){ mergeSame(oldK, newK); return; }
+  S.conflicts = S.conflicts || [];
+  const sig = [k, role, oldK, newK].join('|'); if(S.conflicts.some(c => c.sig===sig)) return;
+  S.conflicts.push({sig, k, role, old: oldK, neu: newK, src, date: today()});
+}
+// vind of maak het juiste paard: paardnummer gaat altijd voor, daarna naam met controle op geslacht, ras en SDG
+function resolveKey(id, display, info, ctx, exclude){
+  display = String(display||'').trim(); const nk = nameKey(display);
+  info = info || {};
+  if(id){
+    const k = 'id:' + id;
+    if(!S.horses[k]){
+      const c = candidatesFor(display).filter(x => x.startsWith('n:') && (matchScore(S.horses[x], info) !== null));
+      S.horses[k] = {key:k, name:display, id:String(id)};
+      if(c.length===1) mergeInto(c[0], k);
+    }
+    S.horses[k].id = String(id);
+    if(nk){ if(!S.nameIndex[nk] || !S.horses[live(S.nameIndex[nk])]) S.nameIndex[nk] = k; else if(live(S.nameIndex[nk])!==k) addAlt(nk, k); }
+    return k;
+  }
+  const c = candidatesFor(display).filter(k => !(exclude && exclude.has(k))).map(k => ({k, sc: matchScore(S.horses[k], info)})).filter(x => x.sc !== null).sort((a,b) => b.sc - a.sc);
+  if(c.length){
+    if(c.length > 1 && Math.abs(c[0].sc - c[1].sc) < .05) addQuestion(display, c.map(x => x.k), c[0].k, ctx||'', info);
+    return c[0].k;
+  }
+  let k = 'n:' + nk;
+  if(S.horses[k]){ let i = 2; while(S.horses[k + '~' + i]) i++; k = k + '~' + i; }
+  S.horses[k] = {key:k, name:display};
+  if(exclude) candidatesFor(display).filter(x => exclude.has(x) && x!==k).forEach(x => markDistinct(x, k));
+  if(!S.nameIndex[nk] || !S.horses[live(S.nameIndex[nk])]) S.nameIndex[nk] = k; else addAlt(nk, k);
+  return k;
+}
+function keyFor(id, display, info, ctx){ return resolveKey(id, display, info, ctx); }
+
+/* --- soort plaktekst herkennen --- */
+function detectType(text){
+  if(/^\s*\{/.test(text)) return 'json';
+  if(/geen ouders van dit paard geregistreerd/i.test(text)) return 'pedless';
+  if(/Paarden van ras/.test(text) && /[♂♀]/.test(text)) return 'ras';
+  if(/Merrie laten dekken|Beschikbare hengsten|Alle hengsten geladen/.test(text) && /\t(Openbaar|Privé|Niet beschikbaar|Eigen gebruik)\s*$/m.test(text)) return 'dek';
+  if(/^\s*Eigenschappen\s*$/m.test(text) && /^\s*(Ras|Geslacht)(\t|\s{2,})/m.test(text)) return 'horse';
+  if(/Stamboom van/i.test(text) || /^\s*[*\-•]?\s*[♂♀].*\/horses\/\d+/m.test(text)) return 'ped';
+  if(/Kies een ras|Top 10 levende|Gemiddelde SDG van dit ras/i.test(text)) return 'top';
+  if((text.match(/[♂♀]/g)||[]).length>=5 && /S\d+\s*D\d+\s*G\d+/.test(text)) return 'ped';
+  return null;
+}
+
+/* --- stamboom inlezen --- */
+function parsePedigree(text){
+  const lines = text.replace(/\r/g,'').split('\n');
+  const nodes = []; let cur = null;
+  for(const raw of lines){
+    const line = raw.replace(/\t/g,'    ');
+    const t = line.trim();
+    const hasHorse = /\/horses\/\d+/.test(t);
+    const sm = t.match(/^(?:[*\-•]\s*)?([♂♀])/);
+    if(sm && (hasHorse || !/\]\(/.test(t))){
+      const indent = line.match(/^\s*/)[0].length;
+      let id = null, display = '', base = null, stal = null;
+      if(hasHorse){
+        let m; LINK.lastIndex = 0;
+        while((m = LINK.exec(t))){ display += m[1]; const im = m[2].match(/\/horses\/(\d+)/); if(im){ id = im[1]; base = m[1]; } else if(/\/user\//.test(m[2])) stal = m[1]; }
+      } else display = t.replace(/^(?:[*\-•]\s*)?[♂♀]\s*/,'');
+      cur = {indent, id, display:stripMarks(display), base: base && stripMarks(base), stal, dead: hasCross(t), sex: sm[1]==='♂'?'M':'F', info:[], sire:null, dam:null};
+      nodes.push(cur); continue;
+    }
+    if(cur && t) cur.info.push(t.replace(LINK,'$1'));
+  }
+  if(!nodes.length) return {error:'Ik vond geen paarden in deze tekst.'};
+  for(const n of nodes){
+    const i = n.info.findIndex(x => /S\d+\s*D\d+\s*G\d+/.test(x));
+    if(i>=0){
+      const m = n.info[i].match(/S(\d+)\s*D(\d+)\s*G(\d+)/);
+      n.sdg = {s:+m[1], d:+m[2], g:+m[3]};
+      if(!n.display && i >= 2){ n.display = n.info.slice(0, i-1).join(''); n.breed = n.info[i-1]; }
+      else n.breed = i>0 ? n.info[0] : null;
+      n.owner = n.info[i+1] || null;
+      n.pred = n.info.slice(i+2, i+3).find(x => /^[A-Z★]$/.test(x)) || null;
+    }
+  }
+  let warn = null;
+  const indents = [...new Set(nodes.map(n=>n.indent))].sort((a,b)=>a-b);
+  if(indents.length > 1){
+    nodes.forEach(n => n.depth = indents.indexOf(n.indent));
+    const stack = [];
+    for(const n of nodes){
+      while(stack.length && stack[stack.length-1].depth >= n.depth) stack.pop();
+      const p = stack[stack.length-1];
+      if(p){ if(n.sex==='M') p.sire = n; else p.dam = n; }
+      stack.push(n);
+    }
+  } else if(typeof window!=='undefined' && window.__pasteDepths && window.__pasteDepths.length===nodes.length){
+    // inspringing ging verloren bij het plakken, maar de opbouw zat in de gekopieerde pagina
+    const D = window.__pasteDepths, min = Math.min(...D);
+    nodes.forEach((n, i) => n.depth = D[i] - min);
+    const stack = [];
+    for(const n of nodes){
+      while(stack.length && stack[stack.length-1].depth >= n.depth) stack.pop();
+      const p = stack[stack.length-1];
+      if(p){ if(n.sex==='M') p.sire = n; else p.dam = n; }
+      stack.push(n);
+    }
+  } else {
+    // geen inspringing: de volgorde is altijd paard, vader(lijn), moeder(lijn).
+    // Komt na een paard een hengst, dan is dat zijn vader; komt er een merrie, dan heeft hij geen (bekende) ouders.
+    let i = 0;
+    (function rec(d){
+      const n = nodes[i++]; if(!n) return null; n.depth = d;
+      if(d < G && nodes[i] && nodes[i].sex==='M'){ n.sire = rec(d+1); if(nodes[i] && nodes[i].sex==='F') n.dam = rec(d+1); }
+      return n;
+    })(0);
+    if(i < nodes.length) warn = 'Bij het plakken is de inspringing weggevallen en ik kon de stamboom niet helemaal volgen. Kopieer de stamboompagina opnieuw en plak met Ctrl/Cmd+V (niet als platte tekst).';
+  }
+  return {nodes, root:nodes[0], warn};
+}
+function applyPedigree(P, maxD){
+  maxD = maxD || G;
+  for(const n of P.nodes) n.key = resolveKey(n.id, n.display, {sex:n.sex, breed:n.breed, sdg:n.sdg, owner:n.owner}, 'stamboom');
+  const K = n => live(n.key);
+  const src = 'stamboom van ' + (P.root ? P.root.display : '');
+  for(const n of P.nodes){
+    if(n.depth===undefined) continue;
+    const k = K(n), h = S.horses[k];
+    h.name = n.display; h.sex = n.sex;
+    if(n.id) h.id = n.id;
+    if(n.breed) h.breed = n.breed;
+    if(n.sdg) h.sdg = n.sdg;
+    if(n.owner) setOwner(h, n.owner);
+    if(n.pred) h.pred = n.pred;
+    if(n.dead){ h.gone = true; h.dead = true; }
+    if(n.stal && n.base){ h.stal = plain(n.stal); h.base = n.base.trim(); learnStal(n.stal); }
+    if(n.depth < maxD){
+      const ns = n.sire ? K(n.sire) : null, nd = n.dam ? K(n.dam) : null;
+      if((h.pedDepth||0) >= 1){
+        if(h.sire && live(h.sire)!==ns) addFix(k, 'vader', live(h.sire), ns, src);
+        if(h.dam && live(h.dam)!==nd) addFix(k, 'moeder', live(h.dam), nd, src);
+      }
+      h.sire = ns; h.dam = nd;
+    }
+    h.pedDepth = Math.max(h.pedDepth||0, maxD - n.depth);
+  }
+  const rk = K(P.root);
+  linkToTop(rk);
+  return rk;
+}
+// koppel een paard aan de toplijst, ook als de naam net anders geschreven is
+function linkToTop(rk){
+  const h = S.horses[rk]; if(!h) return null;
+  for(const b in S.snaps){
+    const sn = latestSnap(b); if(!sn) continue;
+    let e = sn.list.find(x => live(x.key)===rk || live(S.nameIndex[x.nk])===rk);
+    if(!e){
+      const base = nameKey(horseParts(h).base);
+      const cands = sn.list.filter(x => x.sex===h.sex && nameKey(splitName(x.display).base)===base);
+      e = cands.length===1 ? cands[0] : cands.find(x => h.sdg && x.sdg && x.sdg.s===h.sdg.s && x.sdg.d===h.sdg.d && x.sdg.g===h.sdg.g);
+      if(!e && h.sdg) e = sn.list.find(x => x.sex===h.sex && x.sdg && x.sdg.s===h.sdg.s && x.sdg.d===h.sdg.d && x.sdg.g===h.sdg.g && nameKey(x.display).includes(base));
+      if(e && matchScore(h, {sex:e.sex, sdg:e.sdg}) === null) e = null;
+      if(e){ const old = live(e.key) || live(S.nameIndex[e.nk]); if(old && old!==rk && S.horses[old] && old.startsWith('n:') && !S.horses[old].id) mergeInto(old, rk); e.key = rk; S.nameIndex[e.nk] = rk; }
+    }
+    if(e) return {breed:b, e};
+  }
+  return null;
+}
+
+/* --- toplijst inlezen --- */
+function parseTop(text){
+  const lines = text.replace(/\r/g,'').split('\n').map(l => l.replace(LINK, (m,t,u) => { const im = u.match(/\/horses\/(\d+)/); return im ? t+'⟦'+im[1]+'⟧' : t; }));
+  let breed = null, avg = null;
+  const ki = lines.findIndex(l => /Kies een ras/i.test(l));
+  for(let i = Math.max(0,ki); i < lines.length; i++){
+    const m = lines[i].trim().match(/^(.+?)\s*\((\d+)\)$/);
+    if(m && !/Leden online/i.test(m[1])){ breed = m[1].trim(); break; }
+  }
+  const am = text.match(/Gemiddelde SDG van dit ras:\s*S(\d+)\s*D(\d+)\s*G(\d+)/);
+  if(am) avg = {s:+am[1], d:+am[2], g:+am[3]};
+  const list = []; let sex = null, e = null;
+  for(const raw of lines){
+    const t = raw.trim(); if(!t) continue;
+    if(/^Hengsten$/i.test(t)){ sex='M'; e=null; continue; }
+    if(/^Merries$/i.test(t)){ sex='F'; e=null; continue; }
+    if(!sex) continue;
+    const coi = t.match(/([\d.,]+)\s*%\s*S(\d+)\s*D(\d+)\s*G(\d+)(?:\s+([\d.,]+)\s*jaar)?/);
+    const rk = t.match(/^(🥇|🥈|🥉|\d{1,2})(?:\s+(.*))?$/u);
+    if(rk && !coi && (!e || e.done)){
+      const rank = {'🥇':1,'🥈':2,'🥉':3}[rk[1]] || +rk[1];
+      e = {rank, sex, raw:'', owner:[], pred:null, done:false}; list.push(e);
+      if(rk[2] && /[♂♀]/.test(rk[2])) e.raw = rk[2];
+      continue;
+    }
+    if(!e || e.done) continue;
+    if(!e.raw){ if(/[♂♀]/.test(t)) e.raw = t; else if(t.length<=2) e.pred = t; continue; }
+    if(coi){ e.coi = num(coi[1]); e.sdg = {s:+coi[2], d:+coi[3], g:+coi[4]}; e.age = coi[5] ? num(coi[5]) : null; e.done = true; continue; }
+    e.owner.push(t);
+  }
+  const out = list.filter(x => x.done).map(x => {
+    const idm = x.raw.match(/⟦(\d+)⟧/);
+    const display = x.raw.replace(/⟦\d+⟧/g,'').replace(/[♂♀]/g,'').trim();
+    return {rank:x.rank, sex:x.sex, id:idm?idm[1]:null, display, nk:nameKey(display), owner:x.owner.join(' ').replace(/⟦\d+⟧/g,'').trim(), coi:x.coi, sdg:x.sdg, age:x.age, pred:x.pred};
+  });
+  if(!breed || !out.length) return {error:'Ik kon de toplijst niet lezen. Kopieer de hele pagina (Toplijsten → Per ras) en probeer het nog eens.'};
+  return {breed, avg, list:out};
+}
+function applyTop(T){
+  const used = new Set();
+  for(const e of T.list){
+    const k = resolveKey(e.id, e.display, {sex:e.sex, breed:T.breed, sdg:e.sdg, owner:e.owner}, 'toplijst', used), h = S.horses[k];
+    e.key = k; used.add(k);
+    h.name = h.name || e.display; h.sex = e.sex; h.breed = T.breed;
+    setOwner(h, e.owner); h.sdg = e.sdg; h.gameCOI = e.coi;
+    if(e.pred) h.pred = e.pred;
+    if(e.id) h.id = e.id;
+  }
+  const snap = {date:today(), avg:T.avg, list:T.list.map(({id,...r})=>r)};
+  const arr = S.snaps[T.breed] = S.snaps[T.breed] || [];
+  const i = arr.findIndex(s => s.date===snap.date);
+  if(i>=0) arr[i] = Object.assign(arr[i], snap); else arr.push(snap);
+  arr.sort((a,b) => a.date.localeCompare(b.date));
+  S.breed = T.breed;
+  for(const k in S.horses) if((S.horses[k].pedDepth||0) >= G && k.startsWith('id:')) linkToTop(k);
+}
+
+/* --- Stalmanager-backup inlezen --- */
+function smVariants(h){
+  const n = String(h.name||'').trim(), s = String(h.stalnaam||'').trim();
+  return s ? [s+n, n+s, s+' '+n, n+' '+s] : [n];
+}
+function applyStalmanager(D){
+  const own = (D.groups||[]).flatMap(g => g.subgroups||[]).flatMap(s => s.items||[]).filter(h => h && h.kind==='horse');
+  const ownSet = new Set(own);
+  const all = [...own, ...(D.externalHorses||[])].filter(h => h && h.name && String(h.name).trim());
+  if(!all.length) return {error:'In deze Stalmanager-backup staan geen paarden.'};
+  for(const k in S.horses){ const x = S.horses[k]; delete x.dek; delete x.mine; delete x.mineDek; }
+  const byInt = {}, smKey = new Map();
+  const smInfo = h => { const s = parseFloat(h.sdgS), d = parseFloat(h.sdgD), g = parseFloat(h.sdgG); return {sex: h.gender==='H' ? 'M' : h.gender==='M' ? 'F' : null, breed: h.ras || null, sdg: (!isNaN(s) && !isNaN(d) && !isNaN(g)) ? {s,d,g} : null, owner: h.eigenaar || null}; };
+  for(const h of all){
+    if(h.id) byInt[h.id] = h;
+    const vs = smVariants(h), info = smInfo(h);
+    let k;
+    if(h.hnid) k = resolveKey(String(h.hnid), vs[0], info, 'Stalmanager');
+    else {
+      for(const v of vs){ const c = candidatesFor(v).filter(x => (matchScore(S.horses[x], info) !== null)); if(c.length){ k = c[0]; break; } }
+      if(!k) k = resolveKey(null, vs[0], info, 'Stalmanager');
+    }
+    smKey.set(h, k);
+    vs.forEach(v => { const nk = nameKey(v); if(!S.nameIndex[nk] || !S.horses[live(S.nameIndex[nk])]) S.nameIndex[nk] = k; });
+  }
+  const resolve = h => live(smKey.get(h));
+  const byName = (nm, info) => {
+    nm = String(nm||'').trim(); if(!nm) return null;
+    const m = nm.match(/^(.*?)\s*\((.+)\)$/);
+    const tries = m ? [m[2]+m[1], m[1]+m[2], nm] : [nm];
+    for(const t of tries){ const c = candidatesFor(t).filter(x => (matchScore(S.horses[x], info) !== null)); if(c.length) return c[0]; }
+    const k = resolveKey(null, tries[0], info, 'Stalmanager'); S.horses[k].name = S.horses[k].name || nm; return k;
+  };
+  const parentKey = (h, role) => {
+    const hn = role==='sire' ? h.sireHnid : h.damHnid, nm = role==='sire' ? h.sireName : h.damName;
+    if(hn){ const k = 'id:'+hn; if(!S.horses[k]){ S.horses[k] = {key:k, name:String(nm||'').trim()}; if(nm) S.nameIndex[nameKey(nm)] = S.nameIndex[nameKey(nm)] || k; } return k; }
+    const rf = role==='sire' ? h.sireRef : h.damRef;
+    if(rf && byInt[rf]) return resolve(byInt[rf]) || null;
+    return nm ? byName(nm, {sex: role==='sire' ? 'M' : 'F'}) : null;
+  };
+  let linked = 0;
+  for(const h of all){
+    const k = resolve(h), x = S.horses[k]; if(!x) continue;
+    if(!x.name) x.name = smVariants(h)[0];
+    if(h.stalnaam && String(h.stalnaam).trim() && !x.stal){ x.stal = plain(h.stalnaam); x.base = String(h.name).trim(); learnStal(h.stalnaam); }
+    if(!x.sex && (h.gender==='H' || h.gender==='M')) x.sex = h.gender==='H' ? 'M' : 'F';
+    if(!x.breed && h.ras) x.breed = h.ras;
+    { const s = parseFloat(h.sdgS), d = parseFloat(h.sdgD), g = parseFloat(h.sdgG); if(!isNaN(s) && !isNaN(d) && !isNaN(g)){ if(!x.sdg) x.sdg = {s, d, g}; if(!x.sdgX && [h.sdgS,h.sdgD,h.sdgG].some(v => /[.,]\d/.test(String(v)))) x.sdgX = {s, d, g}; } }
+    if(x.gameCOI==null && h.coiHN!=null && h.coiHN!=='') x.gameCOI = num(h.coiHN);
+    if(h.hnid) x.id = String(h.hnid);
+    const isMine = ownSet.has(h);
+    if(isMine){ x.mine = true; if(h.gender==='H' && /heart/.test(String(h.status||''))) x.mineDek = true; }
+    else if(h.dekhengst && h.gender==='H') x.dek = true;
+    if(!x.owner && h.eigenaar) setOwner(x, h.eigenaar);
+    const sk = parentKey(h,'sire'), dk = parentKey(h,'dam');
+    if(sk || dk){
+      if((x.pedDepth||0) >= 1){
+        if(x.sire && sk && live(x.sire)!==sk) addSmDiff(x.key, 'vader', live(x.sire), sk);
+        if(x.dam && dk && live(x.dam)!==dk) addSmDiff(x.key, 'moeder', live(x.dam), dk);
+      }
+      if((x.pedDepth||0) < 1){ x.sire = sk; x.dam = dk; linked++; }
+      else { if(!x.sire && sk && x.sire===undefined) x.sire = sk; if(!x.dam && dk && x.dam===undefined) x.dam = dk; }
+      x.pedDepth = Math.max(x.pedDepth||0, 1);
+    } else if(/stamboomloos/i.test(h.pedigree||'') && (x.pedDepth||0) < 1){
+      x.sire = null; x.dam = null; x.pedDepth = 99;
+    }
+  }
+  return {n: all.length, linked};
+}
+function readJsonData(obj){
+  if(obj && obj.horses && obj.snaps) return 'radar';
+  if(obj && (obj.groups || obj.externalHorses)) return 'stal';
+  return null;
+}
+
+/* --- Ras zoeken: lijst met alle paarden van een ras --- */
+function parseRasPage(text){
+  const L = text.replace(/\r/g,'').split('\n').map(l => l.replace(LINK, (m,t,u) => { const im = u.match(/\/horses\/(\d+)/); return im ? t+'⟦'+im[1]+'⟧' : t; })), out = [];
+  for(let i = 0; i < L.length; i++){
+    const m = L[i].trim().match(/^(.+?)\s*([♂♀])\s*$/); if(!m) continue;
+    const owner = (L[i+1]||'').trim();
+    let st = null;
+    for(let j = i+2; j < Math.min(L.length, i+4); j++){ const x = L[j].match(/([\d,]+)%\s+(\S[^\t]*?)\s+S(\d+)\s*D(\d+)\s*G(\d+)/); if(x){ st = x; break; } }
+    if(!st) continue;
+    const idm = m[1].match(/⟦(\d+)⟧/);
+    out.push({display: m[1].replace(/⟦\d+⟧/g,'').trim(), id: idm ? idm[1] : null, sex: m[2]==='♂' ? 'M' : 'F', owner: owner.replace(/⟦\d+⟧/g,''), coi: num(st[1]), breed: st[2].trim(), sdg: {s:+st[3], d:+st[4], g:+st[5]}});
+  }
+  return out.length ? out : null;
+}
+function applyRasPage(R){
+  let n = 0; const used = new Set();
+  for(const r of R){
+    const k = resolveKey(r.id, r.display, {sex:r.sex, breed:r.breed, sdg:r.sdg, owner:r.owner}, 'rassenlijst', used), h = S.horses[k]; used.add(k);
+    h.name = h.name || r.display; h.sex = h.sex || r.sex; h.breed = h.breed || r.breed;
+    if(!h.sdg) h.sdg = r.sdg; if(h.gameCOI==null) h.gameCOI = r.coi;
+    setOwner(h, r.owner);
+    const p = splitName(r.display); if(p.stal && !h.stal){ h.stal = plain(p.stal); h.base = p.base; }
+    n++;
+  }
+  return n;
+}
+
+/* --- Merrie dekken: alle hengsten met hun dekstatus --- */
+const DEK_STATUS = [['open','Openbaar'],['prive','Privé'],['nee','Niet beschikbaar'],['eigen','Eigen gebruik']];
+function dekStatusOf(t){ t = String(t||''); return /openbaar/i.test(t) ? 'open' : /priv/i.test(t) ? 'prive' : /eigen gebruik/i.test(t) ? 'eigen' : /niet beschikbaar/i.test(t) ? 'nee' : 'anders'; }
+function parseDekPage(text){
+  const L = text.replace(/\r/g,'').split('\n'), rows = [];
+  for(let i = 0; i < L.length; i++){
+    const c = L[i].split('\t'); if(c.length < 4 || /[♂♀]/.test(L[i])) continue;
+    const sm = L[i].match(/S\s*([\d.,]+)\s*D\s*([\d.,]+)\s*G\s*([\d.,]+)/); if(!sm) continue;
+    let coi = null, owner = '', status = '';
+    for(let j = i+1; j < L.length && j <= i+4; j++){
+      if(L[j].split('\t').length >= 4 && /S\s*[\d.,]+\s*D/.test(L[j])) break;
+      const pm = L[j].match(/^\s*([\d.,]+)%\t(?:([\d.,]+)%\t)?([^\t]*)\t([^\t]*)/);
+      if(pm){ coi = num(pm[1]); owner = pm[3].trim(); status = pm[4].trim(); break; }
+    }
+    if(!owner && coi===null) continue;
+    const f = x => parseFloat(String(x).replace(',','.'));
+    rows.push({display:c[0].trim(), breed:(c[1]||'').trim(), sdg:{s:f(sm[1]), d:f(sm[2]), g:f(sm[3])}, coi, owner, status:dekStatusOf(status)});
+  }
+  return rows.length ? {rows, all:/Alle hengsten geladen/.test(text)} : null;
+}
+function applyDekPage(D){
+  const used = new Set(), breeds = {}, td = today();
+  for(const r of D.rows){
+    const k = resolveKey(null, r.display, {sex:'M', breed:r.breed, sdg:r.sdg, owner:r.owner}, 'Merrie dekken', used);
+    used.add(k);
+    const h = S.horses[k];
+    h.name = h.name || r.display; h.sex = 'M'; h.breed = r.breed || h.breed; h.sdg = r.sdg; h.sdgX = r.sdg;
+    if(r.coi!=null) h.gameCOI = r.coi;
+    if(/^jij$/i.test(r.owner)) setOwner(h, 'jij'); else { delete h.ownerMe; setOwner(h, r.owner); }
+    h.dekStatus = r.status; h.dekSeen = td;
+    const bk = breedKey(r.breed); (breeds[bk] = breeds[bk] || {name:r.breed, n:0, c:{}, mine:0, mineOpen:0});
+    const B = breeds[bk]; B.n++; B.c[r.status] = (B.c[r.status]||0) + 1; if(h.ownerMe){ B.mine++; if(r.status==='open') B.mineOpen++; }
+  }
+  S.dekLists = S.dekLists || {};
+  for(const bk in breeds){
+    if(D.all) for(const k in S.horses){ const h = S.horses[k]; if(h.dekStatus && h.dekSeen!==td && breedKey(h.breed)===bk){ delete h.dekStatus; } }
+    S.dekLists[bk] = {date:td, n:breeds[bk].n, c:breeds[bk].c, name:breeds[bk].name};
+  }
+  return Object.values(breeds);
+}
+
+/* --- paardpagina inlezen (dekkingen en verwachte veulens) --- */
+function parseHorsePage(text){
+  const R = text.replace(/\r/g,'').split('\n'), L = R.map(l => l.replace(LINK,'$1')), T = L.map(x => x.trim());
+  const e = T.indexOf('Eigenschappen'); if(e < 1) return null;
+  const name = T[e-1];
+  let b0 = e-1; while(b0 > 0 && (T[b0-1]===name || !T[b0-1])) b0--;
+  const before = T[b0-1] || '';
+  const stal = before && before!==name && before.length <= 30 && !/^[🐴«]/.test(before) && !/\s{2,}|\t/.test(before) ? before : '';
+  const esc2 = k => k.replace(/[()]/g, m => '\\'+m);
+  const kv = k => { const re = new RegExp('^\\s*' + esc2(k) + '(?:\\t|\\s{2,}|:\\s*)\\s*(.+?)\\s*$'); for(let i = e; i < L.length; i++){ const m = L[i].match(re); if(m) return m[1]; } return ''; };
+  const o = {name, stal, display: stal ? stal + name : name};
+  o.breed = kv('Ras') || null;
+  const g = kv('Geslacht'); o.sex = /hengst/i.test(g) ? 'M' : /merrie/i.test(g) ? 'F' : null;
+  const sx = (kv('SDG (exact)') || kv('SDG')).match(/S\s*([\d.,]+)\s*D\s*([\d.,]+)\s*G\s*([\d.,]+)/);
+  const fd = x => parseFloat(String(x).replace(',', '.'));
+  if(sx) o.sdg = {s:fd(sx[1]), d:fd(sx[2]), g:fd(sx[3])};
+  o.rawSdgLine = kv('SDG (exact)') ? 'SDG (exact)' : '';
+  const ic = kv('Inteeltcoëfficiënt').match(/([\d.,]+)/); o.coi = ic ? num(ic[1]) : null;
+  o.owner = kv('Eigenaar') || null;
+  o.pension = /pensioen/i.test(kv('Status')) || /met pensioen gegaan/i.test(text);
+  o.deceased = /overleden/i.test(kv('Status'));
+  const vv = kv('Veulen verwacht').match(/(\d{1,2}-\d{1,2}-\d{4})(?:\s+van\s+(.+))?/);
+  if(vv) o.expecting = {date: isoDate(vv[1]), sire: (vv[2]||'').trim()};
+  const gv = kv('Geslacht veulen'); o.foalSex = /hengst|♂/i.test(gv) ? 'M' : /merrie|♀/i.test(gv) ? 'F' : null;
+  o.open = /Beschikbaar als dekhengst|Dekgeld \(Ħ\)|Ter dekking/i.test(text);
+  o.exp = []; o.kids = [];
+  const si = T.findIndex((x, i) => i > e && x==='Stamboom');
+  if(si > 0){
+    const ns = [];
+    for(let j = si+1; j < T.length; j++){
+      if(T[j]==='Nakomelingen' || /Horse Nation ©|Download in de App Store/.test(T[j])) break;
+      if((T[j]==='♂' || T[j]==='♀') && T[j+1]){
+        let id = null, display = '', m; LINK.lastIndex = 0;
+        while((m = LINK.exec(R[j+1]))){ display += m[1]; const im = m[2].match(/\/horses\/(\d+)/); if(im) id = im[1]; }
+        if(!display) display = T[j+1];
+        ns.push({sex: T[j]==='♂' ? 'M' : 'F', id, display: display.trim(), info:[], sire:null, dam:null}); j++;
+      }
+    }
+    const depth = {3:1, 7:2, 15:3, 31:4}[ns.length];
+    if(depth){
+      let i = 0;
+      (function rec(d){ const n = ns[i++]; if(!n) return null; n.depth = d; if(d < depth){ for(const c of [rec(d+1), rec(d+1)]){ if(!c) continue; if(c.sex==='M') n.sire = c; else n.dam = c; } } return n; })(0);
+      o.tree = {nodes: ns, root: ns[0], depth};
+    }
+  }
+  const k = T.indexOf('Nakomelingen', e);
+  if(k > 0){
+    const hm = /^\s*(.+?)\s*([♂♀])\s*\t\s*([^\t]+?)\s*\t\s*S\s*([\d.,]+)\s*D\s*([\d.,]+)\s*G\s*([\d.,]+)/;
+    for(let i = k+1; i < L.length; i++){
+      if(/Horse Nation ©/.test(L[i])) break;
+      const x = L[i].match(/^\s*(.+?)\t\s*(\d{1,2}-\d{1,2}-\d{4})\s*$/);
+      if(x){ o.exp.push({mare: x[1].trim(), date: isoDate(x[2])}); continue; }
+      const m = L[i].match(hm);
+      if(m) o.kids.push({name: m[1].trim(), sex: m[2]==='♂' ? 'M' : 'F', breed: m[3].trim(), sdg: {s:num(m[4]), d:num(m[5]), g:num(m[6])}});
+    }
+  }
+  return o;
+}
+function isoDate(d){ const m = String(d).match(/(\d{1,2})-(\d{1,2})-(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : null; }
+function findOrCreate(display, sex, breed, sdg, ctx){
+  display = stripUnconf(display); if(!display) return null;
+  const k = resolveKey(null, display, {sex, breed, sdg}, ctx||'');
+  const h = S.horses[k]; h.name = h.name || display; if(sex && !h.sex) h.sex = sex; if(breed && !h.breed) h.breed = breed;
+  return k;
+}
+const UNCONF = /\s*\((nog )?niet bevestigd\)\s*$/i;
+const stripUnconf = n => String(n||'').replace(UNCONF, '').trim();
+function addCovering(sire, dam, date, breed, unconfirmed){
+  if(!sire || !dam) return;
+  S.coverings = S.coverings || [];
+  const c = S.coverings.find(x => x.sire===sire && x.dam===dam);
+  if(c){ c.date = date || c.date; c.breed = breed || c.breed; c.unconfirmed = !!unconfirmed; } else S.coverings.push({sire, dam, date, breed, unconfirmed: !!unconfirmed});
+}
+// oude fouten opruimen: "(nog niet bevestigd)" in de naam, en stalnamen van één letter
+function cleanupData(){
+  S.stals = (S.stals||[]).filter(x => String(x).length >= 2);
+  for(const h of Object.values(S.horses)){ if(h && h.stal && h.base && h.name){ const n = nameKey(h.name); if(n!==nameKey(h.stal + h.base) && n!==nameKey(h.base + h.stal)){ delete h.stal; delete h.base; } } }
+  for(const k of Object.keys(S.horses)){ const h = S.horses[k]; if(h && h.name && /[✝✨†]/.test(h.name)){ if(hasCross(h.name)){ h.gone = true; h.dead = true; } h.name = stripMarks(h.name); if(h.base) h.base = stripMarks(h.base); } }
+  // zelfde naam, één zonder nummer en één met: samenvoegen
+  const byName = {};
+  for(const h of Object.values(S.horses)){ if(h.virtual) continue; const p = horseParts(h); (byName[nameKey((p.stal||'') + p.base)] = byName[nameKey((p.stal||'') + p.base)] || []).push(h.key); }
+  for(const ks of Object.values(byName)){ if(ks.length < 2) continue; const withId = ks.filter(k => S.horses[k] && S.horses[k].id); if(withId.length!==1) continue; ks.forEach(k => { if(S.horses[k] && !S.horses[k].id && !isDistinct(k, withId[0]) && sameHorse(k, withId[0])) mergeInto(k, withId[0]); }); }
+  // SDG zonder punt (9.9 werd 99) terugzetten, eigenaar opschonen
+  for(const h of Object.values(S.horses)){
+    if(h.sdg && ['s','d','g'].some(x => h.sdg[x] > 20)) ['s','d','g'].forEach(x => { if(h.sdg[x] > 20) h.sdg[x] = h.sdg[x] / 10; });
+    if(h.owner){ const o = cleanOwner(h.owner); if(o!==h.owner) h.owner = o; if(isRetired(o)) h.retired = true; }
+  }
+  // twee paarden zonder nummer met precies dezelfde naam, stal, geslacht en SDG: samenvoegen
+  const exact = {};
+  for(const h of Object.values(S.horses)){ if(h.virtual || h.id || !h.name) continue; const p = horseParts(h); const sig = [nameKey((p.stal||'') + p.base), h.sex||'', h.sdg ? [h.sdg.s,h.sdg.d,h.sdg.g].join('/') : ''].join('|'); (exact[sig] = exact[sig] || []).push(h.key); }
+  for(const ks of Object.values(exact)) if(ks.length > 1) ks.slice(1).forEach(k => { if(S.horses[k] && S.horses[ks[0]] && !isDistinct(k, ks[0])) mergeInto(k, ks[0]); });
+  // nog een ronde: zelfde naam, één met nummer
+  for(const ks of Object.values((() => { const b = {}; for(const h of Object.values(S.horses)){ if(h.virtual || !h.name) continue; const p = horseParts(h); (b[nameKey((p.stal||'') + p.base)] = b[nameKey((p.stal||'') + p.base)] || []).push(h.key); } return b; })())){
+    if(ks.length < 2) continue; const withId = ks.filter(k => S.horses[k] && S.horses[k].id); if(withId.length!==1) continue;
+    ks.forEach(k => { if(S.horses[k] && !S.horses[k].id && !isDistinct(k, withId[0]) && sameHorse(k, withId[0])) mergeInto(k, withId[0]); });
+  }
+  // oude conflicten: Stalmanager-verschillen en verbeteringen uit nieuwe stambomen zijn geen taak meer
+  (S.conflicts||[]).forEach(c => {
+    if(c.done) return;
+    if(c.old && c.neu && sameHorse(c.old, c.neu)){ mergeSame(c.old, c.neu); c.done = true; return; }
+    if(/Stalmanager/.test(c.src||'')){ S.smDiffs = S.smDiffs || []; if(!S.smDiffs.some(d => d.k===c.k && d.role===c.role && d.sm===c.neu)) S.smDiffs.push({sig:[c.k,c.role,c.neu].join('|'), k:c.k, role:c.role, hn:c.old, sm:c.neu, date:c.date}); c.done = true; return; }
+    if(/^stamboom/.test(c.src||'')){ S.fixes = S.fixes || []; S.fixes.push({k:c.k, role:c.role, old:c.old, neu:c.neu, src:c.src, date:c.date}); c.done = true; }
+  });
+  S.smDiffs = (S.smDiffs||[]).filter(d => { const h = S.horses[live(d.k)]; if(!h) return false; const cur = live(h[d.role==='vader' ? 'sire' : 'dam']); return !(cur && live(d.sm)===cur) && !(d.hn && d.sm && sameHorse(d.hn, d.sm)); });
+  for(const k of Object.keys(S.horses)){
+    const h = S.horses[k]; if(!h) continue;
+    if(h.stal && String(h.stal).length < 2){ delete h.stal; delete h.base; }
+    if(h.name && UNCONF.test(h.name)){
+      const nm = stripUnconf(h.name); h.name = nm; delete h.stal; delete h.base;
+      const c = candidatesFor(nm).filter(x => x!==k && S.horses[x] && (matchScore(S.horses[x], {sex:h.sex, breed:h.breed}) !== null));
+      if(c.length===1) mergeInto(k, c[0]);
+      else { for(const nk in S.nameIndex) if(S.nameIndex[nk]===k) delete S.nameIndex[nk]; if(!S.nameIndex[nameKey(nm)]) S.nameIndex[nameKey(nm)] = k; else addAlt(nameKey(nm), k); }
+    }
+  }
+}
+function applyHorsePage(o){
+  let k = null;
+  if(o.tree){ k = applyPedigree(o.tree, o.tree.depth); o.display = o.tree.root.display; }
+  if(!k) k = findOrCreate(o.display, o.sex, o.breed);
+  const h = S.horses[k];
+  h.name = h.name || o.display;
+  if(o.stal){ h.stal = plain(o.stal); h.base = o.name; learnStal(o.stal); }
+  if(o.sex) h.sex = o.sex; if(o.breed) h.breed = o.breed; if(o.sdg){ h.sdg = o.sdg; if(/SDG \(exact\)/.test(o.rawSdgLine||'')) h.sdgX = o.sdg; }
+  if(o.coi!=null) h.gameCOI = o.coi; if(o.owner) setOwner(h, o.owner);
+  if(o.pension){ h.retired = true; h.pension = true; }
+  if(o.deceased){ h.gone = true; h.dead = true; }
+  if(h.sex==='M' && o.open) h.dekOpen = true;
+  let n = 0;
+  if(h.sex==='F' && o.expecting && o.expecting.sire){ addCovering(findOrCreate(stripUnconf(o.expecting.sire), 'M', o.breed), k, o.expecting.date, o.breed, UNCONF.test(o.expecting.sire)); n++; }
+  if(h.sex==='M') for(const x of o.exp){ addCovering(k, findOrCreate(stripUnconf(x.mare), 'F', o.breed), x.date, o.breed, UNCONF.test(x.mare)); n++; }
+  for(const kid of o.kids){
+    const kk = findOrCreate(kid.name, kid.sex, kid.breed, kid.sdg, 'nakomelingen'), x = S.horses[kk];
+    if(!x.sdg) x.sdg = kid.sdg;
+    if(x.sex && x.sex!==kid.sex) continue;
+    const vm = kid.name.match(/veulen van\s+(.+)$/i);
+    if(h.sex==='M' && !x.sire){ x.sire = k; }
+    if(h.sex==='F' && !x.dam){ x.dam = k; }
+    if(h.sex==='M' && vm && !x.dam){ x.dam = findOrCreate(vm[1], 'F', kid.breed); }
+    if(x.sire && x.dam) x.pedDepth = Math.max(x.pedDepth||0, 1);
+  }
+  const top = linkToTop(k);
+  return {key:k, coverings:n, kids:o.kids.length, top};
+}
+// verwachte veulens tijdelijk als paard toevoegen, rekenen, en weer weghalen
+function withFoals(breed, fn){
+  const list = (S.coverings||[]).filter(c => sameBreed(c.breed || (S.horses[c.dam]||{}).breed, breed) && (!c.date || c.date >= addDays(today(), -2)));
+  const foals = list.map((c, i) => { const key = 'v:'+i; S.horses[key] = {key, virtual:true, sire:c.sire, dam:c.dam, pedDepth:1, breed, name:'veulen'}; return {key, c}; });
+  PC = {}; PL = {};
+  try{ return fn(foals); } finally { foals.forEach(f => delete S.horses[f.key]); PC = {}; PL = {}; }
+}
+function addDays(iso, n){ const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+/* --- rekenen --- */
+function known(k, d){
+  if(d <= 0) return true;
+  const h = S.horses[k]; if(!h) return false;
+  if((h.pedDepth||0) >= d) return true;
+  if((h.pedDepth||0) < 1) return false;
+  return (!h.sire || known(h.sire, d-1)) && (!h.dam || known(h.dam, d-1));
+}
+function pathsFrom(k, maxD){
+  const res = [];
+  (function go(key, path){
+    res.push({key, path});
+    if(path.length-1 >= maxD) return;
+    const h = S.horses[key]; if(!h) return;
+    if(h.sire) go(h.sire, [...path, h.sire]);
+    if(h.dam) go(h.dam, [...path, h.dam]);
+  })(k, [k]);
+  return res;
+}
+// Wright: som over gedeelde voorouders van ½^(n1+n2+1), binnen 4 generaties van het veulen
+function coiPair(s, d){
+  const ps = pathsFrom(s, G-1), pd = pathsFrom(d, G-1), by = {};
+  pd.forEach(p => (by[p.key] = by[p.key] || []).push(p));
+  let sum = 0; const contrib = {};
+  for(const a of ps){
+    const bs = by[a.key]; if(!bs) continue;
+    const setA = new Set(a.path);
+    for(const b of bs){
+      if(b.path.some(x => x!==a.key && setA.has(x))) continue;
+      const v = Math.pow(.5, (a.path.length-1) + (b.path.length-1) + 1);
+      sum += v; contrib[a.key] = (contrib[a.key]||0) + v;
+    }
+  }
+  return {coi:sum*100, contrib};
+}
+let PC = {};
+function pair(s, d){
+  const ck = s+'|'+d; if(ck in PC) return PC[ck];
+  return PC[ck] = (known(s, G-1) && known(d, G-1)) ? coiPair(s, d) : null;
+}
+function ownCOI(k){
+  const h = S.horses[k]; if(!h || !known(k, G)) return null;
+  if(!h.sire || !h.dam) return {coi:0, contrib:{}};
+  return pair(h.sire, h.dam);
+}
+function slots(k){ // voorouders per positie, generatie 1..4
+  const gens = [[k]];
+  for(let g = 1; g <= G; g++){
+    const prev = gens[g-1], row = [];
+    for(const p of prev){ const h = p && S.horses[p]; row.push(h ? (h.sire||null) : null, h ? (h.dam||null) : null); }
+    gens.push(row);
+  }
+  return gens;
+}
+function uniqueAnc(k){
+  if(!known(k, G)) return null;
+  const all = slots(k).slice(1).flat().filter(Boolean);
+  return {filled: all.length, unique: new Set(all).size};
+}
+function latestSnap(b){ const a = S.snaps[b] || []; return a[a.length-1] || null; }
+function group(b, snap){
+  snap = snap || latestSnap(b); const res = {M:[], F:[], snap};
+  if(!snap) return res;
+  for(const e of snap.list){ let k = live(e.key); if(!k || !S.horses[k]) k = live(S.nameIndex[e.nk]); res[e.sex].push({e, k, h: S.horses[k]}); }
+  return res;
+}
+// inteelt die de top accepteert (in %). 0 = alleen echt inteeltvrij. Jouw eigen planning rekent altijd met 0.
+const TL = () => +(S.topCoi||0);
+const inLim = (c, lim) => r2(c) <= (lim==null ? TL() : lim) + 1e-9;
+function comboStats(g){
+  let free = 0, checked = 0;
+  for(const m of g.M) for(const f of g.F){ const r = pair(m.k, f.k); if(r){ checked++; if(inLim(r.coi)) free++; } }
+  return {free, checked, total: g.M.length * g.F.length};
+}
+function partners(x, g){
+  const others = x.e.sex==='M' ? g.F : g.M; let free = 0, checked = 0;
+  for(const o of others){ const r = x.e.sex==='M' ? pair(x.k, o.k) : pair(o.k, x.k); if(r){ checked++; if(inLim(r.coi)) free++; } }
+  return {free, checked, total: others.length};
+}
+function ownerStats(g){
+  const by = {};
+  for(const x of [...g.M, ...g.F]){
+    const o = x.e.owner || '?';
+    const s = by[o] = by[o] || {owner:o, M:[], F:[], cois:[]};
+    s[x.e.sex].push(x); s.cois.push(x.e.coi);
+  }
+  for(const o in by){
+    const s = by[o]; s.own = comboStats({M:s.M, F:s.F});
+    const outM = {M:s.M, F:g.F.filter(f => f.e.owner!==o)}, outF = {M:g.M.filter(m => m.e.owner!==o), F:s.F};
+    const a = comboStats(outM), b = comboStats(outF);
+    s.out = {free:a.free+b.free, checked:a.checked+b.checked, total:a.total+b.total};
+    s.avg = s.cois.reduce((p,c)=>p+c,0) / s.cois.length;
+  }
+  return Object.values(by).sort((a,b) => (b.M.length+b.F.length) - (a.M.length+a.F.length) || a.owner.localeCompare(b.owner));
+}
+function ancestorStats(g){
+  const xs = [...g.M, ...g.F].filter(x => known(x.k, G)), acc = {};
+  for(const x of xs){
+    const seen = {};
+    slots(x.k).slice(1).forEach((row, gi) => row.forEach(a => { if(a) seen[a] = (seen[a]||0) + Math.pow(.5, gi+1); }));
+    for(const a in seen){ const s = acc[a] = acc[a] || {key:a, n:0, sum:0}; s.n++; s.sum += seen[a]; }
+  }
+  return {n: xs.length, list: Object.values(acc).filter(s => s.n >= 2).sort((a,b) => b.n - a.n || b.sum - a.sum)};
+}
+/* --- dekaanbod: wat als jouw hengsten niet meer meedoen --- */
+const sameBreed = (a, b) => plain(a).toLowerCase() === plain(b).toLowerCase();
+const isMineSt = h => !!(h && (h.ownerMe || h.mineDek));
+const breedKey = b => plain(b).toLowerCase();
+function dekPool(b){
+  const L = (S.dekLists||{})[breedKey(b)];
+  if(L) return Object.values(S.horses).filter(h => !h.virtual && !h.retired && !h.gone && h.sex==='M' && sameBreed(h.breed, b) && (h.dekStatus==='open' || (S.countPrive && h.dekStatus==='prive')));
+  return Object.values(S.horses).filter(h => !h.virtual && !h.retired && !h.gone && h.sex==='M' && (h.dek || h.mineDek || h.dekOpen) && sameBreed(h.breed, b));
+}
+let PL = {};
+function pairLoose(s, d){ // ook met onvolledige stamboom: >0 is zeker, 0 is alleen zeker als alles bekend is
+  const ck = s+'|'+d; if(ck in PL) return PL[ck];
+  const r = coiPair(s, d); return PL[ck] = {coi:r.coi, sure: known(s, G-1) && known(d, G-1), contrib:r.contrib};
+}
+function dekForMare(fk, pool, lim){
+  const res = {free:[], maybe:[], mineFree:0, mineMaybe:0};
+  for(const st of pool){
+    if(st.key===fk) continue;
+    const r = pairLoose(st.key, fk);
+    if(!inLim(r.coi, lim)) continue;
+    if(r.sure){ res.free.push(st.key); if(isMineSt(st)) res.mineFree++; }
+    else { res.maybe.push(st.key); if(isMineSt(st)) res.mineMaybe++; }
+  }
+  res.without = res.free.length - res.mineFree;
+  res.withoutMaybe = res.maybe.length - res.mineMaybe;
+  return res;
+}
+function dekStats(b, g, pool){
+  pool = pool || dekPool(b);
+  const rows = g.F.map(f => ({f, ok: known(f.k, G-1), d: dekForMare(f.k, pool)}));
+  const okRows = rows.filter(r => r.ok);
+  return {pool, mine: pool.filter(isMineSt), rows,
+    known: okRows.length,
+    stuckWith: okRows.filter(r => r.d.free.length===0 && r.d.maybe.length===0).length,
+    stuckWithout: okRows.filter(r => r.d.without===0 && r.d.withoutMaybe===0).length};
+}
+function refreshSnapStats(b){
+  const sn = latestSnap(b); if(!sn) return;
+  PC = {}; PL = {}; const g = group(b, sn); sn.combos = comboStats(g);
+  const ds = dekStats(b, g);
+  if(ds.pool.length && ds.known) sn.dek = {mares: ds.known, pool: ds.pool.length, mine: ds.mine.length, stuckWith: ds.stuckWith, stuckWithout: ds.stuckWithout};
+}
+</script>
+
+<script>
+if(window.__LOCK) throw new Error("niet beschikbaar");
+/* ===== Scherm ===== */
+const jsq = v => esc(JSON.stringify(String(v)));
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls = c => c==null ? 'unk' : r2(c)===0 ? 'coi0' : c < 3.125 ? 'coi1' : c < 6.25 ? 'coi2' : 'coi3';
+const sdgTxt = s => s ? `S${s.s} D${s.d} G${s.g}` : '';
+const sdgSum = s => s ? s.s+s.d+s.g : 0;
+const hName = k => { const h = S.horses[k]; return h ? (h.name || k) : '?'; };
+const stalTag = st => st ? `<span class="stal">${esc(st)}</span>` : '';
+const lbl = d => { const p = splitName(d); return stalTag(p.stal) + esc(p.base); };
+const lblH = h => { const p = horseParts(h); return stalTag(p.stal) + esc(p.base) + (h && !h.id && !h.virtual ? '<span class="nm" title="Gekoppeld op naam, nog zonder paardnummer">≈</span>' : '') + (h && h.retired ? `<span class="tag grey">${h.pension ? 'pensioen' : /^Verwijderde/i.test(h.owner||'') ? 'eigenaar verwijderd' : 'pensioen'}</span>` : '') + (h && h.pedless ? '<span class="tag">stamboomloos</span>' : '') + (h && h.dead ? ' ✝' : h && h.gone ? '<span class="tag grey">overleden</span>' : ''); };
+const txt = d => { const p = splitName(d); return (p.stal ? p.stal + ' · ' : '') + p.base; };
+const shortTxt = d => { const p = splitName(d); return (p.stal ? p.stal + ' · ' : '') + p.base.replace(/^Veulen van /i, 'v. '); };
+const TABS = [['plak','Plakken'],['nu','Wat nu?'],['nodig','Stambomen nodig'],['controle','Controle'],['top','Toplijst'],['combi','Combinaties'],['voor','Voorouders'],['stal','Stallen'],['dek','Zonder mijn hengsten'],['slot','Slot-advies'],['gok','Wie dekt met wie'],['groei','SDG-groei'],['route','Route naar de top'],['toekomst','Toekomst'],['verloop','Wie loopt vast']];
+let tab = Object.keys(S.snaps).length ? 'nu' : 'plak';
+
+function render(){
+  PC = {}; PL = {};
+  const sel = document.getElementById('breedSel'), breeds = Object.keys(S.snaps).sort();
+  if(!S.breed && breeds.length) S.breed = breeds[0];
+  sel.innerHTML = breeds.length ? breeds.map(b => `<option ${b===S.breed?'selected':''}>${esc(b)}</option>`).join('') : '<option>Nog geen ras</option>';
+  sel.disabled = !breeds.length;
+  const nCtl = openChecks();
+  document.getElementById('tabs').innerHTML = TABS.map(([k,l]) => `<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}${k==='controle' && nCtl ? ` <span class="pill coi2" style="font-size:11px;padding:0 6px">${nCtl}</span>` : ''}</button>`).join('');
+  const v = document.getElementById('view');
+  if(tab!=='plak' && tab!=='controle' && !latestSnap(S.breed)){ v.innerHTML = `<div class="card"><p>Plak eerst een toplijst bij <b>Plakken</b>.</p></div>`; return; }
+  const lim = ['combi','dek','slot','gok','groei','verloop'].includes(tab) ? limCard() : '';
+  v.innerHTML = lim + ({plak:vPlak, top:vTop, combi:vCombi, voor:vVoor, stal:vStal, dek:vDek, slot:vSlot, gok:vGok, groei:vGroei, route:vRoute, nu:vNu, nodig:vNodig, controle:vControle, toekomst:vToekomst, verloop:vVerloop})[tab]();
+}
+function go(t){ tab = t; render(); window.scrollTo(0,0); }
+document.getElementById('breedSel').onchange = e => { S.breed = e.target.value; saveState(); render(); };
+
+/* --- Plakken --- */
+let lastMsg = null;
+function vPlak(){
+  const g = S.breed ? group(S.breed) : null;
+  const missing = g ? [...g.M, ...g.F].filter(x => !known(x.k, G)) : [];
+  return `
+  <div class="card">
+    <h2>Plak een pagina uit Horse Nation</h2>
+    <p class="muted small">Een toplijst (Statistieken → Toplijsten → Per ras), de stamboom van een paard, de pagina van een paard (voor dekkingen en verwachte veulens), of Merrie dekken met alle hengsten (voor wie openbaar, privé of niet beschikbaar is). De app ziet zelf welke het is.</p>
+    <textarea id="paste" placeholder="Plak hier…"></textarea>
+    <div class="row"><button class="btn" onclick="doPaste()">Inlezen</button><button class="btn ghost" onclick="document.getElementById('paste').value=''">Leegmaken</button></div>
+    ${lastMsg ? `<div class="msg ${lastMsg.err?'err':''}">${lastMsg.html}</div>` : ''}
+  </div>
+  ${missing.length ? `<div class="card"><h2>Nog ${missing.length} toppaarden zonder stamboom</h2>
+    <p class="muted small" style="margin:0 0 8px">Op <b>Stambomen nodig</b> staat precies welke, op volgorde van belang.</p>
+    <button class="btn ghost" onclick="go('nodig')">Naar Stambomen nodig</button></div>` : ''}
+  <div class="card">
+    <h2>Stalnamen</h2>
+    <p class="muted small">De app haalt de stalnaam los van de paardnaam, ook als die in sierletters staat. Nieuwe stalnamen uit geplakte stambomen komen er vanzelf bij. Scheid ze met komma's.</p>
+    <input id="stals" value="${esc((S.stals||[]).join(', '))}" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff">
+    <p class="muted small" style="margin:12px 0 4px">Jouw eigen stalnaam:</p>
+    <input id="mystal" value="${esc(S.myStal||'')}" style="width:220px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff">
+    <div class="row"><button class="btn ghost" onclick="saveStals()">Opslaan</button></div>
+  </div>
+  <div class="card">
+    <h2>☁️ Dropbox</h2>
+    ${dbxCard()}
+  </div>
+  <div class="card">
+    <h2>Stambomen uit je Stalmanager</h2>
+    <p class="muted small">${dbxConnected() ? 'Met Dropbox gaat dit vanzelf. Zonder Dropbox: ' : ''}Maak in de Stalmanager een backup (het .json-bestand) en kies dat bestand hier. Ik neem alle ouders over die erin staan. Toppaarden waarvan de voorouders al in je Stalmanager staan, hoef je dan niet meer los te plakken.</p>
+    <div class="row"><label class="btn">Stalmanager-backup kiezen<input type="file" accept=".json,application/json" hidden onchange="importData(this)"></label></div>
+  </div>
+  <div class="card">
+    <h2>Gegevens</h2>
+    <p class="muted small">Alles wordt alleen in deze browser bewaard. Maak af en toe een backup, en zet die terug op een ander apparaat.</p>
+    <div class="row">
+      <button class="btn ghost" onclick="exportData()">Backup downloaden</button>
+      <label class="btn ghost">Backup terugzetten<input type="file" accept=".json,application/json" hidden onchange="importData(this)"></label>
+      <button class="btn warn" onclick="wipe()">Alles wissen</button>
+    </div>
+  </div>`;
+}
+let pasteLinks = {};
+document.addEventListener('paste', e => {
+  if(!e.target || e.target.id!=='paste') return;
+  readPasteHtml(e.clipboardData && e.clipboardData.getData('text/html'));
+});
+function readPasteHtml(html){
+  if(!html) return;
+  try{
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const depths = [];
+    doc.querySelectorAll('li a[href*="/horses/"]').forEach(a => {
+      const li = a.closest('li'); if(!li || li.__seen) return; li.__seen = 1;
+      let d = 0, x = li; while((x = x.parentElement && x.parentElement.closest('li'))) d++;
+      depths.push(d);
+    });
+    window.__pasteDepths = depths.length ? depths : null;
+    let prevUser = null;
+    doc.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href') || '', t = (a.textContent||'').trim();
+      const hm = href.match(/\/horses\/(\d+)/);
+      if(/\/user\//.test(href)){ prevUser = {t, el:a}; return; }
+      if(hm && /Terug naar paard/i.test(t)){ window.__backId = hm[1]; prevUser = null; return; }
+      if(!hm || !t){ prevUser = null; return; }
+      const id = hm[1], adj = prevUser && (a.previousElementSibling===prevUser.el || (a.parentElement && prevUser.el.parentElement===a.parentElement));
+      if(adj){ pasteLinks[nameKey(prevUser.t + t)] = id; pasteLinks[nameKey(t + prevUser.t)] = id; }
+      const nx = a.nextElementSibling;
+      if(nx && /\/user\//.test(nx.getAttribute('href')||'')) pasteLinks[nameKey(t + (nx.textContent||'').trim())] = id;
+      if(!(nameKey(t) in pasteLinks)) pasteLinks[nameKey(t)] = id; else if(pasteLinks[nameKey(t)]!==id) pasteLinks[nameKey(t)] = null;
+      prevUser = null;
+    });
+  }catch(err){}
+}
+function setHorseId(k, val){
+  const m = String(val||'').match(/horses\/(\d+)|^\s*#?(\d+)\s*$/); if(!m){ lastMsg = {err:true, html:'Vul een paardnummer in (alleen cijfers), of plak de link naar het paard.'}; return render(); }
+  const id = m[1] || m[2]; k = live(k); const h = S.horses[k]; if(!h) return;
+  const nk = 'id:' + id;
+  if(S.horses[nk] && nk!==k){ const o = S.horses[nk]; if(matchScore(o, {sex:h.sex, breed:h.breed, sdg:h.sdg}) === null || (o.name && h.name && nameKey(horseParts(o).base)!==nameKey(horseParts(h).base))){ lastMsg = {err:true, html:`Nummer ${esc(id)} hoort al bij ${lblH(o)}, met een andere naam of een ander geslacht, ras of SDG. Controleer het nummer.`}; return render(); } }
+  if(nk!==k){ if(!S.horses[nk]) S.horses[nk] = {key:nk}; mergeInto(k, nk); }
+  S.horses[nk].id = id; Object.keys(S.snaps).forEach(refreshSnapStats); saveState();
+  lastMsg = {html:`${lblH(S.horses[nk])} heeft nu paardnummer ${esc(id)}.`}; render();
+}
+function setGone(k, v){ k = live(k); const h = S.horses[k]; if(!h) return; if(v) h.gone = true; else delete h.gone; Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); render(); }
+function markPedless(k){
+  k = live(k); const h = S.horses[k]; if(!h) return;
+  if((h.pedDepth||0) >= 1 && (h.sire || h.dam)) addConflict(k, h.sire ? 'vader' : 'moeder', live(h.sire || h.dam), null, 'stamboompagina (stamboomloos)');
+  h.sire = null; h.dam = null; h.pedDepth = 99; h.pedless = true;
+  linkToTop(k); Object.keys(S.snaps).forEach(refreshSnapStats); saveState();
+  lastMsg = {html:`<b>${lblH(h)}</b> staat nu als stamboomloos: geen ouders, dus ook geen inteelt via voorouders.`};
+}
+function applyPasteLinks(){
+  const map = pasteLinks; pasteLinks = {}; let n = 0;
+  if(!Object.keys(map).length) return 0;
+  for(const k of Object.keys(S.horses)){
+    const h = S.horses[k]; if(!h || h.id || h.virtual) continue;
+    const p = horseParts(h);
+    let id = map[nameKey(h.name)] || (p.stal ? map[nameKey(p.stal + p.base)] : null) || (!p.stal ? map[nameKey(p.base)] : null);
+    if(!id) continue;
+    const nk2 = 'id:' + id;
+    if(k!==nk2){ if(S.horses[nk2]) mergeInto(k, nk2); else { S.horses[nk2] = Object.assign({}, h, {key:nk2}); mergeInto(k, nk2); } }
+    S.horses[nk2].id = id; n++;
+  }
+  return n;
+}
+function doPaste(){
+  const text = document.getElementById('paste').value;
+  const type = detectType(text);
+  setTimeout(() => { try{ cleanupData(); }catch(e){} window.__pasteDepths = null; window.__backId = null; const n = applyPasteLinks(); if(n){ saveState(); if(lastMsg) lastMsg.html += `\n${n} paarden kregen een paardnummer.`; render(); } }, 0);
+  if(!type){ lastMsg = {err:true, html:'Ik herken dit niet als toplijst of stamboom.'}; return render(); }
+  if(type==='json'){
+    let obj; try{ obj = JSON.parse(text); }catch(e){ lastMsg = {err:true, html:'Dit lijkt op een backup, maar ik kan hem niet lezen.'}; return render(); }
+    handleJson(obj); document.getElementById('paste').value = ''; return render();
+  }
+  if(type==='pedless'){
+    const nm = (text.match(/Stamboom van\s+(.+)/)||[])[1], idm = text.match(/Terug naar paard\]\([^)]*\/horses\/(\d+)/);
+    const id = (idm && idm[1]) || window.__backId || null;
+    if(!nm){ lastMsg = {err:true, html:'Ik vind de naam van het paard niet op deze pagina.'}; return render(); }
+    const name = nm.trim();
+    if(id){
+      const existed = !!S.horses['id:' + id], c = existed ? [] : candidatesFor(name).filter(k => !S.horses[k].id);
+      const k = resolveKey(id, name, {}, 'stamboomloos'); markPedless(k);
+      if(c.length > 1) lastMsg.html += `\nIk ken meer paarden die ${esc(name)} heten. Welke is dit (nr. ${esc(id)})?\n` + c.filter(x => S.horses[live(x)] && live(x)!==k).map(x => `<button class="btn ghost" style="padding:4px 10px;margin:4px 4px 0 0" onclick="ctlMerge(${jsq(x)}, ${jsq(k)});markPedless(${jsq(k)});render()">${lblH(S.horses[live(x)])} · ${esc(S.horses[live(x)].owner||'')}</button>`).join('');
+    }
+    else {
+      const c = candidatesFor(name);
+      if(c.length===1) markPedless(c[0]);
+      else if(!c.length) markPedless(resolveKey(null, name, {}, 'stamboomloos'));
+      else { lastMsg = {err:true, html:`Er zijn meer paarden die <b>${esc(name)}</b> heten. Welke is stamboomloos?\n` + c.map(k => `<button class="btn ghost" style="padding:4px 10px;margin:4px 4px 0 0" onclick="markPedless(${jsq(k)});render()">${lblH(S.horses[k])} · ${esc(S.horses[k].owner||'')}</button>`).join('')}; document.getElementById('paste').value = ''; return render(); }
+    }
+    document.getElementById('paste').value = ''; return render();
+  }
+  if(type==='ras'){
+    const R = parseRasPage(text);
+    if(!R){ lastMsg = {err:true, html:'Ik kon de paarden op deze pagina niet lezen.'}; return render(); }
+    const n = applyRasPage(R); Object.keys(S.snaps).forEach(refreshSnapStats); saveState();
+    lastMsg = {html:`${n} paarden van ras ${esc(R[0].breed)} ingelezen (naam, eigenaar, SDG).`};
+    document.getElementById('paste').value = ''; return render();
+  }
+  if(type==='dek'){
+    const D = parseDekPage(text);
+    if(!D){ lastMsg = {err:true, html:'Ik kon de hengsten op deze pagina niet lezen.'}; return render(); }
+    const B = applyDekPage(D); Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); PC = {}; PL = {};
+    lastMsg = {html: B.map(b => `Merrie dekken ingelezen: <b>${b.n}</b> ${esc(b.name)}-hengsten.\n` +
+      DEK_STATUS.filter(([k]) => b.c[k]).map(([k,l]) => `${l}: ${b.c[k]}`).join(' · ') +
+      `\nVan jou: ${b.mine}, waarvan ${b.mineOpen} openbaar.`).join('\n\n') + (D.all ? '' : '\n\nLet op: niet alle hengsten waren geladen. Scroll op die pagina helemaal naar beneden tot "Alle hengsten geladen" en kopieer dan.')};
+    document.getElementById('paste').value = ''; return render();
+  }
+  if(type==='horse'){
+    const o = parseHorsePage(text);
+    if(!o){ lastMsg = {err:true, html:'Ik kon deze paardpagina niet lezen.'}; return render(); }
+    const r = applyHorsePage(o); Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); PC = {}; PL = {};
+    const h = S.horses[r.key];
+    lastMsg = {html:`Paardpagina van <b>${lblH(h)}</b> ingelezen.` +
+      (r.coverings ? `\n${r.coverings} ${r.coverings===1 ? 'dekking' : 'dekkingen'} met verwacht veulen. Kijk bij <b>Toekomst</b>.` : '') +
+      (h.dekOpen && !h.retired ? '\nStaat open voor dekking: telt mee in het dekaanbod.' : '') +
+      (h.pension ? '\nStaat met pensioen: blijft in stambomen, maar telt niet als dekhengst of keus.' : '') +
+      (r.kids ? `\n${r.kids} nakomelingen bijgewerkt.` : '') +
+      (o.tree ? `\nOuders${o.tree.depth>1?' en grootouders':''} overgenomen.` : '') +
+      (r.top ? `\nGekoppeld aan nr. ${r.top.e.rank} ${r.top.e.sex==='M'?'♂':'♀'} in de toplijst ${esc(r.top.breed)}.` : '') +
+      (known(r.key, G) ? '' : '\nVoor de volledige inteelt heb ik nog de uitgebreide stamboom nodig (de link "Uitgebreide stamboom" op die pagina).')};
+    document.getElementById('paste').value = ''; return render();
+  }
+  if(type==='top'){
+    const T = parseTop(text);
+    if(T.error){ lastMsg = {err:true, html:esc(T.error)}; return render(); }
+    const prevArr = (S.snaps[T.breed]||[]).filter(sn => sn.date !== today()), prev = prevArr[prevArr.length-1];
+    applyTop(T); refreshSnapStats(T.breed); saveState();
+    const nM = T.list.filter(x=>x.sex==='M').length, nF = T.list.length - nM;
+    let change = '';
+    if(prev){
+      const was = new Set(prev.list.map(x => x.nk)), now = new Set(T.list.map(x => x.nk));
+      const nieuw = T.list.filter(x => !was.has(x.nk)), weg = prev.list.filter(x => !now.has(x.nk));
+      const hoger = T.list.filter(x => { const o = prev.list.find(y => y.nk===x.nk); return o && r2(x.coi) > r2(o.coi); });
+      change = `\n\nSinds ${esc(prev.date)}:` +
+        (nieuw.length ? `\nNieuw in de top: ${nieuw.map(x => lbl(x.display)).join(', ')}` : '\nGeen nieuwe paarden in de top.') +
+        (weg.length ? `\nUit de top: ${weg.map(x => lbl(x.display)).join(', ')}` : '') +
+        (hoger.length ? `\nMeer inteelt dan vorige keer: ${hoger.map(x => lbl(x.display)).join(', ')}` : '');
+    }
+    lastMsg = {html:`Toplijst <b>${esc(T.breed)}</b> ingelezen: ${nM} hengsten en ${nF} merries (stand van vandaag).${change}`};
+  } else {
+    const P = parsePedigree(text);
+    if(P.error){ lastMsg = {err:true, html:esc(P.error)}; return render(); }
+    const k = applyPedigree(P); const h = S.horses[k]; const L = linkToTop(k);
+    if(h.breed && S.snaps[h.breed]) refreshSnapStats(h.breed);
+    saveState(); PC = {};
+    const c = ownCOI(k);
+    let check = '';
+    if(c && h.gameCOI!=null) check = r2(c.coi)===r2(h.gameCOI) ? ` · klopt met het spel ✓` : ` · het spel zegt ${fmt(h.gameCOI)}`;
+    lastMsg = {err:!!P.warn, html:`Stamboom van <b>${lblH(h)}</b> ingelezen (${P.nodes.length} paarden).${L ? `\nGekoppeld aan nr. ${L.e.rank} ${L.e.sex==='M'?'♂':'♀'} in de toplijst ${esc(L.breed)}.` : ''}${c?`\nBerekende inteelt: ${fmt(c.coi)}${check}`:''}${P.warn?'\n\n'+esc(P.warn):''}`};
+  }
+  document.getElementById('paste').value = '';
+  render();
+}
+function saveStals(){
+  S.stals = [...new Set(document.getElementById('stals').value.split(',').map(x => plain(x)).filter(Boolean))];
+  S.myStal = plain(document.getElementById('mystal').value);
+  if(S.myStal) learnStal(S.myStal);
+  saveState(); lastMsg = {html:'Stalnamen opgeslagen.'}; render();
+}
+function exportData(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], {type:'application/json'}));
+  a.download = 'inteelt-radar-backup-'+today()+'.json'; a.click();
+}
+function importData(inp){
+  const f = inp.files[0]; if(!f) return;
+  f.text().then(t => { let obj; try{ obj = JSON.parse(t); }catch(e){ obj = null; } handleJson(obj); inp.value = ''; tab = 'plak'; render(); });
+}
+function handleJson(obj){
+  const kind = readJsonData(obj);
+  if(kind==='radar'){ S = Object.assign(emptyState(), obj); try{ cleanupData(); }catch(e){} Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); lastMsg = {html:'Backup van de Inteelt Radar teruggezet.'}; return; }
+  if(kind==='stal'){
+    const g0 = S.breed ? group(S.breed) : null, before = g0 ? [...g0.M, ...g0.F].filter(x => known(x.k, G)).length : 0;
+    const r = applyStalmanager(obj);
+    if(r.error){ lastMsg = {err:true, html:esc(r.error)}; return; }
+    Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); PC = {};
+    let extra = '';
+    if(S.breed){ const g = group(S.breed), all = [...g.M, ...g.F], now = all.filter(x => known(x.k, G)).length; extra = `\nStambomen van de top (${esc(S.breed)}) compleet: ${now} van ${all.length}${now>before?` (${now-before} erbij)`:''}.`; }
+    lastMsg = {html:`${r.n} paarden uit je Stalmanager ingelezen, waarvan ${r.linked} met ouders.${extra}`};
+    return;
+  }
+  lastMsg = {err:true, html:'Ik herken dit bestand niet als Stalmanager-backup of Inteelt Radar-backup.'};
+}
+function wipe(){ if(confirm('Alle toplijsten en stambomen wissen?')){ S = emptyState(); saveState(); lastMsg = null; render(); } }
+
+/* --- Toplijst --- */
+function vTop(){
+  const g = group(S.breed), cs = comboStats(g), os = ownerStats(g);
+  const all = [...g.M, ...g.F], withPed = all.filter(x => known(x.k, G)).length;
+  const stuck = os.filter(s => s.own.total>0 && s.own.checked===s.own.total && s.own.free===0);
+  const avg = all.reduce((p,x) => p+x.e.coi, 0) / (all.length||1);
+  const zero = all.filter(x => r2(x.e.coi)===0).length;
+  const table = (xs, title) => `
+    <div class="card"><h2>${title}</h2><div class="tw"><table>
+      <tr><th>#</th><th>Paard</th><th>Eigenaar</th><th class="n">SDG</th><th class="n">Inteelt</th><th class="n">Unieke voorouders</th><th class="n">Inteeltvrije partners</th></tr>
+      ${xs.map(x => {
+        const u = uniqueAnc(x.k), p = partners(x, g), c = ownCOI(x.k);
+        const okTag = c ? (r2(c.coi)===r2(x.e.coi) ? '' : `<span class="tag grey" title="Mijn berekening">${fmt(c.coi)}</span>`) : '';
+        return `<tr class="click" onclick="showHorse(${jsq(x.k)})">
+          <td>${x.e.rank}</td>
+          <td>${x.h ? lblH(x.h) : lbl(x.e.display)}${x.e.pred?`<span class="tag">${esc(x.e.pred)}</span>`:''}${known(x.k,G)?'':'<span class="tag grey">stamboom ontbreekt</span>'}</td>
+          <td class="muted">${esc(x.e.owner)}</td>
+          <td class="n">${sdgSum(x.e.sdg)}</td>
+          <td class="n"><span class="pill ${cls(x.e.coi)}">${fmt(x.e.coi)}</span>${okTag}</td>
+          <td class="n">${u ? `${u.unique} / ${u.filled}` : '–'}</td>
+          <td class="n">${p.checked ? `${p.free} van ${p.checked}` : '–'}</td></tr>`;
+      }).join('')}
+    </table></div></div>`;
+  return `
+  <div class="card">
+    <h2>Stand van de top · ${esc(S.breed)} <span class="muted small">(${esc(g.snap.date)})</span></h2>
+    <div class="stats">
+      <div class="stat"><span class="muted small">Gemiddelde inteelt top 20</span><b>${fmt(avg)}</b></div>
+      <div class="stat"><span class="muted small">Toppaarden op 0%</span><b>${zero} van ${all.length}</b></div>
+      <div class="stat"><span class="muted small">Inteeltvrije combinaties binnen de top</span><b>${cs.checked ? `${cs.free} van ${cs.checked}` : '–'}</b>${cs.checked<cs.total?`<span class="muted small">${cs.total-cs.checked} nog onbekend</span>`:''}</div>
+      <div class="stat"><span class="muted small">Stambomen ingelezen</span><b>${withPed} van ${all.length}</b></div>
+    </div>
+    ${stuck.length ? `<p class="small" style="margin:12px 0 0">Binnen hun eigen toppaarden vastgelopen: <b>${stuck.map(s=>esc(s.owner)).join(', ')}</b></p>` : ''}
+  </div>
+  ${table(g.M, '♂ Hengsten')}${table(g.F, '♀ Merries')}
+  <p class="muted small">Unieke voorouders: hoeveel verschillende paarden er in de 4 generaties staan (30 is het maximum). Hoe lager, hoe vaker dezelfde namen terugkomen. Inteeltvrije partners: met hoeveel toppaarden van het andere geslacht een veulen op 0% uitkomt.</p>`;
+}
+
+/* --- Combinaties --- */
+function vCombi(){
+  const g = group(S.breed), cs = comboStats(g);
+  return `
+  <div class="card">
+    <h2>Als de tophengsten de topmerries dekken</h2>
+    <p class="muted small">Inteelt van het veulen. Een omlijnd vakje betekent dat hengst en merrie van dezelfde eigenaar zijn. ${cs.checked ? `<b>${cs.free} van ${cs.checked}</b> combinaties zijn inteeltvrij.` : ''}</p>
+    <div class="tw"><table class="mx">
+      <tr><th></th>${g.F.map(f => `<th class="col" title="${esc(txt(f.e.display))} · ${esc(f.e.owner)}"><span>${f.e.rank}. ${esc(shortTxt(f.e.display))}</span></th>`).join('')}</tr>
+      ${g.M.map(m => `<tr><th class="rowh" title="${esc(txt(m.e.display))} · ${esc(m.e.owner)}">${m.e.rank}. ${esc(shortTxt(m.e.display))}</th>${g.F.map(f => {
+        const r = pair(m.k, f.k), own = m.e.owner===f.e.owner;
+        return `<td class="cell ${r?cls(r.coi):'unk'} ${own?'own':''}" title="${esc(txt(m.e.display))} × ${esc(txt(f.e.display))}">${r ? (r2(r.coi)===0 ? '0' : r2(r.coi).toFixed(2).replace('.',',')) : '?'}</td>`;
+      }).join('')}</tr>`).join('')}
+    </table></div>
+    <div class="legend">
+      <span><i class="coi0"></i>0%</span><span><i class="coi1"></i>onder 3,13%</span><span><i class="coi2"></i>3,13 – 6,25%</span><span><i class="coi3"></i>6,25% of meer</span><span><i style="background:#efede6"></i>? stamboom ontbreekt</span>
+    </div>
+  </div>`;
+}
+
+/* --- Voorouders --- */
+function vVoor(){
+  const g = group(S.breed), a = ancestorStats(g);
+  if(!a.n) return `<div class="card"><p>Lees eerst een paar stambomen van toppaarden in.</p></div>`;
+  const rows = a.list.slice(0, 25);
+  return `
+  <div class="card">
+    <h2>Wie zit overal in?</h2>
+    <p class="muted small">Voorouders die in meerdere toppaarden voorkomen (binnen 4 generaties), van de ${a.n} toppaarden waarvan de stamboom bekend is. Bloedaandeel: gemiddeld hoeveel van dat paard in een toppaard zit (ouder = 50%, grootouder = 25%, enzovoort).</p>
+    <div class="tw"><table>
+      <tr><th>Voorouder</th><th>Eigenaar</th><th class="n">In toppaarden</th><th class="n">Gem. bloedaandeel</th><th style="width:30%"></th></tr>
+      ${rows.map(s => { const h = S.horses[s.key], share = s.sum / a.n * 100; return `<tr class="click" onclick="showHorse(${jsq(s.key)})">
+        <td>${h.sex==='M'?'♂':'♀'} ${lblH(h)}${h.pred?`<span class="tag">${esc(h.pred)}</span>`:''}</td>
+        <td class="muted">${esc(h.owner||'')}</td>
+        <td class="n">${s.n} van ${a.n}</td>
+        <td class="n">${share.toFixed(1).replace('.',',')}%</td>
+        <td><span class="bar" style="width:${Math.min(100, share*2)}%"></span></td></tr>`; }).join('')}
+    </table></div>
+    ${a.list.length ? '' : '<p class="muted">Nog geen voorouders die in meerdere toppaarden voorkomen.</p>'}
+  </div>`;
+}
+
+/* --- Stallen --- */
+function vStal(){
+  const g = group(S.breed), os = ownerStats(g);
+  const status = s => {
+    if(!s.M.length || !s.F.length) return '<span class="muted">alleen één geslacht in de top</span>';
+    if(s.own.checked < s.own.total) return '<span class="muted">stambomen ontbreken</span>';
+    if(s.own.free===0) return '<span class="pill coi3">loopt vast binnen eigen top</span>';
+    if(s.own.free / s.own.total < .5) return '<span class="pill coi1">weinig ruimte</span>';
+    return '<span class="pill coi0">nog ruimte</span>';
+  };
+  return `
+  <div class="card">
+    <h2>Per stal</h2>
+    <p class="muted small">Alleen hun paarden in de top 10. Eigen combinaties: hun eigen tophengsten × hun eigen topmerries. Met de rest: combinaties met toppaarden van andere stallen.</p>
+    <div class="tw"><table>
+      <tr><th>Eigenaar</th><th>Stalnaam</th><th class="n">♂</th><th class="n">♀</th><th class="n">Gem. inteelt</th><th class="n">Eigen combinaties 0%</th><th class="n">Met de rest 0%</th><th>Stand</th></tr>
+      ${os.map(s => `<tr>
+        <td>${esc(s.owner)}</td><td>${[...new Set([...s.M,...s.F].map(x => splitName(x.e.display).stal).filter(Boolean))].map(stalTag).join('') || '<span class="muted">–</span>'}</td><td class="n">${s.M.length}</td><td class="n">${s.F.length}</td>
+        <td class="n"><span class="pill ${cls(s.avg)}">${fmt(s.avg)}</span></td>
+        <td class="n">${s.own.total ? (s.own.checked ? `${s.own.free} van ${s.own.checked}` : '?') : '–'}</td>
+        <td class="n">${s.out.checked ? `${s.out.free} van ${s.out.checked}` : '?'}</td>
+        <td>${status(s)}</td></tr>`).join('')}
+    </table></div>
+  </div>`;
+}
+
+/* --- Zonder mijn hengsten --- */
+const isMyBlood = h => h && (h.mine || (S.myStal && h.stal && h.stal.toLowerCase()===S.myStal.toLowerCase()) || (S.myStal && splitName(h.name).stal && splitName(h.name).stal.toLowerCase()===S.myStal.toLowerCase()));
+function vDek(){
+  const g = group(S.breed), ds = dekStats(S.breed, g);
+  const DL = (S.dekLists||{})[breedKey(S.breed)];
+  const statusCard = DL ? `<div class="card"><h2>Dekhengsten ${esc(S.breed)} <span class="muted small">(Merrie dekken van ${esc(DL.date)})</span></h2>
+    <div class="stats">${DEK_STATUS.map(([k,l]) => `<div class="stat"><span class="muted small">${l}</span><b>${DL.c[k]||0}</b></div>`).join('')}</div>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" ${S.countPrive?'checked':''} onchange="S.countPrive=this.checked;saveState();refreshSnapStats(S.breed);render()"> Privé-hengsten ook meetellen als keus</label>
+    <p class="muted small" style="margin:6px 0 0">Alleen openbare hengsten tellen als keus voor andere spelers${S.countPrive ? ', plus de privé-hengsten' : ''}. Niet beschikbaar en eigen gebruik tellen niet mee.</p></div>` : '';
+  if(!ds.pool.length) return statusCard + `<div class="card"><h2>Zonder mijn hengsten</h2>
+    <p>Ik heb nog geen dekhengsten voor ${esc(S.breed)}.</p>
+    <p class="muted small">Plak bij <b>Plakken</b> de pagina <b>Merrie dekken</b> met alle hengsten van dit ras. Of: de dekhengsten komen uit je Stalmanager: de paarden die je daar via <b>Merrie dekken</b> hebt geplakt, en je eigen hengsten met de status ❤️ Actief als dekhengst. Verbind Dropbox of lees een Stalmanager-backup in bij <b>Plakken</b>.</p></div>`;
+  const cnt = (a, b) => `${a}${b ? ` <span class="muted small">+${b}?</span>` : ''}`;
+  const st = d => (d.without===0 && d.withoutMaybe===0) ? (d.free.length+d.maybe.length ? '<span class="pill coi3">vast zonder jou</span>' : '<span class="pill coi3">vast</span>')
+    : (d.without + d.withoutMaybe <= 2) ? '<span class="pill coi2">krap zonder jou</span>' : '<span class="pill coi0">genoeg keus</span>';
+  const byOwner = {};
+  ds.rows.filter(r => r.ok).forEach(r => { const o = r.f.e.owner; const x = byOwner[o] = byOwner[o] || {owner:o, n:0, stuck:0, dep:0}; x.n++; if(r.d.without===0 && r.d.withoutMaybe===0) x.stuck++; x.dep += r.d.mineFree + r.d.mineMaybe; });
+  const anc = ancestorStats(g).list.filter(a => isMyBlood(S.horses[a.key]));
+  const nTop = ancestorStats(g).n;
+  const noPed = ds.pool.filter(h => !known(h.key, G-1));
+  return statusCard + `
+  <div class="card">
+    <h2>Als jouw hengsten niet meer meedoen · ${esc(S.breed)}</h2>
+    <div class="stats">
+      <div class="stat"><span class="muted small">Dekhengsten in het aanbod</span><b>${ds.pool.length}</b><span class="muted small">waarvan ${ds.mine.length} van jou${noPed.length ? ` · van ${noPed.length} mist de stamboom` : ''}</span></div>
+      <div class="stat"><span class="muted small">Topmerries zonder inteeltvrije hengst</span><b>${ds.known ? `${ds.stuckWith} van ${ds.known}` : '–'}</b><span class="muted small">met jouw hengsten erbij${ds.known < ds.rows.length ? ` · ${ds.rows.length-ds.known} zonder stamboom` : ''}</span></div>
+      <div class="stat"><span class="muted small">…en zonder jouw hengsten</span><b>${ds.known ? `${ds.stuckWithout} van ${ds.known}` : '–'}</b></div>
+    </div>
+    <p class="muted small" style="margin:10px 0 0">${DL ? 'Het aanbod zijn de hengsten die openbaar ter dekking staan.' : 'Het aanbod is wat je in de Stalmanager hebt staan als dekhengst (Merrie dekken), plus je eigen hengsten met ❤️.'} Een getal met <b>+?</b> zijn hengsten waarvan de stamboom niet compleet is: tot nu toe geen gedeelde voorouders, maar zeker weten kan pas met de hele stamboom.</p>
+  </div>
+  ${noPed.length ? `<details class="card"><summary class="small" style="cursor:pointer">Openbare hengsten zonder (volledige) stamboom: ${noPed.length}</summary><p class="muted small">Plak hun uitgebreide stamboom, of zet ze met stamboom in je Stalmanager. Dan worden de <b>+?</b> getallen zeker.</p>${noPed.sort((a,b)=>sdgSum(b.sdg)-sdgSum(a.sdg)).map(h => `<div class="small">♂ ${lblH(h)} <span class="muted">${esc(h.ownerMe ? 'jij' : h.owner||'')} · ${sdgTxt(h.sdg)}</span></div>`).join('')}</details>` : ''}
+  <div class="card"><h2>Per topmerrie</h2><div class="tw"><table>
+    <tr><th>Merrie</th><th>Eigenaar</th><th class="n">Inteeltvrije hengsten</th><th class="n">Waarvan van jou</th><th class="n">Zonder jou</th><th>Stand</th></tr>
+    ${ds.rows.map(r => `<tr class="click" onclick="showHorse(${jsq(r.f.k)})">
+      <td>${r.f.e.rank}. ${r.f.h ? lblH(r.f.h) : lbl(r.f.e.display)}</td><td class="muted">${esc(r.f.e.owner)}</td>
+      ${r.ok ? `<td class="n">${cnt(r.d.free.length, r.d.maybe.length)}</td>
+      <td class="n">${cnt(r.d.mineFree, r.d.mineMaybe)}</td>
+      <td class="n"><b>${cnt(r.d.without, r.d.withoutMaybe)}</b></td>
+      <td>${st(r.d)}</td>` : `<td class="n muted">?</td><td class="n muted">?</td><td class="n muted">?</td><td><span class="tag grey">stamboom ontbreekt</span></td>`}</tr>`).join('')}
+  </table></div></div>
+  <div class="card"><h2>Per stal</h2><div class="tw"><table>
+    <tr><th>Eigenaar</th><th class="n">Topmerries</th><th class="n">Vast zonder jou</th><th class="n">Keren dat jouw hengst een optie is</th></tr>
+    ${Object.values(byOwner).sort((a,b) => b.stuck - a.stuck || b.dep - a.dep).map(x => `<tr><td>${esc(x.owner)}</td><td class="n">${x.n}</td><td class="n">${x.stuck ? `<span class="pill coi3">${x.stuck}</span>` : '0'}</td><td class="n">${x.dep}</td></tr>`).join('')}
+  </table></div></div>
+  <div class="card"><h2>Jouw bloed in de top</h2>
+    ${anc.length ? `<p class="muted small">Jouw paarden (stalnaam ${esc(S.myStal||'–')} of in je Stalmanager-stal) die in de stambomen van de toppaarden voorkomen.</p><div class="tw"><table>
+      <tr><th>Paard</th><th class="n">In toppaarden</th><th class="n">Gem. bloedaandeel</th></tr>
+      ${anc.map(a => `<tr class="click" onclick="showHorse(${jsq(a.key)})"><td>${S.horses[a.key].sex==='M'?'♂':'♀'} ${lblH(S.horses[a.key])}</td><td class="n">${a.n} van ${nTop}</td><td class="n">${(a.sum/nTop*100).toFixed(1).replace('.',',')}%</td></tr>`).join('')}
+    </table></div>` : '<p class="muted">Nog geen van jouw paarden gevonden in meerdere stambomen van de top.</p>'}
+  </div>`;
+}
+
+/* --- Controle: dubbele namen, twijfelgevallen, stamboom-conflicten --- */
+function dupGroups(){
+  const by = {};
+  for(const h of Object.values(S.horses)){ if(h.virtual || !h.name) continue; const nk = nameKey(h.name); (by[nk] = by[nk] || []).push(h); }
+  const possible = a => a.some((x, i) => a.some((y, j) => j > i && !(x.id && y.id) && !isDistinct(x.key, y.key) && sameHorse(x.key, y.key)));
+  return Object.values(by).filter(a => a.length > 1 && possible(a)).sort((a,b) => b.length - a.length);
+}
+function openQuestions(){ return (S.questions||[]).filter(q => !q.done && q.cands.map(live).filter((k,i,a) => S.horses[k] && a.indexOf(k)===i).length > 1); }
+function openConflicts(){ return (S.conflicts||[]).filter(c => !c.done && S.horses[live(c.k)] && live(c.old)!==live(c.neu)); }
+function openChecks(){ return openQuestions().length + openConflicts().length + dupGroups().length; }
+function hLine(h){
+  if(!h) return '<span class="muted">(weg)</span>';
+  return `${h.sex==='F'?'♀':h.sex==='M'?'♂':''} ${lblH(h)} <span class="muted small">${esc(h.ownerMe ? 'jij' : h.owner||'eigenaar onbekend')}${h.sdg ? ' · '+sdgTxt(h.sdg) : ''}${h.id ? ' · nr. '+esc(h.id) : ''} · stamboom ${knownDepth(h.key)}/4</span>`;
+}
+function ctlMerge(a, b){
+  a = live(a); b = live(b); const A = S.horses[a], B = S.horses[b]; if(!A || !B || a===b) return;
+  if(A.id && B.id && A.id!==B.id){ lastMsg = {err:true, html:'Deze twee hebben elk een eigen paardnummer, dus het zijn echt verschillende paarden.'}; return render(); }
+  const into = A.id ? a : B.id ? b : a, from = into===a ? b : a;
+  mergeInto(from, into); Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); lastMsg = {html:'Samengevoegd.'}; render();
+}
+function ctlForget(k){
+  k = live(k); const h = S.horses[k]; if(!h) return;
+  for(const x of Object.values(S.horses)){ if(x.sire===k){ x.sire = undefined; x.pedDepth = 0; } if(x.dam===k){ x.dam = undefined; x.pedDepth = 0; } }
+  for(const nk in S.nameIndex) if(S.nameIndex[nk]===k) delete S.nameIndex[nk];
+  for(const nk in (S.alts||{})) S.alts[nk] = S.alts[nk].filter(x => x!==k);
+  S.coverings = (S.coverings||[]).filter(c => c.sire!==k && c.dam!==k);
+  for(const b in S.snaps) S.snaps[b].forEach(sn => sn.list.forEach(e => { if(e.key===k) delete e.key; }));
+  delete S.horses[k]; Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); closeModal();
+  lastMsg = {html:`${esc(h.name)} is gewist. Plak zijn stamboom (en die van zijn kinderen) opnieuw om hem goed terug te zetten.`}; render();
+}
+function qPick(i, k){
+  const q = openQuestions()[i]; if(!q) return; k = live(k); const cur = live(q.chosen);
+  if(k!==cur && q.ctx==='toplijst'){ for(const b in S.snaps){ const sn = latestSnap(b); if(sn) sn.list.forEach(e => { if(live(e.key)===cur && nameKey(e.display)===nameKey(q.display)) e.key = k; }); } }
+  if(k!==cur && q.info){ const h = S.horses[k]; if(q.info.sdg) h.sdg = h.sdg || q.info.sdg; if(q.info.owner) setOwner(h, q.info.owner); }
+  q.done = true; Object.keys(S.snaps).forEach(refreshSnapStats); saveState(); render();
+}
+function cDone(i){ const c = openConflicts()[i]; if(c){ c.done = true; saveState(); render(); } }
+function cUseOld(i){ const c = openConflicts()[i]; if(!c) return; const h = S.horses[live(c.k)]; if(h){ h[c.role==='vader' ? 'sire' : 'dam'] = live(c.old); } c.done = true; saveState(); render(); }
+function smHtml(){
+  const sd = (S.smDiffs||[]).filter(d => S.horses[live(d.k)]), fx = (S.fixes||[]).filter(d => S.horses[live(d.k)]);
+  const row = (d, a, b, la, lb) => `<div class="small" style="padding:5px 0;border-bottom:1px solid var(--line)">${hLine(S.horses[live(d.k)])}<br><b>${esc(d.role)}</b> · ${la}: ${a ? hLine(S.horses[live(a)]) : '<span class="muted">geen</span>'}<br><span style="padding-left:${d.role.length*.55+1.2}em"></span>${lb}: ${b ? hLine(S.horses[live(b)]) : '<span class="muted">geen</span>'}</div>`;
+  return `<details class="card"><summary style="cursor:pointer"><b>Verschillen met je Stalmanager</b> <span class="muted small">(${sd.length}) · geen actie nodig hier</span></summary>
+    <p class="muted small">Hier gaf je Stalmanager een andere vader of moeder dan de stamboom uit Horse Nation. De app houdt die van Horse Nation aan. Wil je je Stalmanager kloppend hebben, pas het daar aan. Vaak koppelde de Stalmanager een ander paard met dezelfde naam.</p>
+    ${sd.map(d => row(d, d.hn, d.sm, 'Horse Nation', 'Stalmanager')).join('') || '<p class="muted small">Geen.</p>'}</details>
+  <details class="card"><summary style="cursor:pointer"><b>Automatisch verbeterd</b> <span class="muted small">(${fx.length})</span></summary>
+    <p class="muted small">Een nieuw geplakte stamboom gaf een andere ouder dan een oudere koppeling. De nieuwe stamboom komt rechtstreeks uit Horse Nation, dus die is aangehouden.</p>
+    ${fx.slice().reverse().map(d => row(d, d.old, d.neu, 'was', 'nu')).join('') || '<p class="muted small">Geen.</p>'}</details>`;
+}
+function vControle(){
+  const qs = openQuestions(), cs = openConflicts(), dg = dupGroups();
+  const qHtml = qs.length ? qs.map((q, i) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div class="small">Bij <b>${esc(q.ctx || 'plakken')}</b> (${esc(q.date)}) kwam <b>${lbl(q.display)}</b>${q.info && q.info.sdg ? ` <span class="muted">${sdgTxt(q.info.sdg)}${q.info.owner ? ' · '+esc(q.info.owner) : ''}</span>` : ''} voor. Welk paard is dat?</div>
+      ${q.cands.map(live).filter((k,j,a) => S.horses[k] && a.indexOf(k)===j).map(k => `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px"><button class="btn ${k===live(q.chosen)?'':'ghost'}" style="padding:4px 10px" onclick="qPick(${i}, ${jsq(k)})">${k===live(q.chosen)?'✓ dit klopt':'deze'}</button><span>${hLine(S.horses[k])}</span></div>`).join('')}
+    </div>`).join('') : '<p class="muted small">Geen twijfelgevallen.</p>';
+  const cHtml = cs.length ? cs.map((c, i) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div class="small">${hLine(S.horses[live(c.k)])}</div>
+      <div class="small" style="margin-top:4px">Andere <b>${esc(c.role)}</b> gevonden in ${esc(c.src)} (${esc(c.date)}):</div>
+      <div class="small">eerst: ${c.old ? hLine(S.horses[live(c.old)]) : '<span class="muted">geen</span>'}</div>
+      <div class="small">nu: ${c.neu ? hLine(S.horses[live(c.neu)]) : '<span class="muted">geen (stamboomloos)</span>'}</div>
+      <div class="row" style="margin-top:6px"><button class="btn ghost" style="padding:4px 10px" onclick="cDone(${i})">Nieuwe klopt</button><button class="btn ghost" style="padding:4px 10px" onclick="cUseOld(${i})">Oude terugzetten</button>${c.old && c.neu ? `<button class="btn ghost" style="padding:4px 10px" onclick="ctlMerge(${jsq(c.old)}, ${jsq(c.neu)});cDone(${i})">Zijn hetzelfde paard</button>` : ''}</div>
+    </div>`).join('') : '<p class="muted small">Geen conflicten.</p>';
+  const dHtml = dg.length ? dg.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
+      ${a.map(h => { const opts = a.filter(o => o!==h && !(h.id && o.id) && !isDistinct(h.key, o.key) && sameHorse(h.key, o.key) && (o.id || (!h.id && a.indexOf(o) < a.indexOf(h))));
+        return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:3px 0"><span>${hLine(h)}</span><span style="margin-left:auto;display:flex;gap:6px">${opts.map(o => `<button class="btn ghost" style="padding:3px 9px" onclick="ctlMerge(${jsq(o.key)}, ${jsq(h.key)})">zelfde als ${o.id ? 'nr. '+esc(o.id) : 'de regel erboven'}</button>`).join('')}</span></div>`; }).join('')}
+    </div>`).join('') : '<p class="muted small">Geen dubbele namen om na te kijken.</p>';
+  return `
+  <div class="card"><h2>Controle</h2><p class="muted small" style="margin:0">Paarden met een paardnummer (zonder <span class="nm">≈</span>) zijn altijd zeker. Paarden met <span class="nm">≈</span> zijn op naam gekoppeld, met een controle op geslacht, ras en SDG. Past dat niet, dan maakt de app er een apart paard van. Paarden van Horse Nation staan met pensioen: ze tellen mee in stambomen, maar niet als dekhengst of keus.</p>
+  ${lastMsg && tab==='controle' ? `<div class="msg ${lastMsg.err?'err':''}">${lastMsg.html}</div>` : ''}</div>
+  <div class="card"><h2>Twijfelgevallen <span class="muted small">(${qs.length})</span></h2><p class="muted small" style="margin:0 0 6px">Een naam die bij meer paarden past. De app koos er een; klopt die niet, kies dan de goede.</p>${qHtml}</div>
+  <div class="card"><h2>Stamboom-conflicten <span class="muted small">(${cs.length})</span></h2><p class="muted small" style="margin:0 0 6px">Een paard kreeg uit een nieuwe bron een andere vader of moeder dan eerst. Is het gewoon hetzelfde paard onder een iets andere naam, dan voegt de app ze zelf samen.</p>${cs.length > 3 ? `<div class="row" style="margin:0 0 8px"><button class="btn ghost" onclick="openConflicts().forEach(c => c.done = true); saveState(); render()">Alle ${cs.length}: nieuwe klopt</button></div>` : ''}${cHtml}</div>
+  ${smHtml()}
+  <div class="card"><h2>Dubbele namen <span class="muted small">(${dg.length})</span></h2><p class="muted small" style="margin:0 0 6px">Alleen namen waarbij het om hetzelfde paard zou kunnen gaan. Paarden met elk een eigen nummer, of met een ander geslacht of SDG, zijn zeker verschillend en staan hier niet. Zijn twee regels hetzelfde paard, voeg ze dan samen.</p>${dHtml}</div>`;
+}
+
+/* --- SDG-groei: kunnen de topfokkers blijven stijgen? --- */
+const hSum = h => h && (h.sdgX || h.sdg) ? sdgSum(h.sdgX || h.sdg) : null;
+// alle hengsten die een fokker voor zijn merrie kan gebruiken: het openbare aanbod plus zijn eigen hengsten
+function optionsFor(f, b, withMine){
+  const pool = dekPool(b), own = f.e.owner;
+  const ownSt = Object.values(S.horses).filter(h => !h.virtual && !h.retired && !h.gone && h.sex==='M' && sameBreed(h.breed, b) && h.owner===own);
+  const all = [...new Set([...pool, ...ownSt])].filter(st => withMine || !isMineSt(st));
+  const ms = hSum(f.h) || sdgSum(f.e.sdg), res = {rise:[], hold:[], low:0, ms};
+  for(const st of all){
+    if(st.key===f.k) continue;
+    const p = pairLoose(st.key, f.k); if(!inLim(p.coi)) continue;
+    const ss = hSum(st); if(ss==null) continue;
+    const o = {st, ss, own: st.owner===own, sure: p.sure};
+    if(ss >= ms) res.rise.push(o); else if(ss >= ms - 1) res.hold.push(o); else res.low++;
+  }
+  res.rise.sort((a,b) => b.ss - a.ss); res.hold.sort((a,b) => b.ss - a.ss);
+  return res;
+}
+function vGroei(){
+  const b = S.breed, g = group(b), pool = dekPool(b);
+  const mares = g.F.filter(f => known(f.k, G-1));
+  const rows = mares.map(f => ({f, a: optionsFor(f, b, true), n: optionsFor(f, b, false)}));
+  const lvl = r => r.rise.length ? 2 : r.hold.length ? 1 : 0;
+  const L = [['coi3','zakt'],['coi2','blijft gelijk'],['coi0','kan stijgen']];
+  const byOwner = {};
+  rows.forEach(r => { const o = r.f.e.owner, x = byOwner[o] = byOwner[o] || {owner:o, n:0, rise:0, hold:0, riseNo:0}; x.n++; if(lvl(r.a)===2) x.rise++; else if(lvl(r.a)===1) x.hold++; if(lvl(r.n)===2) x.riseNo++; });
+  const bands = {}; pool.forEach(h => { const s = hSum(h); if(s==null) return; const k = s >= 36 ? '36+' : s >= 34 ? '34–36' : s >= 32 ? '32–34' : s >= 30 ? '30–32' : 'onder 30'; (bands[k] = bands[k] || {n:0, owners:new Set()}); bands[k].n++; bands[k].owners.add(h.ownerMe ? 'jij' : h.owner||'?'); });
+  const topMare = Math.max(...g.F.map(f => sdgSum(f.e.sdg)));
+  const nm = o => `${lblH(o.st)} <span class="muted small">${o.ss.toFixed(1).replace('.',',')}${o.own ? ' · eigen' : ''}${isMineSt(o.st) ? ' · van jou' : ''}${o.sure ? '' : ' · ?'}</span>`;
+  return `
+  <div class="card"><h2>Kunnen ze blijven stijgen? · ${esc(b)}</h2>
+    <p class="muted small" style="margin:0">Om hoger uit te komen heeft een topmerrie een inteeltvrije hengst nodig die minstens zo hoog is als zijzelf (SDG opgeteld). Ik tel het openbare aanbod plus de eigen hengsten van de fokker, ook als die niet openbaar zijn. <b>Kan stijgen</b>: zo'n hengst is er. <b>Blijft gelijk</b>: alleen hengsten tot 1 punt lager. <b>Zakt</b>: alleen nog lagere hengsten.</p>
+    ${mares.length < g.F.length ? `<p class="small" style="margin:8px 0 0">Van ${g.F.length - mares.length} topmerries mist nog de stamboom.</p>` : ''}
+  </div>
+  <div class="card"><h2>Het aanbod aan openbare dekhengsten</h2>
+    <p class="muted small" style="margin:0 0 6px">De hoogste topmerrie zit op ${topMare}. Zoveel hengsten staan er openbaar per niveau, en bij hoeveel verschillende eigenaren:</p>
+    <div class="tw"><table><tr><th>SDG (opgeteld)</th><th class="n">Hengsten</th><th class="n">Eigenaren</th></tr>
+    ${['36+','34–36','32–34','30–32','onder 30'].filter(k => bands[k]).map(k => `<tr><td>${k}</td><td class="n">${bands[k].n}</td><td class="n">${bands[k].owners.size}</td></tr>`).join('')}</table></div>
+  </div>
+  <div class="card"><h2>Per speler</h2><div class="tw"><table>
+    <tr><th>Speler</th><th class="n">Topmerries</th><th class="n">Kan stijgen</th><th class="n">Blijft gelijk</th><th class="n">Zakt</th><th class="n">Stijgen zonder jou</th></tr>
+    ${Object.values(byOwner).sort((a,b) => a.rise/a.n - b.rise/b.n).map(x => `<tr><td>${esc(x.owner)}</td><td class="n">${x.n}</td><td class="n">${x.rise}</td><td class="n">${x.hold}</td><td class="n">${x.n - x.rise - x.hold ? `<span class="pill coi3">${x.n - x.rise - x.hold}</span>` : 0}</td><td class="n">${x.riseNo===x.rise ? x.riseNo : `<b>${x.riseNo}</b>`}</td></tr>`).join('')}
+  </table></div></div>
+  <div class="card"><h2>Per topmerrie</h2>
+    ${rows.map(r => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${r.f.e.rank}.</b> ${r.f.h ? lblH(r.f.h) : lbl(r.f.e.display)} <span class="muted small">${esc(r.f.e.owner)} · ${r.a.ms.toFixed(1).replace('.',',')}</span><span class="pill ${L[lvl(r.a)][0]}" style="margin-left:auto">${L[lvl(r.a)][1]}</span></div>
+      <div class="small" style="margin-top:4px">Inteeltvrij en minstens even hoog: <b>${r.a.rise.length}</b>${r.a.rise.length ? ' — ' + r.a.rise.slice(0,4).map(nm).join(', ') + (r.a.rise.length > 4 ? ' …' : '') : ''}</div>
+      <div class="small">Tot 1 punt lager: <b>${r.a.hold.length}</b>${r.a.hold.length ? ' — ' + r.a.hold.slice(0,4).map(nm).join(', ') + (r.a.hold.length > 4 ? ' …' : '') : ''}</div>
+      <div class="small muted">Lager: ${r.a.low}${lvl(r.n)!==lvl(r.a) ? ` · <b>zonder jouw hengsten: ${L[lvl(r.n)][1]}</b>` : ''}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+
+
+
+/* --- Gok: met wie gaan de topfokkers dekken? Ook met hun eigen hengsten die niet openbaar staan --- */
+const TIER = {eigen:['eigen hengst', 'Eigen hengst van de fokker (openbaar, privé of eigen gebruik)'], eigenNb:['eigen, staat op niet beschikbaar', 'Eigen hengst die nu op niet beschikbaar staat; dat kan de fokker zelf omzetten'], open:['openbaar', 'Openbare hengst van een andere speler'], prive:['privé van een ander', 'Privé-hengst van een andere speler; alleen als ze daar toegang toe hebben']};
+function predictData(b){
+  b = b || S.breed;
+  const g = group(b), D = routeData(b), gain = D.gain, lim = TL();
+  const L = (S.dekLists || {})[breedKey(b)];
+  const pool = new Set(dekPool(b).map(h => h.key));
+  const stal = Object.values(S.horses).filter(h => !h.virtual && !h.retired && !h.gone && !h.dead && h.sex==='M' && h.breed && sameBreed(h.breed, b) && hSum(h)!=null);
+  const stat = {open:0, prive:0, eigen:0, nee:0, anders:0};
+  stal.forEach(h => { if(h.dekStatus) stat[h.dekStatus] = (stat[h.dekStatus]||0) + 1; });
+  const tierOf = (st, O) => {
+    if(st.dekStatus==='nee') return null; // geen dekdienst (niveau, leeftijd): kan niemand gebruiken
+    if(st.owner && O && st.owner===O) return 'eigen';
+    if(st.dekStatus==='open' || (!st.dekStatus && pool.has(st.key))) return 'open';
+    if(st.dekStatus==='prive') return 'prive';
+    return null;
+  };
+  const rows = g.F.map(f => {
+    const O = f.e.owner, sM = (f.h && hSum(f.h)) || sdgSum(f.e.sdg), c = [];
+    if(sM==null) return null;
+    for(const st of stal){
+      if(st.key===f.k) continue;
+      const tier = tierOf(st, O); if(!tier) continue;
+      const r = pairLoose(st.key, f.k); if(!inLim(r.coi)) continue;
+      c.push({st, tier, foal: (sM + hSum(st))/2 + gain, coi: r.coi, sure: r.sure});
+    }
+    const own = t => t==='eigen' || t==='eigenNb' ? 1 : 0;
+    c.sort((a, z) => (z.foal - a.foal) || (own(z.tier) - own(a.tier)) || (z.sure - a.sure));
+    return {f, O, sM, c, best: c[0] || null, pub: c.find(x => x.tier==='open') || null, known: known(f.k, G-1)};
+  }).filter(Boolean);
+  const T = D.T, nr1 = Math.max(...['M','F'].map(x => T[x] ? T[x].top : 0));
+  const players = {};
+  rows.forEach(r => {
+    const P = players[r.O] = players[r.O] || {O: r.O, rows: [], now: 0, best: null, pub: null};
+    P.rows.push(r);
+    if(r.best && (!P.best || r.best.foal > P.best.foal)) P.best = Object.assign({mare: r}, r.best);
+    if(r.pub && (!P.pub || r.pub.foal > P.pub.foal)) P.pub = Object.assign({mare: r}, r.pub);
+  });
+  [...g.M, ...g.F].forEach(x => { const P = players[x.e.owner]; const v = (x.h && hSum(x.h)) || sdgSum(x.e.sdg); if(P && v!=null) P.now = Math.max(P.now, v); });
+  Object.values(players).forEach(P => {
+    const v = P.best ? P.best.foal : null;
+    P.dir = v==null ? 'vast' : v > P.now + .25 ? 'omhoog' : v >= P.now - .25 ? 'gelijk' : 'lager';
+    P.ownMatters = !!(P.best && P.best.tier!=='open' && (!P.pub || P.best.foal - P.pub.foal >= .25));
+    P.passNr1 = v!=null && v > nr1 && P.now < nr1 - .01;
+  });
+  return {b, rows, players: Object.values(players).sort((a, z) => ((z.best && z.best.foal) || 0) - ((a.best && a.best.foal) || 0)), stat, hasStatus: Object.values(stat).some(Boolean) && stat.open + stat.prive + stat.eigen + stat.nee > 0, gain, nr1, lim, hasLists: !!L};
+}
+const DIR_TXT = {omhoog:['gaat waarschijnlijk omhoog','coi0'], gelijk:['blijft ongeveer gelijk',''], lager:['komt lager uit dan hun beste nu','coi2'], vast:['heeft geen hengst binnen hun inteeltgrens','coi3']};
+function vGok(){
+  const P = predictData(S.breed);
+  const tierTag = t => `<span class="tag ${t==='open' ? '' : 'grey'}" title="${esc(TIER[t][1])}">${esc(TIER[t][0])}</span>`;
+  const stName = x => `<span class="click" onclick="event.stopPropagation();showHorse(${jsq(x.st.key)})">${lblH(x.st)}</span> <span class="muted small">${esc(x.st.owner || '?')} · ${f1(hSum(x.st))}${x.coi > 0 ? ' · ' + fmt(x.coi) + ' inteelt' : ''}${x.sure ? '' : ' · stamboom niet compleet'}</span> ${tierTag(x.tier)}`;
+  const st = P.stat;
+  return `
+  <div class="card"><h2>Wie dekt met wie? · ${esc(P.b)}</h2>
+    <p class="muted small" style="margin:0">Een gok per topmerrie: de hengst die het hoogste veulen geeft, binnen de inteelt die de top accepteert. Ik tel daarbij ook hun <b>eigen hengsten die niet openbaar staan</b> (privé en eigen gebruik). Die kunnen ze zelf gebruiken, ook al zie je ze niet als keus op Merrie dekken. Hengsten op <b>niet beschikbaar</b> tel ik niet mee: die hebben (nog) geen dekdienst, bijvoorbeeld door hun niveau of leeftijd.</p>
+    <div class="stats" style="margin-top:10px">
+      <div class="stat"><span class="muted small">Dekstatus bekend</span><b>${st.open + st.prive + st.eigen + st.nee}</b><span class="muted small">openbaar ${st.open} · privé ${st.prive} · eigen gebruik ${st.eigen} · niet beschikbaar ${st.nee}</span></div>
+      <div class="stat"><span class="muted small">Nummer 1 nu</span><b>${f1(P.nr1)}</b></div>
+      <div class="stat"><span class="muted small">Stijging per generatie</span><b>+${f1(P.gain)}</b><span class="muted small">zie Route naar de top</span></div>
+    </div>
+    ${P.hasStatus ? '' : `<p class="small" style="margin:10px 0 0;color:var(--warn,#a04020)"><b>Ik ken nog van geen enkele hengst de dekstatus.</b> Plak de pagina <b>Merrie dekken</b> met alle hengsten (scroll naar beneden tot "Alle hengsten geladen"). Tot dan kan ik niet zien welke hengsten ze voor zichzelf houden.</p>`}
+  </div>
+  <div class="card"><h2>Per fokker</h2>
+    ${P.players.map(p => `<div style="padding:9px 0;border-bottom:1px solid var(--line)">
+      <b>${esc(p.O)}</b> <span class="pill ${DIR_TXT[p.dir][1]}">${DIR_TXT[p.dir][0]}</span>${p.passNr1 ? ' <span class="pill coi2">kan de nummer 1 inhalen</span>' : ''}
+      <div class="small">Beste nu in de top: ${f1(p.now)}. ${p.best ? `Verwacht beste veulen: <b>±${f1(p.best.foal)}</b>, uit ${lblH(p.best.mare.f.h || {name: p.best.mare.f.e.display})} met ${lblH(p.best.st)} (${esc(TIER[p.best.tier][0])}).` : 'Geen dekking binnen hun inteeltgrens gevonden.'}</div>
+      ${p.ownMatters ? `<div class="small"><b>Hun eigen hengst maakt het verschil:</b> met alleen openbare hengsten komen ze op ${p.pub ? '±' + f1(p.pub.foal) : 'niets'}. Dat zie je dus niet aan de lijst op Merrie dekken.</div>` : p.best && p.pub ? `<div class="small muted">Met alleen openbare hengsten: ±${f1(p.pub.foal)}.</div>` : ''}
+    </div>`).join('') || '<p class="muted">Geen toplijst.</p>'}
+  </div>
+  <div class="card"><h2>Per topmerrie</h2>
+    <div class="tw"><table>
+      <tr><th>Merrie</th><th class="n">SDG</th><th>Waarschijnlijke hengst</th><th class="n">Veulen ±</th><th>Beste openbare</th></tr>
+      ${P.rows.sort((a, z) => ((z.best && z.best.foal) || 0) - ((a.best && a.best.foal) || 0)).map(r => `<tr class="click" onclick="showHorse(${jsq(r.f.k)})">
+        <td>♀ ${lblH(r.f.h || {name: r.f.e.display})}<div class="muted small">${esc(r.O)}${r.known ? '' : ' · stamboom niet compleet'}</div></td>
+        <td class="n">${f1(r.sM)}</td>
+        <td>${r.best ? stName(r.best) + (r.c[1] ? `<div class="muted small">Of: ${r.c.slice(1, 3).map(x => `${lblH(x.st)} ±${f1(x.foal)} (${esc(TIER[x.tier][0])})`).join(', ')}</div>` : '') : '<span class="muted">geen binnen hun grens</span>'}</td>
+        <td class="n">${r.best ? f1(r.best.foal) : '–'}</td>
+        <td>${r.pub ? (r.pub===r.best ? '<span class="muted small">zelfde</span>' : `${lblH(r.pub.st)} <span class="muted small">±${f1(r.pub.foal)}</span>`) : '<span class="muted small">geen</span>'}</td>
+      </tr>`).join('')}
+    </table></div>
+    <p class="muted small" style="margin:8px 0 0">Het is een gok: ik neem aan dat ze voor het hoogste veulen gaan. "Privé van een ander" telt alleen als ze toegang hebben tot die hengst; dat weet ik niet. Klik op een merrie of hengst voor de details.</p>
+  </div>`;
+}
+
+/* --- Wat nu? Advies voor de Radar én de Stalmanager --- */
+const pn = h => { const p = horseParts(h); return ((p.stal ? p.stal + ' ' : '') + p.base).trim(); };
+function slotData(b){
+  const g = group(b), pool = dekPool(b), mine = myStallions(b).filter(h => !h.retired && !h.gone && !h.dead);
+  const others = pool.filter(h => !isMineSt(h) && !mine.includes(h)), allOpen = others.concat(mine);
+  const mares = g.F.filter(f => known(f.k, G-1)), open = {};
+  mares.forEach(f => { const d = dekForMare(f.k, allOpen); open[f.k] = {n: d.free.length + d.maybe.length, set: new Set(d.free.concat(d.maybe))}; });
+  return mine.map(h => {
+    if(!known(h.key, G-1) || !mares.length) return {h, kind:'unk', players:[], n:0};
+    const fits = mares.filter(f => open[f.k].set.has(h.key)), key = fits.filter(f => open[f.k].n <= 3), L = key.length ? key : fits;
+    return {h, kind: key.length ? 'key' : fits.length ? 'some' : 'none', players: [...new Set(L.map(f => f.e.owner))], n: L.length};
+  });
+}
+function buyData(b, D){
+  const lows = ['M','F'].map(x => D.T[x] && D.T[x].low).filter(v => v!=null); if(!lows.length) return [];
+  const low = Math.min(...lows), out = [];
+  for(const r of D.rows){
+    if(r.x.sex!=='M' || (r.foal!=null && r.foal >= low)) continue;
+    const c = [];
+    for(const h of Object.values(S.horses)){
+      if(h.virtual || h.retired || h.gone || h.dead || h.sex!=='F' || !h.breed || !sameBreed(h.breed, b) || h.mine || h.ownerMe) continue;
+      const sh = hSum(h); if(sh==null) continue;
+      const foal = (r.sx + sh)/2 + D.gain; if(foal < low) continue;
+      const pr = pairLoose(r.x.key, h.key); if(r2(pr.coi) > 0) continue;
+      c.push({h, sh, foal, sure: pr.sure});
+    }
+    c.sort((a, z) => (z.sure - a.sure) || z.foal - a.foal);
+    if(c.length) out.push({st: r.x, now: r.foal, low, cands: c.slice(0, 5), more: c.length});
+  }
+  return out;
+}
+function buildAdvice(){
+  PC = {}; PL = {};
+  const A = {app:'inteelt-radar-advies', v:1, made:new Date().toISOString(), breeds:[], todo:[], horses:{}};
+  const H = h => { const k = h.id ? 'id:' + h.id : 'n:' + nameKey(pn(h)); const p = horseParts(h);
+    return A.horses[k] = A.horses[k] || {hnid: h.id || null, name: pn(h), base: p.base, stal: p.stal || '', sex: h.sex, breed: h.breed, lines: [], tags: []}; };
+  const gw = n => n==null ? null : n===Infinity ? 'nog niet in zicht' : n===1 ? 'dit veulen' : n + ' generaties';
+  const who = o => o.own ? 'van jou' : (o.p.owner || '?');
+  for(const b of Object.keys(S.snaps)){
+    if(!latestSnap(b)) continue;
+    const D = routeData(b); if(!D.mineAll.length) continue;
+    A.breeds.push(b);
+    // wat de top waarschijnlijk doet
+    try{ predictData(b).players.filter(p => p.best).slice(0, 6).forEach(p => {
+      const ex = p.ownMatters ? ` Dat lukt alleen met hun eigen hengst ${pn(p.best.st)} (${TIER[p.best.tier][0]}); met alleen openbare hengsten ±${p.pub ? f1(p.pub.foal) : '–'}.` : '';
+      A.todo.push({k:'top', breed:b, txt:`${p.O} ${DIR_TXT[p.dir][0]}: beste veulen ±${f1(p.best.foal)} (nu ${f1(p.now)})${p.passNr1 ? ', dat is hoger dan de nummer 1' : ''}.${ex}`});
+    }); }catch(e){ console.warn('gok', e); }
+    // dekken
+    const go = D.rows.filter(r => r.x.sex==='F' && r.best && r.gLow===1).slice(0, 5);
+    go.forEach(r => A.todo.push({k:'dek', breed:b, hnid: r.x.id || null, txt: `Dek ${pn(r.x)} met ${pn(r.best.p)} (${who(r.best)}): veulen ±${f1(r.foal)}, haalt de top 10${r.best.sure ? '' : '. Stamboom nog niet compleet, dus nog niet zeker zonder inteelt'}.`}));
+    D.rows.forEach(r => {
+      const e = H(r.x);
+      if(r.best){
+        e.lines.push(`Beste partner zonder inteelt: ${pn(r.best.p)} (${who(r.best)}, ${f1(r.best.sp)}) → veulen ±${f1(r.foal)}${r.best.sure ? '' : ' (stamboom niet compleet)'}.`);
+        e.lines.push(`Top 10: ${gw(r.gLow)} · nummer 1: ${gw(r.gTop)}.`);
+        if(r.x.sex==='F' && r.ownBest && r.ownBest!==r.best) e.lines.push(`Beste van jezelf: ${pn(r.ownBest.p)} → ±${f1(r.ownBest.foal)}.`);
+        if(r.gLow===1) e.tags.push('top 10');
+      } else e.lines.push(r.x.sex==='F' ? 'Geen hengst zonder inteelt gevonden.' : 'Geen merrie van jou zonder inteelt gevonden.');
+      if(!r.known) e.lines.push('Stamboom nog niet compleet in de Radar.');
+    });
+    // slot
+    slotData(b).forEach(x => {
+      const e = H(x.h);
+      if(x.kind==='key'){ e.tags.push('dicht houden'); e.lines.push(`Dicht houden: een van de laatste opties zonder inteelt voor ${x.n} ${x.n===1?'topmerrie':'topmerries'} (${x.players.join(', ')}).`);
+        A.todo.push({k:'dicht', breed:b, hnid: x.h.id || null, txt: `Houd ${pn(x.h)} dicht: een van de laatste opties zonder inteelt voor ${x.n} ${x.n===1?'topmerrie':'topmerries'} van ${x.players.join(', ')}.`}); }
+      else if(x.kind==='some') e.lines.push(`Past bij ${x.n} ${x.n===1?'topmerrie':'topmerries'} (${x.players.join(', ')}), maar die hebben genoeg andere keus. Dicht houden helpt weinig.`);
+      else if(x.kind==='none') e.lines.push('Past bij geen enkele topmerrie zonder inteelt. Open of dicht maakt voor de top niets uit.');
+    });
+    // kopen
+    buyData(b, D).forEach(x => {
+      const c = x.cands.slice(0, 3).map(c => `${pn(c.h)} (${c.h.owner || '?'}, ${f1(c.sh)} → ±${f1(c.foal)}${c.sure ? '' : ', stamboom niet compleet'})`);
+      A.todo.push({k:'koop', breed:b, hnid: x.st.id || null, txt: `Zoek een merrie voor ${pn(x.st)}: met je eigen merries komt hij op ±${f1(x.now)}. Zonder inteelt passen bijvoorbeeld ${c.join(', ')}.`});
+      H(x.st).lines.push(`Een gekochte merrie zou helpen: ${c.join(', ')}.`);
+    });
+    // stambomen
+    const inc = D.rows.filter(r => !r.known).map(r => pn(r.x));
+    if(inc.length) A.todo.push({k:'stamboom', breed:b, txt: `Plak de uitgebreide stamboom van ${inc.join(', ')}. Dan weet ik zeker of hun beste combinaties zonder inteelt zijn.`});
+    const g = D.g, miss = [...g.M, ...g.F].filter(x => !known(x.k, G)).length;
+    if(miss) A.todo.push({k:'stamboom', breed:b, txt: `Nog ${miss} ${miss===1?'toppaard':'toppaarden'} zonder volledige stamboom. Kijk bij Stambomen nodig.`});
+  }
+  return A;
+}
+const TODO_K = {top:['👀','Wat de top waarschijnlijk doet'], dek:['💞','Nu dekken'], dicht:['🔒','Dicht houden'], koop:['🛒','Het kopen waard'], stamboom:['🧬','Stambomen aanvullen']};
+function vNu(){
+  const A = buildAdvice();
+  if(!A.breeds.length) return `<div class="card"><h2>Wat nu?</h2><p>Ik vind nog geen paarden van jou in een ras met een toplijst.</p>
+    <p class="muted small">Verbind Dropbox met je Stalmanager, of plak bij <b>Plakken</b> de pagina's van je paarden.</p></div>`;
+  const grp = Object.keys(TODO_K).map(k => { const L = A.todo.filter(t => t.k===k); if(!L.length) return '';
+    return `<div class="card"><h2>${TODO_K[k][0]} ${TODO_K[k][1]}</h2>${L.map(t => `<div class="small" style="padding:5px 0;border-bottom:1px solid var(--line)">${A.breeds.length > 1 ? `<span class="tag">${esc(t.breed)}</span> ` : ''}${esc(t.txt)}</div>`).join('')}</div>`; }).join('');
+  const hs = Object.values(A.horses).sort((a, z) => (z.tags.length - a.tags.length) || a.name.localeCompare(z.name));
+  return `<div class="card"><h2>Wat nu?</h2>
+    <p class="muted small" style="margin:0">De belangrijkste stappen voor jouw doel: zuivere lijnen zonder inteelt, en de top halen. ${inSM ? 'Dit advies zie je ook in de Stalmanager zelf: op Vandaag, bij het paard en bij de Markt.' : dbxConnected() ? 'Dit advies staat ook in je Stalmanager, bij het paard en bij Fokken.' : 'Verbind Dropbox, dan zie je dit advies ook in je Stalmanager, bij het paard en bij Fokken.'}</p></div>
+  ${(S.news||[]).length ? `<div class="card"><h2>📰 Nieuws</h2><p class="muted small" style="margin:0 0 4px">Wat er veranderd is sinds je vorige keer plakken.</p>${S.news.slice(0, 12).map(n => `<div class="small" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="muted">${esc(new Date(n.d).toLocaleDateString('nl-NL', {day:'numeric', month:'short'}))}</span> · ${esc(n.txt)}</div>`).join('')}</div>` : ''}
+  ${grp || '<div class="card"><p>Nu niets te doen.</p></div>'}
+  <details class="card"><summary style="cursor:pointer"><b>Per paard</b> <span class="muted small">(${hs.length})</span></summary>
+    ${hs.map(e => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${e.sex==='M'?'♂':'♀'} ${esc(e.name)}</b>${e.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}${e.lines.map(l => `<div class="small">${esc(l)}</div>`).join('')}</div>`).join('')}
+  </details>`;
+}
+
+/* --- Inteelt die de top accepteert --- */
+function setTopCoi(v){ S.topCoi = parseFloat(v) || 0; saveState(); PC = {}; PL = {}; refreshSnapStats(S.breed); render(); }
+function limCard(){
+  const sn = latestSnap(S.breed), mx = sn ? Math.max(0, ...sn.list.map(x => x.coi || 0)) : 0, cur = TL();
+  const opts = [...new Set([0, .78, 1.56, 2.34, 3.13, 4.69, 6.25, r2(mx), r2(cur)])].sort((a,b) => a-b);
+  return `<div class="card" style="padding:10px 14px">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <b class="small">Inteelt die de top accepteert:</b>
+      <select onchange="setTopCoi(this.value)" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#fff">${opts.map(o => `<option value="${o}" ${r2(o)===r2(cur)?'selected':''}>${o ? 'tot ' + fmt(o) : '0% (echt inteeltvrij)'}</option>`).join('')}</select>
+      ${r2(mx) !== r2(cur) ? `<button class="btn ghost" style="padding:3px 10px;font-size:12px" onclick="setTopCoi(${r2(mx)})">Zoals de top nu: ${fmt(mx)}</button>` : ''}
+    </div>
+    <p class="muted small" style="margin:6px 0 0">${cur ? `Op deze pagina telt een dekking tot ${fmt(cur)} inteelt als bruikbaar voor de top, ook waar "inteeltvrij" staat. ` : 'Nu telt alleen een dekking zonder inteelt. '}In de huidige toplijst is de hoogste inteelt ${fmt(mx)}. Jouw eigen Route naar de top rekent altijd met 0%.</p>
+  </div>`;
+}
+
+/* --- Route naar de top: jouw Friezen, zonder inteelt --- */
+const median = a => { if(!a.length) return null; const x = a.slice().sort((p,q) => p-q), m = x.length >> 1; return x.length % 2 ? x[m] : (x[m-1] + x[m]) / 2; };
+function measuredGain(b){
+  const out = [];
+  for(const h of Object.values(S.horses)){
+    if(h.virtual || !h.breed || !sameBreed(h.breed, b) || !h.sire || !h.dam) continue;
+    const s = hSum(h), sa = hSum(S.horses[live(h.sire)]), sd = hSum(S.horses[live(h.dam)]);
+    if(s==null || sa==null || sd==null) continue;
+    out.push({avg: (sa+sd)/2, g: s - (sa+sd)/2});
+  }
+  const high = out.filter(x => x.avg >= 33);
+  return {n: out.length, all: median(out.map(x => x.g)), high: median(high.map(x => x.g)), nHigh: high.length};
+}
+function routeGain(b){
+  if(S.routeGain != null && !isNaN(S.routeGain)) return {g: +S.routeGain, own: true};
+  const m = measuredGain(b), g = m.nHigh >= 8 ? m.high : m.all;
+  return {g: g==null ? 1.5 : r1(g), own: false, m};
+}
+const r1 = x => Math.round(x*10)/10;
+const f1 = x => x==null ? '–' : (+x).toFixed(1).replace('.', ',');
+function setRouteGain(v){ v = String(v).trim().replace(',', '.'); S.routeGain = v==='' ? null : parseFloat(v); if(isNaN(S.routeGain)) S.routeGain = null; saveState(); render(); }
+function routeSkip(o, on){ S.routeSkip = S.routeSkip || {}; if(on) S.routeSkip[o] = true; else delete S.routeSkip[o]; saveState(); render(); }
+function gensTo(foal, target, gain){
+  if(target==null) return null;
+  if(foal >= target) return 1;
+  if(!(gain > 0)) return Infinity;
+  return 1 + Math.ceil((target - foal) / gain - 1e-9);
+}
+let RD_MEMO = {};
+function routeData(b){
+  b = b || S.breed;
+  const mk = [S.savedAt, S.smSig, TL(), S.routeGain, JSON.stringify(S.routeSkip||{})].join('|');
+  if(RD_MEMO[b] && RD_MEMO[b].mk===mk) return RD_MEMO[b].d;
+  const d = routeData0(b); RD_MEMO[b] = {mk, d}; return d;
+}
+function routeData0(b){
+  const g = group(b), RG = routeGain(b), gain = RG.g;
+  const sumE = x => (x.h && hSum(x.h)) || sdgSum(x.e.sdg);
+  const thr = sx => { const xs = g[sx].map(sumE).filter(Boolean); return xs.length ? {low: Math.min(...xs), top: Math.max(...xs)} : null; };
+  const T = {M: thr('M'), F: thr('F')};
+  const alive = h => h && !h.virtual && !h.retired && !h.gone && !h.dead;
+  const mineAll = Object.values(S.horses).filter(h => alive(h) && (h.mine || h.ownerMe) && h.breed && sameBreed(h.breed, b) && hSum(h)!=null);
+  const myMares = mineAll.filter(h => h.sex==='F'), myStal = mineAll.filter(h => h.sex==='M');
+  const skip = S.routeSkip || {};
+  const pub = dekPool(b).filter(h => !isMineSt(h) && !mineAll.includes(h) && hSum(h)!=null);
+  const pubOwners = {}; pub.forEach(h => { const o = h.owner || '?'; (pubOwners[o] = pubOwners[o] || {o, n:0, max:0}); pubOwners[o].n++; pubOwners[o].max = Math.max(pubOwners[o].max, hSum(h)); });
+  const pubOk = pub.filter(h => !skip[h.owner || '?']);
+  const rows = mineAll.map(x => {
+    const sx = hSum(x), cands = x.sex==='F' ? [...myStal, ...pubOk] : myMares;
+    const ok = [];
+    for(const p of cands){
+      if(p.key===x.key) continue;
+      const r = x.sex==='F' ? pairLoose(p.key, x.key) : pairLoose(x.key, p.key);
+      if(r2(r.coi) > 0) continue;
+      const sp = hSum(p); ok.push({p, sp, foal: (sx + sp)/2 + gain, sure: r.sure, own: !!(p.mine || p.ownerMe)});
+    }
+    ok.sort((a, c) => c.foal - a.foal || (c.sure - a.sure));
+    const best = ok.find(o => o.sure) || ok[0] || null, bestAny = ok[0] || null;
+    const ownBest = ok.find(o => o.own);
+    const tgt = (k) => { const vs = ['M','F'].map(s => T[s] && T[s][k]).filter(v => v!=null); return vs.length ? Math.min(...vs) : null; };
+    const foal = best ? best.foal : null;
+    return {x, sx, ok, best, bestAny, ownBest, foal, known: known(x.key, G-1),
+      gLow: foal==null ? null : gensTo(foal, tgt('low'), gain), gTop: foal==null || tgt('top')==null ? null : gensTo(foal, tgt('top') + 0.05, gain)};
+  }).sort((a, c) => (c.foal ?? -1) - (a.foal ?? -1) || c.sx - a.sx);
+  return {b, g, RG, gain, T, rows, mineAll, pubOwners, skip};
+}
+function vRoute(){
+  const b = S.breed, D = routeData(b), {g, RG, gain, T, rows, mineAll, pubOwners, skip} = D;
+  if(!mineAll.length) return `<div class="card"><h2>Route naar de top · ${esc(b)}</h2><p>Ik vind nog geen ${esc(b)} van jou met SDG.</p>
+    <p class="muted small">Verbind Dropbox met je Stalmanager, of plak bij <b>Plakken</b> de pagina's van je paarden en de pagina Merrie dekken.</p></div>`;
+  const gTxt = n => n==null ? '–' : n===Infinity ? 'niet' : n===1 ? '<span class="pill coi0">dit veulen</span>' : `${n} generaties`;
+  const pName = o => `<span class="click" onclick="event.stopPropagation();showHorse(${jsq(o.p.key)})">${o.p.sex==='M'?'♂':'♀'} ${lblH(o.p)}</span> <span class="muted small">${f1(o.sp)}${o.own ? ' · van jou' : ' · ' + esc(o.p.owner||'')}${o.sure ? '' : ' · stamboom niet compleet'}</span>`;
+  const bestRow = rows.find(r => r.foal!=null);
+  const snaps = S.snaps[b] || [];
+  let climb = '';
+  if(snaps.length > 1){
+    const a = snaps[0], z = snaps[snaps.length-1], mx = s2 => Math.max(...s2.list.map(e => sdgSum(e.sdg)));
+    const days = Math.max(1, Math.round((new Date(z.date) - new Date(a.date)) / 864e5));
+    climb = `De beste van de top ging van ${f1(mx(a))} (${esc(a.date)}) naar ${f1(mx(z))} (${esc(z.date)}), in ${days} dagen.`;
+  }
+  return `
+  <div class="card"><h2>Route naar de top · ${esc(b)}</h2>
+    <p class="muted small" style="margin:0">Voor elk paard van jou: de beste partner <b>zonder inteelt</b>, hoe hoog het veulen ongeveer uitkomt, en hoeveel generaties het nog duurt tot de top 10 en tot de nummer 1. Ik reken met het gemiddelde van de ouders plus de stijging die een veulen meestal boven zijn ouders uitkomt.</p>
+    <div class="stats" style="margin-top:10px">
+      <div class="stat"><span class="muted small">Onderkant top 10</span><b>♂ ${f1(T.M && T.M.low)} · ♀ ${f1(T.F && T.F.low)}</b></div>
+      <div class="stat"><span class="muted small">Nummer 1</span><b>♂ ${f1(T.M && T.M.top)} · ♀ ${f1(T.F && T.F.top)}</b></div>
+      <div class="stat"><span class="muted small">Jouw beste veulen nu</span><b>${bestRow ? f1(bestRow.foal) : '–'}</b></div>
+    </div>
+    ${climb ? `<p class="small" style="margin:8px 0 0">${climb} De top staat niet stil, dus tel er bij elke generatie wat bij op.</p>` : '<p class="muted small" style="margin:8px 0 0">Plak de toplijst over een tijdje opnieuw: dan zie ik ook hoe snel de top zelf stijgt.</p>'}
+  </div>
+  <div class="card"><h2>Stijging per generatie</h2>
+    <p class="small" style="margin:0 0 6px">Ik reken nu met <b>+${f1(gain)}</b> SDG (opgeteld) boven het gemiddelde van de ouders. ${RG.own ? 'Dat getal heb je zelf ingevuld.' : RG.m && RG.m.n ? `Dat is wat ik meet in je gegevens: de middelste waarde van ${RG.m.nHigh >= 8 ? RG.m.nHigh + ' Friezen met ouders boven de 33' : RG.m.n + ' Friezen'} waarvan ik veulen én ouders ken.` : 'Ik heb nog te weinig paarden met bekende ouders om het te meten, dus dit is een gok.'}</p>
+    <p class="muted small" style="margin:0 0 6px">Paarden met fokbonus komen hoger uit, paarden zonder fokbonus lager. Weet jij voor je eigen paarden beter wat het is? Vul het dan zelf in.</p>
+    <div class="row"><input id="rgain" value="${RG.own ? f1(gain) : ''}" placeholder="${f1(gain)}" inputmode="decimal" style="width:90px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff"><button class="btn ghost" onclick="setRouteGain(document.getElementById('rgain').value)">Gebruiken</button>${RG.own ? '<button class="btn ghost" onclick="setRouteGain(\'\')">Terug naar gemeten</button>' : ''}</div>
+  </div>
+  <div class="card"><h2>Welke openbare hengsten mag ik meetellen?</h2>
+    <p class="muted small" style="margin:0 0 6px">Dekgeld staat niet in wat ik inlees. Vink de stallen uit die te duur zijn, dan reken ik alleen met jouw hengsten en de rest.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px">${Object.values(pubOwners).sort((a, c) => c.max - a.max).map(o => `<label class="small" style="display:flex;gap:5px;align-items:center"><input type="checkbox" ${skip[o.o] ? '' : 'checked'} onchange="routeSkip(${jsq(o.o)}, !this.checked)"> ${o.o==='?' ? 'eigenaar onbekend' : esc(o.o)} <span class="muted">(${o.n}, tot ${f1(o.max)})</span></label>`).join('') || '<span class="muted small">Nog geen openbare hengsten ingelezen.</span>'}</div>
+  </div>
+  <div class="card"><h2>Jouw paarden</h2>
+    <div class="tw"><table>
+      <tr><th>Paard</th><th class="n">SDG</th><th>Beste partner zonder inteelt</th><th class="n">Veulen ±</th><th>Tot de top 10</th><th>Tot nummer 1</th></tr>
+      ${rows.map(r => `<tr class="click" onclick="showHorse(${jsq(r.x.key)})">
+        <td>${r.x.sex==='M'?'♂':'♀'} ${lblH(r.x)}${r.known ? '' : '<span class="tag grey">stamboom niet compleet</span>'}</td>
+        <td class="n">${f1(r.sx)}</td>
+        <td>${r.best ? pName(r.best) + (r.bestAny && r.bestAny!==r.best ? `<div class="small muted">Misschien hoger: ${pName(r.bestAny)}</div>` : '') + (r.x.sex==='F' && r.ownBest && r.ownBest!==r.best && r.ownBest!==r.bestAny ? `<div class="small muted">Beste van jezelf: ${pName(r.ownBest)} → ${f1(r.ownBest.foal)}</div>` : '') : `<span class="muted">${r.x.sex==='F' ? 'geen hengst zonder inteelt' : 'geen merrie van jou zonder inteelt'}</span>`}</td>
+        <td class="n">${r.foal!=null ? f1(r.foal) : '–'}</td>
+        <td>${gTxt(r.gLow)}</td><td>${gTxt(r.gTop)}</td>
+      </tr>`).join('')}
+    </table></div>
+    <p class="muted small" style="margin:8px 0 0">"2 generaties" betekent: dit veulen, en daarna nog een veulen van dat veulen met een partner van hetzelfde niveau, ook zonder inteelt. Die tweede partner moet je dan wel hebben. Hengsten tellen alleen jouw eigen merries als partner.</p>
+  </div>`;
+}
+
+/* --- Slot-advies: welke van jouw hengsten dicht --- */
+function myStallions(b){
+  return Object.values(S.horses).filter(h => !h.virtual && h.sex==='M' && sameBreed(h.breed, b) && (isMineSt(h) || h.mine))
+    .sort((a,c) => sdgSum(c.sdg) - sdgSum(a.sdg));
+}
+function simOpen(h, pool){ const v = (S.slotSim||{})[h.key]; return v===undefined ? pool.includes(h) : v; }
+function slotToggle(k){ const h = S.horses[k], pool = dekPool(S.breed); S.slotSim = S.slotSim || {}; S.slotSim[k] = !simOpen(h, pool); saveState(true); render(); }
+function slotReset(){ S.slotSim = {}; saveState(true); render(); }
+function vSlot(){
+  const b = S.breed, g = group(b), pool = dekPool(b), mine = myStallions(b);
+  if(!mine.length) return `<div class="card"><h2>Slot-advies · ${esc(b)}</h2><p>Ik vind nog geen ${esc(b)}-hengsten van jou.</p>
+    <p class="muted small">Plak bij <b>Plakken</b> de pagina Merrie dekken (jouw hengsten staan daar met eigenaar "Jij"), of verbind Dropbox met je Stalmanager.</p></div>`;
+  const others = pool.filter(h => !isMineSt(h) && !mine.includes(h));
+  const simPool = others.concat(mine.filter(h => simOpen(h, pool)));
+  const allOpen = others.concat(mine);
+  const mares = g.F.filter(f => known(f.k, G-1));
+  const opts = (fk, P) => { const d = dekForMare(fk, P); return {n: d.free.length + d.maybe.length, sure: d.free.length, set: new Set(d.free.concat(d.maybe))}; };
+  const now = {}, sim = {}, open = {};
+  mares.forEach(f => { now[f.k] = opts(f.k, pool); sim[f.k] = opts(f.k, simPool); open[f.k] = opts(f.k, allOpen); });
+  const cards = mine.map(h => {
+    const fits = mares.filter(f => open[f.k].set.has(h.key));
+    const key = fits.filter(f => open[f.k].n <= 3);
+    const players = [...new Set(key.map(f => f.e.owner))];
+    const fitPlayers = [...new Set(fits.map(f => f.e.owner))];
+    const pipe = (S.coverings||[]).filter(c => c.sire===h.key && (!c.date || c.date >= addDays(today(), -2)));
+    const pipeTop = pipe.filter(c => g.F.some(f => f.k===c.dam) || g.M.some(m => (S.horses[c.dam]||{}).owner===m.e.owner));
+    let adv, cls2;
+    if(!known(h.key, G-1)){ adv = 'Zijn stamboom is niet compleet, dus ik kan nog niet zeggen bij wie hij past.'; cls2 = ''; }
+    else if(!mares.length){ adv = 'Ik heb nog geen stambomen van topmerries om mee te vergelijken.'; cls2 = ''; }
+    else if(key.length){ adv = `<b>Dicht houden.</b> Hij is een van de laatste inteeltvrije opties voor ${key.length} ${key.length===1?'topmerrie':'topmerries'} (${players.map(esc).join(', ')}).`; cls2 = 'coi3'; }
+    else if(fits.length){ adv = `Past inteeltvrij bij ${fits.length} ${fits.length===1?'topmerrie':'topmerries'} (${fitPlayers.map(esc).join(', ')}), maar die hebben genoeg andere opties. Dicht helpt weinig.`; cls2 = 'coi2'; }
+    else { adv = 'Past bij geen enkele topmerrie inteeltvrij. Open of dicht maakt voor de top niets uit.'; cls2 = 'coi0'; }
+    const st = h.dekStatus ? (DEK_STATUS.find(x => x[0]===h.dekStatus)||[0,h.dekStatus])[1] : (h.mineDek ? 'dekhengst (Stalmanager)' : 'onbekend');
+    const on = simOpen(h, pool);
+    return `<div class="card">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+        <b style="font-size:16px">♂ ${lblH(h)}</b><span class="muted small">${sdgTxt(h.sdg)} · nu: ${esc(st)}</span>
+        <button class="btn ${on ? '' : 'ghost'}" style="margin-left:auto;padding:6px 12px" onclick="slotToggle(${jsq(h.key)})">${on ? '🔓 open in simulatie' : '🔒 dicht in simulatie'}</button>
+      </div>
+      <div class="small"><span class="pill ${cls2}" style="margin-right:6px">${cls2==='coi3' ? 'sleutel' : cls2==='coi2' ? 'weinig effect' : cls2==='coi0' ? 'geen effect' : '?'}</span>${adv}</div>
+      ${pipe.length ? `<div class="small muted" style="margin-top:6px">Al gedekt en onderweg: ${pipe.length} ${pipe.length===1?'veulen':'veulens'}${pipeTop.length ? `, waarvan ${pipeTop.length} bij spelers uit de top` : ''}. Die komen hoe dan ook.</div>` : ''}
+    </div>`;
+  }).join('');
+  const byOwner = {};
+  mares.forEach(f => { const o = byOwner[f.e.owner] = byOwner[f.e.owner] || {owner:f.e.owner, n:0, stuckNow:0, stuckSim:0, tightNow:0, tightSim:0};
+    o.n++; if(now[f.k].n===0) o.stuckNow++; if(sim[f.k].n===0) o.stuckSim++; if(now[f.k].n<=3) o.tightNow++; if(sim[f.k].n<=3) o.tightSim++; });
+  const arrow = (a, b2) => a===b2 ? `${a}` : `${a} → <b>${b2}</b>`;
+  const changed = Object.keys(S.slotSim||{}).length;
+  return `
+  <div class="card">
+    <h2>Slot-advies · ${esc(b)}</h2>
+    <p class="muted small" style="margin:0">Per hengst van jou: bij welke topmerries hij een inteeltvrije optie is, en of hij voor hen een sleutel is (een van hun laatste drie opties). Met de knop zet je hem in de simulatie open of dicht. In Horse Nation verandert er niets.</p>
+    ${mares.length < g.F.length ? `<p class="small" style="margin:8px 0 0">Van ${g.F.length - mares.length} topmerries mist nog de stamboom. <a href="#" onclick="go('nodig');return false">Bekijk welke</a>.</p>` : ''}
+  </div>
+  ${cards}
+  <div class="card"><h2>Effect van je keuze ${changed ? '' : '<span class="muted small">(zet hierboven een hengst open of dicht)</span>'}</h2>
+    ${mares.length ? `<div class="tw"><table>
+      <tr><th>Topmerrie</th><th>Eigenaar</th><th class="n">Inteeltvrije opties nu</th><th class="n">Met jouw keuze</th></tr>
+      ${mares.map(f => `<tr><td>${f.e.rank}. ${lbl(f.e.display)}</td><td class="muted">${esc(f.e.owner)}</td><td class="n">${now[f.k].n}</td><td class="n"><span class="pill ${sim[f.k].n===0 ? 'coi3' : sim[f.k].n<=3 ? 'coi2' : 'coi0'}">${sim[f.k].n}</span></td></tr>`).join('')}
+    </table></div>
+    <h2 style="margin-top:14px">Per speler</h2><div class="tw"><table>
+      <tr><th>Speler</th><th class="n">Topmerries</th><th class="n">Zonder opties</th><th class="n">3 of minder opties</th></tr>
+      ${Object.values(byOwner).map(o => `<tr><td>${esc(o.owner)}</td><td class="n">${o.n}</td><td class="n">${arrow(o.stuckNow, o.stuckSim)}</td><td class="n">${arrow(o.tightNow, o.tightSim)}</td></tr>`).join('')}
+    </table></div>` : '<p class="muted">Nog geen topmerries met stamboom.</p>'}
+    ${changed ? `<div class="row"><button class="btn ghost" onclick="slotReset()">Simulatie terugzetten</button></div>` : ''}
+    <p class="muted small">Opties tellen openbare hengsten${S.countPrive ? ' en privé-hengsten' : ''}, ook die met een onvolledige stamboom zonder gevonden gedeelde voorouders.</p>
+  </div>`;
+}
+
+/* --- Stambomen nodig --- */
+function knownDepth(k){ let d = 0; while(d < G && known(k, d+1)) d++; return d; }
+function vNodig(){
+  const b = S.breed, g = group(b), pool = dekPool(b), mine = myStallions(b);
+  const seen = new Set(), goneList = [];
+  const item = (k, need) => {
+    const h = S.horses[k]; if(!h || seen.has(k)) return null;
+    if(h.gone){ seen.add(k); return null; }
+    if(known(k, need)) return null; seen.add(k);
+    const d = knownDepth(k);
+    const what = d===0 ? 'geen stamboom' : `${d} van ${need} generaties`;
+    const link = h.id ? `<a class="small" href="https://www.horse-nation.nl/stamboom?horse=${esc(h.id)}" target="_blank" rel="noopener">uitgebreide stamboom ↗</a>` : `<span class="small" style="display:inline-flex;gap:4px;align-items:center"><input placeholder="paardnummer" inputmode="numeric" style="width:110px;font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:7px" onkeydown="if(event.key==='Enter') setHorseId(${jsq(k)}, this.value)"><button class="btn ghost" style="padding:2px 8px;font-size:12px" onclick="setHorseId(${jsq(k)}, this.previousElementSibling.value)">ok</button></span>`;
+    const nm = h.id ? `<a href="https://www.horse-nation.nl/horses/${esc(h.id)}" target="_blank" rel="noopener" style="color:inherit">${lblH(h)}</a>` : lblH(h);
+    return `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)">
+      <span>${h.sex==='F'?'♀':'♂'} ${nm}</span><span class="muted small">${esc(h.ownerMe ? 'jij' : h.owner||'')}${h.sdg ? ' · '+sdgTxt(h.sdg) : ''}</span>
+      <span class="tag grey">${what}</span><span style="margin-left:auto;display:flex;gap:10px;align-items:baseline">${link}<button class="btn ghost" style="padding:2px 8px;font-size:12px" title="Overleden of niet te vinden: haal van deze lijst en tel niet meer mee als keus" onclick="setGone(${jsq(k)}, true)">overleden / niet te vinden</button></span></div>`;
+  };
+  const sec = (title, why, keys, need) => { const its = keys.map(k => item(k, need)).filter(Boolean); return its.length ? `<div class="card"><h2>${title} <span class="muted small">(${its.length})</span></h2><p class="muted small" style="margin:0 0 6px">${why}</p>${its.join('')}</div>` : ''; };
+  const top = [...g.F, ...g.M].map(x => x.k);
+  const cov = (S.coverings||[]).filter(c => sameBreed(c.breed || (S.horses[c.dam]||{}).breed, b)).flatMap(c => [c.sire, c.dam]);
+  const html = [
+    sec('1. Toppaarden', 'Hier draait alles om. Zonder hun stamboom kan ik niet zeggen of ze vastlopen.', top, G),
+    sec('2. Jouw hengsten', 'Nodig voor het Slot-advies.', mine.map(h => h.key), G-1),
+    sec('3. Openbare dekhengsten', 'Hoe completer, hoe minder "?" bij Zonder mijn hengsten. Hoogste SDG eerst: die gebruiken de topfokkers het meest.', pool.slice().sort((a,c) => sdgSum(c.sdg) - sdgSum(a.sdg)).map(h => h.key), G-1),
+    sec('4. Ouders van lopende dekkingen', 'Nodig voor Toekomst.', cov, G-1)
+  ].join('');
+  const noId = [...g.F, ...g.M].map(x => S.horses[x.k]).concat(mine).filter(h => h && !h.id && !known(h.key, G)).length;
+  return `<div class="card"><h2>Plak hier een stamboom</h2>
+    <textarea id="paste" placeholder="Plak hier de uitgebreide stamboom…" style="min-height:110px"></textarea>
+    <div class="row"><button class="btn" onclick="doPaste()">Inlezen</button><button class="btn ghost" onclick="document.getElementById('paste').value=''">Leegmaken</button></div>
+    ${lastMsg ? `<div class="msg ${lastMsg.err?'err':''}">${lastMsg.html}</div>` : ''}
+  </div>
+  ${noId ? `<div class="card small"><b>Paardnummers ophalen:</b> van ${noId} paarden hieronder weet ik het nummer nog niet, dus kan ik niet naar hun pagina linken. Kopieer in Horse Nation de pagina <b>Zoeken → Ras zoeken → ${esc(b)}</b> (of de toplijst / Merrie dekken) en plak hem hier. Ik haal de nummers uit de links, dan worden de namen klikbaar.</div>` : ''}
+  <div class="card"><h2>Stambomen nodig · ${esc(b)}</h2>
+    <p class="muted small" style="margin:0">Op volgorde van belang. Plak de <b>uitgebreide stamboom</b> van een paard (bij een bekend paard staat de link erbij), dan verdwijnt hij vanzelf van deze lijst. ${S.horses && typeof dbxConnected==='function' && dbxConnected() ? '' : 'Het snelst: verbind Dropbox of lees een Stalmanager-backup in, dan komen alle stambomen uit je Stalmanager er in één keer bij.'}</p></div>
+    ${html || '<div class="card"><p>Alles compleet. Alle stambomen die ik nodig heb zijn er.</p></div>'}
+    ${(goneList.push(...Object.values(S.horses).filter(h => h.gone && (!h.breed || sameBreed(h.breed, b)))), goneList.length) ? `<details class="card"><summary class="small" style="cursor:pointer">Overleden of niet te vinden (${goneList.length})</summary><p class="muted small">Deze paarden tellen niet meer als keus of dekhengst. In stambomen blijven ze gewoon staan.</p>${goneList.map(h => `<div class="small" style="display:flex;gap:8px;align-items:baseline;padding:3px 0">${hLine(h)}<button class="btn ghost" style="margin-left:auto;padding:2px 8px;font-size:12px" onclick="setGone(${jsq(h.key)}, false)">terugzetten</button></div>`).join('')}</details>` : ''}`;
+}
+
+/* --- Toekomst: wat de lopende dekkingen opleveren --- */
+function vToekomst(){
+  const b = S.breed;
+  return withFoals(b, foals => {
+    if(!foals.length) return `<div class="card"><h2>Toekomst · ${esc(b)}</h2>
+      <p>Nog geen lopende dekkingen voor ${esc(b)}.</p>
+      <p class="muted small">Plak bij <b>Plakken</b> de pagina van een paard. Bij een hengst neemt de app de merries over die drachtig van hem zijn (onder Nakomelingen). Bij een merrie neemt hij het verwachte veulen en de vader over.</p></div>`;
+    const g = group(b), pool = dekPool(b), topF = g.F.map(x => x.k), topM = g.M.map(x => x.k);
+    const rows = foals.map(f => {
+      const own = pairLoose(f.c.sire, f.c.dam);
+      const sh = S.horses[f.c.sire], dh = S.horses[f.c.dam];
+      const sdg = sh && dh && sh.sdg && dh.sdg ? (sdgSum(sh.sdg) + sdgSum(dh.sdg)) / 2 : null;
+      const d = dekForMare(f.key, pool);
+      let mares = 0, maresMaybe = 0;
+      for(const m of topF){ const r = pairLoose(f.key, m); if(r2(r.coi) > 0) continue; if(r.sure) mares++; else maresMaybe++; }
+      return {f, own, sdg, d, mares, maresMaybe, top: topM.includes(f.c.sire) || topF.includes(f.c.dam)};
+    }).sort((a,b) => (a.f.c.date||'').localeCompare(b.f.c.date||''));
+    // veulens onderling: als ze later met elkaar fokken
+    let free = 0, maybe = 0, tot = 0;
+    for(let i = 0; i < foals.length; i++) for(let j = i+1; j < foals.length; j++){
+      if(foals[i].c.sire===foals[j].c.sire && foals[i].c.dam===foals[j].c.dam) continue;
+      const r = pairLoose(foals[i].key, foals[j].key); tot++;
+      if(r2(r.coi)===0){ if(r.sure) free++; else maybe++; }
+    }
+    const zero = rows.filter(r => r2(r.own.coi)===0).length;
+    const bySire = {}; rows.forEach(r => bySire[r.f.c.sire] = (bySire[r.f.c.sire]||0) + 1);
+    const sires = Object.entries(bySire).sort((a,b) => b[1]-a[1]);
+    const nm = k => lblH(S.horses[k]);
+    const coiCell = r => `<span class="pill ${cls(r.own.coi)}">${fmt(r.own.coi)}</span>${!r.own.sure && r2(r.own.coi)===0 ? ' <span class="muted small">?</span>' : ''}`;
+    const c2 = (a, b) => `${a}${b ? ` <span class="muted small">+${b}?</span>` : ''}`;
+    return `
+    <div class="card">
+      <h2>Toekomst · ${esc(b)}</h2>
+      <div class="stats">
+        <div class="stat"><span class="muted small">Verwachte veulens</span><b>${foals.length}</b><span class="muted small">${rows.filter(r=>r.top).length} uit een toppaard</span></div>
+        <div class="stat"><span class="muted small">Daarvan op 0% inteelt</span><b>${zero} van ${foals.length}</b></div>
+        <div class="stat"><span class="muted small">Als deze veulens later met elkaar fokken</span><b>${tot ? `${free} van ${tot}` : '–'}</b><span class="muted small">combinaties inteeltvrij${maybe ? `, +${maybe} onzeker` : ''}</span></div>
+      </div>
+      <p class="muted small" style="margin:10px 0 0">De volgende generatie erft het bloed van deze dekkingen. Hoe vaker dezelfde hengsten gebruikt worden, hoe minder inteeltvrije keus die veulens straks hebben. Een <b>?</b> betekent dat een stamboom nog niet compleet is.</p>
+    </div>
+    <div class="card"><h2>Lopende dekkingen</h2><div class="tw"><table>
+      <tr><th>Verwacht</th><th>Vader</th><th>Moeder</th><th class="n">Inteelt veulen</th><th class="n">SDG ± </th><th class="n">Later 0% met dekhengsten</th><th class="n">…zonder jou</th><th class="n">Later 0% met topmerries</th></tr>
+      ${rows.map(r => `<tr>
+        <td class="muted">${r.f.c.date ? esc(r.f.c.date.slice(8)+'-'+r.f.c.date.slice(5,7)) : '–'}${r.f.c.unconfirmed ? ' <span class="tag grey" title="Horse Nation meldt deze dekking nog als niet bevestigd">niet bevestigd</span>' : ''}</td>
+        <td>${nm(r.f.c.sire)}${S.horses[r.f.c.sire] && isMineSt(S.horses[r.f.c.sire]) ? '<span class="tag">van jou</span>' : ''}</td>
+        <td>${nm(r.f.c.dam)}</td>
+        <td class="n">${coiCell(r)}</td>
+        <td class="n">${r.sdg ? r.sdg.toFixed(1).replace('.',',') : '–'}</td>
+        <td class="n">${pool.length ? c2(r.d.free.length, r.d.maybe.length) : '–'}</td>
+        <td class="n"><b>${pool.length ? c2(r.d.without, r.d.withoutMaybe) : '–'}</b></td>
+        <td class="n">${c2(r.mares, r.maresMaybe)}</td></tr>`).join('')}
+    </table></div>
+    <p class="muted small">SDG ±: het gemiddelde van de ouders, zonder fokbonus. Het echte veulen komt daar meestal iets boven.</p></div>
+    <div class="card"><h2>Meest gebruikte hengsten</h2>
+      ${sires.map(([k,n]) => `<div style="display:flex;align-items:center;gap:10px;margin:5px 0"><span style="min-width:220px">${nm(k)}</span><span class="bar" style="width:${Math.round(n / sires[0][1] * 50)}%"></span><span class="muted small">${n}</span></div>`).join('')}
+      <p class="muted small">Als één hengst veel veulens krijgt, zit zijn bloed straks in een groot deel van de volgende generatie.</p>
+    </div>`;
+  });
+}
+
+/* --- Verloop --- */
+function playerStatus(b, g, sn){
+  const os = ownerStats(g), ds = dekStats(b, g);
+  return os.map(o => {
+    const mares = ds.rows.filter(r => r.f.e.owner===o.owner), knownM = mares.filter(r => r.ok);
+    const stuckNoYou = knownM.filter(r => r.d.without===0 && r.d.withoutMaybe===0).length;
+    const stuckAll = knownM.filter(r => r.d.free.length===0 && r.d.maybe.length===0).length;
+    const both = o.M.length && o.F.length, ownKnown = both && o.own.checked===o.own.total;
+    const reasons = []; let level = 3; // 0 vast, 1 bijna, 2 ruimte, 3 onbekend
+    if(ownKnown){
+      if(o.own.free===0){ level = 0; reasons.push(`Met hun eigen toppaarden kunnen ze niet meer inteeltvrij fokken (0 van ${o.own.total} combinaties).`); }
+      else if(o.own.free / o.own.total < .34){ level = Math.min(level, 1); reasons.push(`Met hun eigen toppaarden nog maar ${o.own.free} van ${o.own.total} combinaties inteeltvrij.`); }
+      else { level = Math.min(level, 2); reasons.push(`Met hun eigen toppaarden nog ${o.own.free} van ${o.own.total} combinaties inteeltvrij.`); }
+    }
+    else if(!both) reasons.push(`Ze hebben alleen ${o.M.length ? 'hengsten' : 'merries'} in de top, dus ze fokken met paarden van buiten.`);
+    if(o.M.length){
+      let f = 0, c = 0;
+      for(const m of o.M){ const pr = partners(m, g); f += pr.free; c += pr.checked; }
+      if(c){
+        reasons.push(`Hun tophengsten passen nog inteeltvrij bij ${f} van de ${c} combinaties met topmerries.`);
+        level = Math.min(level, f===0 ? 1 : 2);
+      }
+    }
+    if(ds.pool.length && knownM.length){
+      if(stuckAll){ level = 0; reasons.push(`${stuckAll} van hun topmerries ${stuckAll===1?'heeft':'hebben'} geen enkele inteeltvrije dekhengst meer.`); }
+      if(stuckNoYou > stuckAll){ level = Math.min(level, 1); reasons.push(`Zonder jouw hengsten ${stuckNoYou===1?'heeft':'hebben'} ${stuckNoYou} van hun ${knownM.length} topmerries geen inteeltvrije dekhengst meer.`); }
+      else if(!stuckAll){ level = Math.min(level, 2); reasons.push(`Al hun topmerries hebben ook zonder jou nog een inteeltvrije dekhengst.`); }
+    }
+    const miss = [...o.M, ...o.F].filter(x => !known(x.k, G));
+    if(miss.length) reasons.push(`Plak nog de stamboom van: ${miss.map(x => txt(x.e.display)).join(', ')}.`);
+    let trend = '';
+    const arr = S.snaps[b] || [], prev = arr.length > 1 ? arr[arr.length-2] : null;
+    if(prev){
+      const pv = prev.list.filter(x => x.owner===o.owner);
+      const pa = pv.length ? pv.reduce((p,x) => p+x.coi, 0) / pv.length : null;
+      const parts = [];
+      if(pv.length !== o.M.length + o.F.length) parts.push(`${o.M.length+o.F.length > pv.length ? 'meer' : 'minder'} paarden in de top (${pv.length} → ${o.M.length+o.F.length})`);
+      if(pa!=null && Math.abs(pa - o.avg) >= .1) parts.push(`inteelt ${o.avg > pa ? 'omhoog' : 'omlaag'} (${fmt(pa)} → ${fmt(o.avg)})`);
+      trend = parts.length ? `Sinds ${prev.date}: ${parts.join(', ')}.` : `Sinds ${prev.date}: geen verschil.`;
+    }
+    return {o, level, reasons, trend, stal: [...new Set([...o.M, ...o.F].map(x => splitName(x.e.display).stal).filter(Boolean))]};
+  }).sort((a,b) => a.level - b.level || (b.o.M.length+b.o.F.length) - (a.o.M.length+a.o.F.length));
+}
+function vVerloop(){
+  const b = S.breed, g = group(b), ps = playerStatus(b, g);
+  const L = [['vast','coi3','Loopt vast'],['bijna','coi2','Wordt krap'],['ruimte','coi0','Nog ruimte'],['onbekend','','Nog te weinig gegevens']];
+  const arr = S.snaps[b] || [];
+  const rows = arr.map(sn => { const av = xs => xs.reduce((p,x)=>p+x.coi,0) / (xs.length||1); return {sn, aM: av(sn.list.filter(x=>x.sex==='M')), aF: av(sn.list.filter(x=>x.sex==='F')), zero: sn.list.filter(x=>r2(x.coi)===0).length}; });
+  return `
+  <div class="card">
+    <h2>Wie loopt vast? · ${esc(b)}</h2>
+    <p class="muted small" style="margin:0">Per speler met paarden in de top 10. Bovenaan wie het eerst vastloopt. ${arr.length < 2 ? 'Plak de toplijst over een paar dagen opnieuw: dan zie je ook wat er sindsdien veranderd is.' : ''}</p>
+  </div>
+  ${ps.map(p => { const l = L[p.level]; return `
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <b style="font-size:16px">${esc(p.o.owner)}</b>${p.stal.map(stalTag).join('')}
+      <span class="muted small">${p.o.M.length} ♂ · ${p.o.F.length} ♀ in de top · gem. inteelt ${fmt(p.o.avg)}</span>
+      <span class="pill ${l[1]}" style="margin-left:auto">${l[2]}</span>
+    </div>
+    ${p.reasons.map(r => `<div class="small">• ${esc(r)}</div>`).join('')}
+    ${p.trend ? `<div class="small muted" style="margin-top:4px">${esc(p.trend)}</div>` : ''}
+  </div>`; }).join('')}
+  <details class="card"><summary class="small" style="cursor:pointer">Cijfers van de hele top per datum</summary>
+    <div class="tw" style="margin-top:10px"><table>
+      <tr><th>Datum</th><th class="n">Gem. inteelt hengsten</th><th class="n">Gem. inteelt merries</th><th class="n">Toppaarden op 0%</th><th class="n">Inteeltvrije combinaties in de top</th></tr>
+      ${rows.slice().reverse().map(r => `<tr><td>${esc(r.sn.date)}</td><td class="n">${fmt(r.aM)}</td><td class="n">${fmt(r.aF)}</td><td class="n">${r.zero} van ${r.sn.list.length}</td><td class="n">${r.sn.combos && r.sn.combos.checked ? `${r.sn.combos.free} van ${r.sn.combos.checked}` : '–'}</td></tr>`).join('')}
+    </table></div>
+  </details>`;
+}
+
+/* --- Paard in detail --- */
+const PALETTE = ['#cfe0f3','#f6d5c3','#d8ecc6','#ead3ef','#f8e7a8','#c9ebe4','#f3c9d4','#dcd6f5','#e9dcc4','#c6e3f0'];
+function showHorse(k){
+  PC = {}; PL = {};
+  const h = S.horses[k]; if(!h) return;
+  const gens = slots(k), counts = {};
+  gens.slice(1).flat().forEach(a => { if(a) counts[a] = (counts[a]||0) + 1; });
+  const colors = {}; let ci = 0;
+  for(const a in counts) if(counts[a] > 1) colors[a] = PALETTE[ci++ % PALETTE.length];
+  const c = ownCOI(k);
+  const shared = c ? Object.entries(c.contrib).sort((a,b)=>b[1]-a[1]) : [];
+  const g = h.breed && S.snaps[h.breed] ? group(h.breed) : null;
+  const me = g && [...g.M, ...g.F].find(x => x.k===k);
+  let partnerHtml = '';
+  if(me){
+    const others = me.e.sex==='M' ? g.F : g.M;
+    const rows = others.map(o => ({o, r: me.e.sex==='M' ? pair(k, o.k) : pair(o.k, k)})).sort((a,b) => (a.r?a.r.coi:99) - (b.r?b.r.coi:99));
+    partnerHtml = `<h2 style="margin-top:16px">Met de ${me.e.sex==='M'?'topmerries':'tophengsten'}</h2><div class="tw"><table>
+      ${rows.map(({o,r}) => `<tr><td>${o.e.rank}. ${lbl(o.e.display)} <span class="muted small">· ${esc(o.e.owner)}</span></td><td class="n">${r ? `<span class="pill ${cls(r.coi)}">${fmt(r.coi)}</span>` : '<span class="muted">stamboom ontbreekt</span>'}</td></tr>`).join('')}
+    </table></div>`;
+  }
+  let dekHtml = '';
+  if(h.sex==='F' && h.breed && known(k, G-1)){
+    const pool = dekPool(h.breed);
+    if(pool.length){
+      const d = dekForMare(k, pool, (h.mine || h.ownerMe) ? 0 : undefined), item = sk => { const x = S.horses[sk]; return `<div>♂ ${lblH(x)}${isMineSt(x) ? '<span class="tag">van jou</span>' : ''} <span class="muted small">${esc(x.owner||'')} · ${sdgTxt(x.sdg)}</span></div>`; };
+      dekHtml = `<h2 style="margin-top:16px">Inteeltvrije dekhengsten in het aanbod</h2>
+        ${d.free.length ? d.free.map(item).join('') : '<p class="muted">Geen enkele die zeker inteeltvrij is.</p>'}
+        ${d.maybe.length ? `<p class="muted small" style="margin:10px 0 4px">Stamboom niet compleet, nog geen gedeelde voorouders gevonden:</p>${d.maybe.map(item).join('')}` : ''}`;
+    }
+  }
+  const cell = (a, gi) => {
+    if(!a) return `<div class="slot empty">–</div>`;
+    const x = S.horses[a];
+    return `<div class="slot" style="${colors[a]?`background:${colors[a]};border-color:transparent`:''}"><b>${x.sex==='M'?'♂':'♀'} ${lblH(x)}</b><span class="muted">${sdgTxt(x.sdg)}${x.pred?' · '+esc(x.pred):''}</span></div>`;
+  };
+  document.getElementById('mbody').innerHTML = `
+    <h2 style="margin:0 30px 4px 0">${h.sex==='M'?'♂':'♀'} ${lblH(h)}</h2>
+    <p class="muted small" style="margin:0 0 12px">${esc(h.owner||'')} · ${sdgTxt(h.sdg)}${h.gameCOI!=null?` · inteelt volgens het spel ${fmt(h.gameCOI)}`:''}${c?` · berekend ${fmt(c.coi)}`:''}</p>
+    ${known(k, 1) ? `<div class="tw"><div class="tree">${gens.map((row,gi) => `<div class="gen">${row.map(a => cell(a,gi)).join('')}</div>`).join('')}</div></div>
+    <p class="muted small">Paarden met een kleur komen vaker dan één keer voor in de stamboom.</p>` : '<p class="muted">De stamboom van dit paard is nog niet ingelezen.</p>'}
+    ${shared.length ? `<h2 style="margin-top:16px">Waar de inteelt vandaan komt</h2><table>${shared.map(([a,v]) => `<tr><td>${lblH(S.horses[a])}</td><td class="n">${fmt(v*100)}</td></tr>`).join('')}</table>` : ''}
+    ${partnerHtml}${dekHtml}
+    <div class="row" style="margin-top:16px;border-top:1px solid var(--line);padding-top:10px">
+      <span class="small muted">${h.id ? 'Paardnummer '+esc(h.id)+' · zeker gekoppeld' : `Gekoppeld op naam (≈) · paardnummer: <input id="mid" placeholder="bijv. 41896" inputmode="numeric" style="width:100px;font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:7px"> <button class="btn ghost" style="padding:2px 8px;font-size:12px" onclick="setHorseId(${jsq(k)}, document.getElementById('mid').value);closeModal()">opslaan</button>`}</span>
+      <button class="btn warn" style="margin-left:auto;padding:5px 10px" onclick="if(confirmForget()) ctlForget(${jsq(k)})">Fout gekoppeld? Wis dit paard</button>
+    </div>`;
+  document.getElementById('modal').hidden = false;
+}
+let forgetArm = 0;
+function confirmForget(){ if(Date.now() - forgetArm < 4000) return true; forgetArm = Date.now(); const b = event && event.target; if(b){ b.textContent = 'Nog een keer tikken om te wissen'; } return false; }
+function closeModal(){ document.getElementById('modal').hidden = true; }
+document.getElementById('modal').onclick = e => { if(e.target.id==='modal') closeModal(); };
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+/* ===== Dropbox (zelfde Dropbox-app als de Stalmanager) ===== */
+const DBX_KEY = 'kjix20vl6p7ds71', DBX_TOK = 'ir_dbx_tokens', DBX_VER = 'ir_dbx_verifier';
+const SM_PATH = '/horse-nation-stalmanagement.json', IR_PATH = '/inteelt-radar.json', ADV_PATH = '/inteelt-radar-advies.json';
+async function dbxAdvice(){ try{ await dbxUpload(ADV_PATH, buildAdvice()); }catch(e){} }
+let dbxState = {busy:false, msg:'', last:null, err:false}, dbxTimer = null;
+const inFrame = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
+// In de Stalmanager ingebouwd (zelfde GitHub, dus zelfde opslag)?
+const inSM = (() => { try{ return inFrame && !!window.parent.HN_RADAR_HOST; }catch(e){ return false; } })();
+const redirectUri = () => location.origin + location.pathname;
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function dbxTokens(){ try{ return JSON.parse(localStorage.getItem(DBX_TOK)); }catch(e){ return null; } }
+function dbxSetTokens(t){ try{ t ? localStorage.setItem(DBX_TOK, JSON.stringify(t)) : localStorage.removeItem(DBX_TOK); }catch(e){} }
+function dbxConnected(){ return !!dbxTokens(); }
+async function dbxConnect(){
+  const ver = b64u(crypto.getRandomValues(new Uint8Array(48)));
+  sessionStorage.setItem(DBX_VER, ver);
+  const ch = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ver)));
+  const q = new URLSearchParams({client_id:DBX_KEY, response_type:'code', code_challenge:ch, code_challenge_method:'S256', token_access_type:'offline', redirect_uri:redirectUri()});
+  location.href = 'https://www.dropbox.com/oauth2/authorize?' + q;
+}
+async function dbxTokenReq(params){
+  const r = await fetch('https://api.dropboxapi.com/oauth2/token', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(params).toString()});
+  if(!r.ok) throw new Error('Dropbox gaf een fout bij inloggen (' + r.status + ').');
+  return r.json();
+}
+async function dbxAccess(){
+  let t = dbxTokens(); if(!t) throw new Error('Niet verbonden met Dropbox.');
+  if(!t.expires_at || Date.now() > t.expires_at){
+    const j = await dbxTokenReq({grant_type:'refresh_token', refresh_token:t.refresh_token, client_id:DBX_KEY});
+    t = {access_token:j.access_token, refresh_token:t.refresh_token, expires_at:Date.now() + (j.expires_in-60)*1000}; dbxSetTokens(t);
+  }
+  return t.access_token;
+}
+async function dbxDownload(path){
+  const r = await fetch('https://content.dropboxapi.com/2/files/download', {method:'POST', headers:{Authorization:'Bearer ' + await dbxAccess(), 'Dropbox-API-Arg':JSON.stringify({path})}});
+  if(r.status===409) return null;
+  if(!r.ok) throw new Error('Downloaden uit Dropbox mislukt (' + r.status + ').');
+  return r.json();
+}
+async function dbxUpload(path, obj){
+  const r = await fetch('https://content.dropboxapi.com/2/files/upload', {method:'POST', headers:{Authorization:'Bearer ' + await dbxAccess(), 'Dropbox-API-Arg':JSON.stringify({path, mode:'overwrite', mute:true}), 'Content-Type':'application/octet-stream'}, body:JSON.stringify(obj)});
+  if(!r.ok) throw new Error('Opslaan in Dropbox mislukt (' + r.status + ').');
+}
+async function dbxSync(){
+  if(!dbxConnected() || dbxState.busy) return;
+  dbxState = Object.assign(dbxState, {busy:true, msg:'Bezig met ophalen…', err:false}); render();
+  try{
+    const R = await dbxDownload(IR_PATH);
+    if(R && R.horses && (R.savedAt||0) > (S.savedAt||0)) S = Object.assign(emptyState(), R);
+    const sm = await dbxDownload(SM_PATH);
+    let info = '';
+    if(sm){ const r = applyStalmanager(sm); if(!r.error){ info = `${r.n} paarden uit de Stalmanager bijgewerkt.`; Object.keys(S.snaps).forEach(refreshSnapStats); } }
+    else info = 'Geen Stalmanager-bestand gevonden in Dropbox.';
+    saveState(true);
+    await dbxUpload(IR_PATH, S);
+    await dbxAdvice();
+    dbxState = Object.assign(dbxState, {busy:false, msg:info, last:new Date(), err:false});
+  }catch(e){ dbxState = Object.assign(dbxState, {busy:false, msg:e.message, err:true}); }
+  render();
+}
+function dbxQueue(){
+  if(!dbxConnected()) return;
+  clearTimeout(dbxTimer);
+  dbxTimer = setTimeout(async () => { try{ await dbxUpload(IR_PATH, S); await dbxAdvice(); dbxState.last = new Date(); dbxState.err = false; }catch(e){ dbxState.msg = e.message; dbxState.err = true; } if(tab==='plak') render(); }, 1500);
+}
+function dbxDisconnect(){ dbxSetTokens(null); dbxState = {busy:false, msg:'', last:null, err:false}; render(); }
+function dbxCard(){
+  if(inSM) return `<p class="muted small">De Radar draait in je Stalmanager en leest je paarden daar direct uit. ${dbxConnected() ? 'Je Radar-gegevens worden ook met Dropbox gesynchroniseerd.' : 'Wil je de Radar-gegevens ook op een ander apparaat? Open dan één keer de losse Radar (radar.html) en verbind daar Dropbox.'}</p>`;
+  if(inFrame) return `<p class="muted small">Dropbox werkt alleen in de versie op je eigen GitHub, niet in deze voorbeeldweergave.</p>`;
+  if(!dbxConnected()) return `<p class="muted small">Verbind met dezelfde Dropbox als je Stalmanager. Dan haalt de Inteelt Radar de stambomen daaruit op, en blijven je toplijsten op al je apparaten gelijk.</p>
+    <div class="row"><button class="btn" onclick="dbxConnect()">Verbind met Dropbox</button></div>`;
+  const t = dbxState.last ? dbxState.last.toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'}) : null;
+  return `<p class="small">Verbonden${t ? ` · laatst bijgewerkt om ${t}` : ''}</p>
+    ${dbxState.msg ? `<div class="msg ${dbxState.err?'err':''}">${esc(dbxState.msg)}</div>` : ''}
+    <div class="row"><button class="btn" ${dbxState.busy?'disabled':''} onclick="dbxSync()">${dbxState.busy ? 'Bezig…' : 'Nu ophalen'}</button><button class="btn ghost" onclick="dbxDisconnect()">Ontkoppelen</button></div>`;
+}
+async function dbxBoot(){
+  const q = new URLSearchParams(location.search), code = q.get('code');
+  if(code){
+    history.replaceState(null, '', redirectUri());
+    try{
+      const j = await dbxTokenReq({grant_type:'authorization_code', code, client_id:DBX_KEY, code_verifier:sessionStorage.getItem(DBX_VER)||'', redirect_uri:redirectUri()});
+      dbxSetTokens({access_token:j.access_token, refresh_token:j.refresh_token, expires_at:Date.now() + (j.expires_in-60)*1000});
+      tab = 'plak';
+    }catch(e){ dbxState.msg = e.message; dbxState.err = true; tab = 'plak'; render(); return; }
+  }
+  if(dbxConnected()) dbxSync();
+}
+
+
+/* ===== Brug naar de Stalmanager (zelfde GitHub = zelfde opslag) ===== */
+const SM_KEYS = ['horseNotepadData_v1', 'horseNotepadExternalHorses_v1'], ADV_KEY = 'hn-radar-advies';
+const strSig = t => { let h = 0; for(let i = 0; i < t.length; i += 7) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; };
+function syncSM(force){
+  let raw, ext;
+  try{ raw = localStorage.getItem(SM_KEYS[0]); ext = localStorage.getItem(SM_KEYS[1]) || '[]'; }catch(e){ return null; }
+  if(!raw) return null;
+  const sig = strSig(raw) + '|' + strSig(ext);
+  if(!force && S.smSig===sig) return {same:true};
+  let groups, exts; try{ groups = JSON.parse(raw); exts = JSON.parse(ext); }catch(e){ return null; }
+  const r = applyStalmanager({groups, externalHorses: Array.isArray(exts) ? exts : []});
+  if(r.error) return r;
+  S.smSig = sig; try{ cleanupData(); }catch(e){} Object.keys(S.snaps).forEach(refreshSnapStats); PC = {}; PL = {}; saveState(true);
+  return r;
+}
+/* Nieuws: wat is er veranderd sinds de vorige keer? */
+function newsFacts(){
+  const F = {pub:{}, status:{}, mineTop:{}, key:{}};
+  for(const b of Object.keys(S.snaps)){
+    const sn = latestSnap(b); if(!sn) continue;
+    const g = group(b);
+    dekPool(b).filter(h => !isMineSt(h) && !(h.mine || h.ownerMe)).forEach(h => F.pub[h.key] = b);
+    try{ playerStatus(b, g, sn).forEach(p => F.status[b + '|' + p.o.owner] = p.level); }catch(e){}
+    [...g.M, ...g.F].filter(x => x.h && (x.h.mine || x.h.ownerMe)).forEach(x => F.mineTop[x.k] = b);
+    try{ slotData(b).filter(x => x.kind==='key').forEach(x => F.key[x.h.key] = b + '|' + x.n); }catch(e){}
+  }
+  return F;
+}
+const LEVEL_TXT = ['loopt vast', 'loopt bijna vast', 'heeft nog ruimte', 'onbekend'];
+function updateNews(){
+  const F = newsFacts(), B = S.newsBase, out = [];
+  if(B){
+    const myMares = b => Object.values(S.horses).filter(h => !h.virtual && !h.retired && !h.gone && !h.dead && (h.mine || h.ownerMe) && h.sex==='F' && h.breed && sameBreed(h.breed, b) && hSum(h)!=null);
+    const TC = {};
+    for(const k of Object.keys(F.pub)) if(!(k in B.pub)){
+      const st = S.horses[k], b = F.pub[k]; if(!st) continue;
+      const sp = hSum(st), gain = routeGain(b).g, fit = [];
+      for(const m of myMares(b)){ const r = pairLoose(k, m.key); if(r2(r.coi) > 0) continue; fit.push({m, foal: sp==null ? null : (sp + hSum(m))/2 + gain, sure: r.sure}); }
+      if(!fit.length) continue;
+      fit.sort((a, z) => (z.foal||0) - (a.foal||0));
+      const T = (TC[b] = TC[b] || routeData(b).T), lows = ['M','F'].map(x => T[x] && T[x].low).filter(v => v!=null);
+      if(lows.length && !(fit[0].foal >= Math.min(...lows) - 1)) continue;
+      out.push({k:'hengst', txt:`Nieuw open: ${pn(st)} van ${st.owner || '?'}${sp!=null ? ' (' + f1(sp) + ')' : ''} past zonder inteelt bij ${fit.slice(0, 3).map(f => pn(f.m) + (f.foal!=null ? ' → ±' + f1(f.foal) : '')).join(', ')}${fit.length > 3 ? ' en nog ' + (fit.length - 3) : ''}.`});
+    }
+    for(const k of Object.keys(F.status)){
+      const was = B.status[k], now = F.status[k], [b, o] = k.split('|');
+      if(was==null || now===3 || was===now) continue;
+      if(now < was) out.push({k:'top', txt:`${o} (${b}) ${LEVEL_TXT[now]}${now===0 ? ': hun lijnen raken op.' : '.'}`});
+      else if(was <= 1 && now >= 2) out.push({k:'top', txt:`${o} (${b}) heeft weer ruimte.`});
+    }
+    for(const k of Object.keys(F.mineTop)) if(!(k in B.mineTop) && S.horses[k]) out.push({k:'mijn', txt:`${pn(S.horses[k])} staat nu in de top 10 (${F.mineTop[k]})!`});
+    for(const k of Object.keys(F.key)) if(!(k in B.key) && S.horses[k]){ const n = F.key[k].split('|')[1]; out.push({k:'dicht', txt:`${pn(S.horses[k])} is nu een van de laatste hengsten zonder inteelt voor ${n} ${n==='1' ? 'topmerrie' : 'topmerries'}. Wil je de top dwarszitten, houd hem dan dicht.`}); }
+  }
+  S.newsBase = F;
+  if(out.length){ const d = new Date().toISOString(); S.news = out.map(x => Object.assign(x, {d})).concat(S.news || []).slice(0, 25); }
+  return out;
+}
+let advTimer = null;
+function publishAdvice(){
+  const A = buildAdvice();
+  A.news = (S.news || []).slice(0, 12);
+  try{ localStorage.setItem(ADV_KEY, JSON.stringify(A)); }catch(e){}
+  try{ if(inSM) window.parent.dispatchEvent(new Event('hn-radar')); }catch(e){}
+  return A;
+}
+function scheduleAdvice(){ clearTimeout(advTimer); advTimer = setTimeout(() => { try{ updateNews(); saveState(true); publishAdvice(); }catch(e){ console.warn('advies', e); } }, 1200); }
+const _saveState = saveState;
+saveState = function(local){ _saveState(local); if(!local) scheduleAdvice(); };
+
+/* Markt-check: wat betekent dit paard voor jou? */
+function checkHorse(q){
+  q = q || {}; syncSM();
+  const sex = q.gender==='H' ? 'M' : q.gender==='M' ? 'F' : (q.sex || null);
+  const breed = q.ras || q.breed || S.breed;
+  const sum = q.sdg!=null ? +q.sdg : (q.sdgS!=null ? (+q.sdgS) + (+q.sdgD) + (+q.sdgG) : null);
+  const name = ((q.stalnaam ? q.stalnaam + ' ' : '') + (q.name || '')).trim();
+  let k = null;
+  if(q.hnid && S.horses['id:' + String(q.hnid).replace(/\D/g, '')]) k = 'id:' + String(q.hnid).replace(/\D/g, '');
+  if(!k && name){ const c = candidatesFor(name).filter(x => { const h = S.horses[live(x)]; return h && (!sex || !h.sex || h.sex===sex); }); if(c.length===1) k = live(c[0]); }
+  let tmp = null;
+  if(!k){
+    const fa = q.vader ? candidatesFor(q.vader).filter(x => (S.horses[live(x)]||{}).sex!=='F') : [], mo = q.moeder ? candidatesFor(q.moeder).filter(x => (S.horses[live(x)]||{}).sex!=='M') : [];
+    if(fa.length!==1 && mo.length!==1) return {found:false, verdict:'onbekend', lines:['De Radar kent dit paard en zijn ouders niet. Plak de stamboom, dan kan ik het beoordelen.']};
+    tmp = k = 'tmp:check'; S.horses[k] = {key:k, name, sex, breed, sire: fa.length===1 ? live(fa[0]) : null, dam: mo.length===1 ? live(mo[0]) : null, pedDepth: 1, virtual:true};
+  }
+  const h = S.horses[k], hs = sum!=null ? sum : hSum(h), b = (h.breed || breed);
+  const lines = []; let verdict = 'matig';
+  try{
+    const D = b ? routeData(b) : null, gain = D ? D.gain : 2, T = D ? D.T : {};
+    const lows = ['M','F'].map(x => T[x] && T[x].low).filter(v => v!=null), low = lows.length ? Math.min(...lows) : null;
+    const hsex = h.sex || sex;
+    const mine = Object.values(S.horses).filter(x => x!==h && !x.virtual && !x.retired && !x.gone && !x.dead && (x.mine || x.ownerMe) && x.breed && b && sameBreed(x.breed, b) && x.sex && x.sex!==hsex && hSum(x)!=null);
+    const ok = [], bad = [];
+    for(const m of mine){
+      const r = hsex==='M' ? pairLoose(k, m.key) : pairLoose(m.key, k);
+      const foal = hs!=null ? (hs + hSum(m))/2 + gain : null;
+      (r2(r.coi) > 0 ? bad : ok).push({m, foal, coi: r.coi, sure: r.sure});
+    }
+    ok.sort((a, z) => (z.foal||0) - (a.foal||0));
+    const wie = hsex==='M' ? 'merries' : 'hengsten';
+    if(!mine.length) lines.push(`Je hebt geen ${wie} van dit ras met SDG in de Radar.`);
+    else if(!ok.length){ verdict = 'inteelt'; lines.push(`Inteelt met al je ${wie} (laagste ${fmt(Math.min(...bad.map(x => x.coi)))}).`); }
+    else {
+      const best = ok[0], top = low!=null && best.foal!=null && best.foal >= low;
+      if(top) verdict = 'goed';
+      lines.push(`Past zonder inteelt bij ${ok.length} van je ${mine.length} ${wie}. Beste: ${pn(best.m)}${best.foal!=null ? ' → veulen ±' + f1(best.foal) : ''}${top ? ', haalt de top 10' : ''}${best.sure ? '' : ' (stamboom niet compleet)'}.`);
+      if(ok.length > 1) lines.push('Ook: ' + ok.slice(1, 4).map(o => pn(o.m) + (o.foal!=null ? ' ±' + f1(o.foal) : '')).join(', ') + '.');
+    }
+    if(hsex==='M' && D){
+      const g = D.g; let n = 0, own = new Set();
+      g.F.forEach(f => { const r = pairLoose(k, f.k); if(r2(r.coi)===0 && r.sure){ n++; own.add(f.e.owner); } });
+      if(n) lines.push(`Past ook zonder inteelt bij ${n} ${n===1 ? 'topmerrie' : 'topmerries'} (${[...own].join(', ')}). Koop je hem en houd je hem dicht, dan hebben zij hem niet.`);
+    }
+    if(!known(k, G-1)) lines.push('De Radar kent de stamboom niet helemaal. Plak de stamboom om zeker te zijn.');
+  } finally {
+    if(tmp){ delete S.horses[tmp]; PC = {}; PL = {}; }
+  }
+  return {found: !tmp, verdict, lines};
+}
+/* Plakken vanuit de Stalmanager */
+function ingest(text, html){
+  if(!text || !detectType(text)) return {ok:false, msg:''};
+  readPasteHtml(html);
+  let ta = document.getElementById('paste');
+  if(!ta){ ta = document.createElement('textarea'); ta.id = 'paste'; ta.style.display = 'none'; document.body.appendChild(ta); }
+  ta.value = text; lastMsg = null;
+  try{ doPaste(); }catch(e){ return {ok:false, msg:'Fout in de Radar: ' + e.message}; }
+  const tmp = document.createElement('div'); tmp.innerHTML = (lastMsg && lastMsg.html || '').replace(/\n/g, ' ');
+  return {ok: !(lastMsg && lastMsg.err), msg: tmp.textContent.trim()};
+}
+window.HNR = {
+  version: 2,
+  syncSM, check: checkHorse, ingest,
+  advice(){ syncSM(); updateNews(); saveState(true); return publishAdvice(); },
+  show(t){ if(t) tab = t; render(); }
+};
+window.addEventListener('storage', e => {
+  if(e.key===STORE){ S = loadState(); PC = {}; PL = {}; render(); }
+});
+
+try{ cleanupData(); saveState(true); }catch(e){}
+try{ const r = syncSM(); if(r && !r.same && !r.error && r.n) lastMsg = lastMsg || {html:`${r.n} paarden uit je Stalmanager bijgewerkt.`}; }catch(e){}
+try{ updateNews(); saveState(true); publishAdvice(); }catch(e){ console.warn(e); }
+render();
+if(!inFrame) dbxBoot(); else if(inSM && dbxConnected()) dbxSync();
+</script>
+</body>
+</html>
