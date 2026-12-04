@@ -4,6 +4,8 @@
 <script>/* Alleen voor de eigenaar: op GitHub alleen zichtbaar na het wachtwoord in de Stalmanager */window.__LOCK=(function(){try{if(!/github\.io$/.test(location.hostname))return!1;return!(localStorage.getItem('hn-v-k')&&localStorage.getItem('hn-v-h')!=='1')}catch(e){return!0}})();if(window.__LOCK)document.documentElement.style.display='none';</script>
 
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<style>html{background:#f3f1ea}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inteelt Radar · Horse Nation</title>
 <style>
@@ -117,8 +119,14 @@ function learnStal(st){
   S.stals = S.stals || DEFAULT_STALS.slice();
   if(!S.stals.some(x => x.toLowerCase()===st.toLowerCase())) S.stals.push(st);
 }
+let SPLIT_MEMO = {sig:null, m:new Map(), sorted:null};
 function splitName(display){
-  const d = String(display||'').trim(), stals = (S.stals||DEFAULT_STALS).slice().sort((a,b) => b.length - a.length);
+  const d0 = String(display||'').trim(), src = S.stals||DEFAULT_STALS, sig = src.length + '|' + (src[src.length-1]||'');
+  if(SPLIT_MEMO.sig!==sig) SPLIT_MEMO = {sig, m:new Map(), sorted: src.slice().sort((a,b) => b.length - a.length)};
+  const hit = SPLIT_MEMO.m.get(d0); if(hit) return {stal:hit.stal, base:hit.base};
+  const r = splitName0(d0, SPLIT_MEMO.sorted); SPLIT_MEMO.m.set(d0, r); return {stal:r.stal, base:r.base};
+}
+function splitName0(d, stals){
   for(const st of stals){
     const L = st.toLowerCase();
     for(let i = 1; i < d.length; i++){
@@ -647,7 +655,10 @@ function addCovering(sire, dam, date, breed, unconfirmed){
   if(c){ c.date = date || c.date; c.breed = breed || c.breed; c.unconfirmed = !!unconfirmed; } else S.coverings.push({sire, dam, date, breed, unconfirmed: !!unconfirmed});
 }
 // oude fouten opruimen: "(nog niet bevestigd)" in de naam, en stalnamen van één letter
+const CLEAN_V = 2;
 function cleanupData(){
+  S.cleanV = CLEAN_V;
+  try{ RD_MEMO = {}; }catch(e){}
   S.stals = (S.stals||[]).filter(x => String(x).length >= 2);
   for(const h of Object.values(S.horses)){ if(h && h.stal && h.base && h.name){ const n = nameKey(h.name); if(n!==nameKey(h.stal + h.base) && n!==nameKey(h.base + h.stal)){ delete h.stal; delete h.base; } } }
   for(const k of Object.keys(S.horses)){ const h = S.horses[k]; if(h && h.name && /[✝✨†]/.test(h.name)){ if(hasCross(h.name)){ h.gone = true; h.dead = true; } h.name = stripMarks(h.name); if(h.base) h.base = stripMarks(h.base); } }
@@ -1648,10 +1659,10 @@ function gensTo(foal, target, gain){
   if(!(gain > 0)) return Infinity;
   return 1 + Math.ceil((target - foal) / gain - 1e-9);
 }
-let RD_MEMO = {};
+let RD_MEMO = {}, DATA_V = 0;
 function routeData(b){
   b = b || S.breed;
-  const mk = [S.savedAt, S.smSig, TL(), S.routeGain, JSON.stringify(S.routeSkip||{})].join('|');
+  const mk = [DATA_V, S.savedAt, S.smSig, TL(), S.routeGain, JSON.stringify(S.routeSkip||{})].join('|');
   if(RD_MEMO[b] && RD_MEMO[b].mk===mk) return RD_MEMO[b].d;
   const d = routeData0(b); RD_MEMO[b] = {mk, d}; return d;
 }
@@ -2185,7 +2196,7 @@ function publishAdvice(){
 }
 function scheduleAdvice(){ clearTimeout(advTimer); advTimer = setTimeout(() => { try{ updateNews(); saveState(true); publishAdvice(); }catch(e){ console.warn('advies', e); } }, 1200); }
 const _saveState = saveState;
-saveState = function(local){ _saveState(local); if(!local) scheduleAdvice(); };
+saveState = function(local){ DATA_V++; _saveState(local); if(!local) scheduleAdvice(); };
 
 /* Markt-check: wat betekent dit paard voor jou? */
 function checkHorse(q){
@@ -2258,11 +2269,15 @@ window.addEventListener('storage', e => {
   if(e.key===STORE){ S = loadState(); PC = {}; PL = {}; render(); }
 });
 
-try{ cleanupData(); saveState(true); }catch(e){}
-try{ const r = syncSM(); if(r && !r.same && !r.error && r.n) lastMsg = lastMsg || {html:`${r.n} paarden uit je Stalmanager bijgewerkt.`}; }catch(e){}
-try{ updateNews(); saveState(true); publishAdvice(); }catch(e){ console.warn(e); }
+// Eerst iets laten zien, dan pas rekenen (anders blijft het scherm op een telefoon lang leeg)
 render();
-if(!inFrame) dbxBoot(); else if(inSM && dbxConnected()) dbxSync();
+setTimeout(() => {
+  try{ if(S.cleanV !== CLEAN_V){ cleanupData(); saveState(true); } }catch(e){}
+  try{ const r = syncSM(); if(r && !r.same && !r.error && r.n) lastMsg = lastMsg || {html:`${r.n} paarden uit je Stalmanager bijgewerkt.`}; }catch(e){}
+  try{ updateNews(); saveState(true); publishAdvice(); }catch(e){ console.warn(e); }
+  render();
+  if(!inFrame) dbxBoot(); else if(inSM && dbxConnected()) dbxSync();
+}, 40);
 </script>
 </body>
 </html>

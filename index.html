@@ -3589,12 +3589,12 @@ function HnFamTab(props){var all=hnAllHorses(props.groups,props.externalHorses||
 /* Inteelt Radar ingebouwd (2026-12-04b): radar.html draait in een eigen frame op dezelfde site, dus met dezelfde opslag */
 window.HN_RADAR_HOST=1;var HN_RF=null,HN_RF_READY=null,HN_RADAR_PASTE=null,HN_RADAR_LAST=0;
 function hnRadarUsed(){try{return!!localStorage.getItem("hn-inteeltradar-v1")}catch(e){return!1}}
-function hnRadarFrame(){if(HN_RF_READY)return HN_RF_READY;HN_RF=document.createElement("iframe");HN_RF.src="radar.html";HN_RF.title="Inteelt Radar";HN_RF.className="ir-frame";HN_RF.style.cssText="position:fixed;border:0;left:-9999px;top:0;width:1100px;height:800px;visibility:hidden;z-index:30;background:transparent";document.body.appendChild(HN_RF);
+function hnRadarFrame(){if(HN_RF_READY)return HN_RF_READY;HN_RF=document.createElement("iframe");HN_RF.src="radar.html";HN_RF.title="Inteelt Radar";HN_RF.className="ir-frame";HN_RF.style.cssText="position:fixed;border:0;left:-9999px;top:0;width:1100px;height:800px;visibility:hidden;z-index:30;background:#f3f1ea;color-scheme:light";document.body.appendChild(HN_RF);
  HN_RF_READY=new Promise(function(res){var n=0,chk=function(){try{var w=HN_RF.contentWindow;if(w&&w.HNR){res(w.HNR);return}}catch(e){}if(++n<300)setTimeout(chk,100);else res(null)};HN_RF.addEventListener("load",chk)});return HN_RF_READY}
 function hnRadarRefresh(force){if(!force&&Date.now()-HN_RADAR_LAST<6e4)return;HN_RADAR_LAST=Date.now();hnRadarFrame().then(function(R){if(R)try{R.advice()}catch(e){}})}
 window.addEventListener("hn-radar",function(){try{var j=JSON.parse(localStorage.getItem("hn-radar-advies")||"null");if(j)HN_RADAR=j}catch(e){}});
 window.addEventListener("storage",function(e){if(e.key==="hn-radar-advies"){try{HN_RADAR=JSON.parse(e.newValue||"null")}catch(er){}window.dispatchEvent(new Event("hn-radar"))}});
-setTimeout(function(){if(HN_FB&&hnRadarUsed())hnRadarRefresh(!0)},5000);
+setTimeout(function(){if(HN_FB&&hnRadarUsed())hnRadarRefresh(!0)},8000);
 document.addEventListener("paste",function(e){var t=e.target;if(!HN_FB||!t||!t.classList||!t.classList.contains("imp-text"))return;var pl=e.clipboardData&&e.clipboardData.getData("text/plain")||"",ht=e.clipboardData&&e.clipboardData.getData("text/html")||"";if(!pl.trim())return;
  setTimeout(function(){hnRadarFrame().then(function(R){if(!R)return;var r=null;try{r=R.ingest(pl,ht)}catch(er){}HN_RADAR_PASTE=r&&r.msg?r:null;window.dispatchEvent(new Event("hn-radar-paste"))})},60)},!0);
 function HnRadarPasteNote(){hnUseFb();var s=z.useState(0);z.useEffect(function(){var f=function(){s[1](function(x){return x+1})};window.addEventListener("hn-radar-paste",f);return function(){window.removeEventListener("hn-radar-paste",f)}},[]);var r=HN_RADAR_PASTE;if(!r||!HN_FB)return null;
@@ -4783,7 +4783,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-04d";
+var HN_VERSION="2026-12-04e";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};
