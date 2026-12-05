@@ -1,6 +1,13 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-05e
+- **Dekgeld bij Merrie dekken:** de nieuwe pagina Merrie dekken heeft een kolom Status vóór het dekgeld. Daardoor las de app het dekgeld niet, en hield de grens bij Maximaal dekgeld duurdere hengsten (zoals een hengst van Ħ 60.000) niet tegen. Nu leest de app het dekgeld raszuiver. Plak Merrie dekken één keer opnieuw (vanaf de pagina van een merrie), dan kloppen de prijzen.
+- **Stalnamen van andere spelers:** de app kent nu een lijst van ruim 60 stalnamen (CMS, AC, Noble, Gold, HB, BB …), zodat hij bij Merrie dekken en in stambomen beter ziet welk deel van de naam de stal is. Bij Instellingen → Plakvlak kun je zelf stalnamen toevoegen.
+
+## Versie 2026-12-05d
+- **Dekgroepen:** heb je een deel van een groep gedekt, dan blijft die groep aan de beurt tot alle merries uit die groep gedekt zijn. Eerder sprong de app na de eerste dekking al naar de volgende groep. De volgende groep komt pas als de hele huidige groep drachtig is (en er weer plek is).
+
 ## Versie 2026-12-05c
 - **Dekplanner: maximaal dekgeld.** Vul in wat je hoogstens wilt betalen voor een dekking. Hengsten die duurder zijn, verdwijnen uit de lijst (met een knop "Toch tonen"). Je eigen hengsten tellen niet mee, en hengsten waarvan het dekgeld nog niet bekend is blijven zichtbaar. De grens gaat mee met Dropbox en de back-up.
 
