@@ -1,6 +1,15 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-05c
+- **Dekplanner: maximaal dekgeld.** Vul in wat je hoogstens wilt betalen voor een dekking. Hengsten die duurder zijn, verdwijnen uit de lijst (met een knop "Toch tonen"). Je eigen hengsten tellen niet mee, en hengsten waarvan het dekgeld nog niet bekend is blijven zichtbaar. De grens gaat mee met Dropbox en de back-up.
+
+## Versie 2026-12-05b
+- **Opslag bewaken:** lukt opslaan niet omdat de opslag van je browser vol is, dan zie je dat meteen bovenin, met een knop om een back-up te maken. Eerder sloeg de app dan stilletjes niets op.
+- **Instellingen → Back-up & Dropbox → Opslag:** een balkje dat laat zien hoe vol de opslag is, en wat de meeste ruimte inneemt. Alle apps op hetzelfde adres (bijvoorbeeld al je apps op GitHub) delen ongeveer 5 MB. Gegevens van andere apps of oude restjes kun je hier wissen.
+- Bij 85% vol krijg je een waarschuwing (één keer per dag).
+- De app vraagt de browser om de gegevens niet zomaar op te ruimen.
+
 ## Versie 2026-12-05a
 - Kleine verbeteringen achter de schermen.
 
