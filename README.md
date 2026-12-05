@@ -1,7 +1,7 @@
 # Horse Nation Stalmanager
 
 
-## Versie 2026-12-04i
+## Versie 2026-12-05a
 - Kleine verbeteringen achter de schermen.
 
 ## Versie 2026-12-04b
