@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-06c
+- **Stambomen die je nog mist:** dekhengsten van andere spelers die je waarschijnlijk toch niet gebruikt, tellen niet meer mee: hengsten met een lager SDG dan het gemiddelde van je merries van dat ras, hengsten boven je maximale dekgeld, en hengsten met pensioen (Horse Nation). Hengsten die al in een stamboom van je eigen paarden staan, blijven er altijd in. Met "Toch tonen" zie je de hele lijst.
+
 ## Versie 2026-12-06b
 - **Zuiniger opslaan:** je database (de paarden buiten je stal) neemt ongeveer 30% minder ruimte in. Lege velden, zoals lege notities, vinkjes die uit staan, niveaus die allemaal 0 zijn en het SDG-totaal dat uit S, D en G volgt, worden niet meer bewaard. Bij het openen vult de app ze weer aan; voor jou verandert er niets. De eerste keer openen zet de app je bestaande database meteen om.
 
