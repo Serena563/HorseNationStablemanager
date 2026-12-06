@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-06a
+- **Stalnamen los van de paardnaam:** paarden in je database waarvan de stalnaam aan de naam vastzit (zoals "NobleTornado", "BoetHB" of "𝒞ℳ𝒮Moonlight King") worden bij het openen van de app gesplitst met de lijst van bekende stalnamen (Instellingen → Plakvlak). Dat gebeurt ook bij nieuwe paarden uit een stamboom, een paardpagina of een veulenlijst. Je eigen paarden in het Kladblok blijven zoals ze zijn.
+
 ## Versie 2026-12-05e
 - **Dekgeld bij Merrie dekken:** de nieuwe pagina Merrie dekken heeft een kolom Status vóór het dekgeld. Daardoor las de app het dekgeld niet, en hield de grens bij Maximaal dekgeld duurdere hengsten (zoals een hengst van Ħ 60.000) niet tegen. Nu leest de app het dekgeld raszuiver. Plak Merrie dekken één keer opnieuw (vanaf de pagina van een merrie), dan kloppen de prijzen.
 - **Stalnamen van andere spelers:** de app kent nu een lijst van ruim 60 stalnamen (CMS, AC, Noble, Gold, HB, BB …), zodat hij bij Merrie dekken en in stambomen beter ziet welk deel van de naam de stal is. Bij Instellingen → Plakvlak kun je zelf stalnamen toevoegen.
