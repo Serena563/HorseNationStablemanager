@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-06b
+- **Zuiniger opslaan:** je database (de paarden buiten je stal) neemt ongeveer 30% minder ruimte in. Lege velden, zoals lege notities, vinkjes die uit staan, niveaus die allemaal 0 zijn en het SDG-totaal dat uit S, D en G volgt, worden niet meer bewaard. Bij het openen vult de app ze weer aan; voor jou verandert er niets. De eerste keer openen zet de app je bestaande database meteen om.
+
 ## Versie 2026-12-06a
 - **Stalnamen los van de paardnaam:** paarden in je database waarvan de stalnaam aan de naam vastzit (zoals "NobleTornado", "BoetHB" of "𝒞ℳ𝒮Moonlight King") worden bij het openen van de app gesplitst met de lijst van bekende stalnamen (Instellingen → Plakvlak). Dat gebeurt ook bij nieuwe paarden uit een stamboom, een paardpagina of een veulenlijst. Je eigen paarden in het Kladblok blijven zoals ze zijn.
 
