@@ -1,6 +1,12 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-07b
+- **"Familie" zoals Horse Nation het telt:** de app noemde twee paarden "familie" als ze ergens in 4 generaties terug een voorouder deelden. Een veulen van die twee kon in Horse Nation toch 0,00% inteelt hebben, omdat die voorouder dan in de 5e generatie staat. Nu kijkt de app net zo ver terug als Horse Nation: "familie" betekent dat het veulen echt inteelt krijgt. Daardoor zijn er vaak meer eigen hengsten vrij (bijvoorbeeld Urchar voor Clio).
+
+## Versie 2026-12-07a
+- **Teams met een korte naam:** heet een PowerHouse-groep in je Kladblok bijvoorbeeld "PowerHouse D", "PowerHouse S", "PowerHouse CC", "PowerHouse R" of "PowerHouse T", dan herkent de app nu welk team dat is (Dressuur, Springen, Cross-country, Reining, Trail). Eerder dacht de app dat die teams leeg waren. Bij Verhuizen stonden merries dan onder "terug naar de stal (plek in Team …)", terwijl het team al vol was. Nu staan ze, als ze beter zijn, gewoon bij "Beter paard voor een team", met wie ze zouden vervangen.
+
 ## Versie 2026-12-06c
 - **Stambomen die je nog mist:** dekhengsten van andere spelers die je waarschijnlijk toch niet gebruikt, tellen niet meer mee: hengsten met een lager SDG dan het gemiddelde van je merries van dat ras, hengsten boven je maximale dekgeld, en hengsten met pensioen (Horse Nation). Hengsten die al in een stamboom van je eigen paarden staan, blijven er altijd in. Met "Toch tonen" zie je de hele lijst.
 
