@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-08a
+- **Preferent-familie blijft tot de stammerrie Preferent is:** zolang een merrie op de Preferent-route zit, houdt het Stalplan haar kinderen en de kleinkinderen die geholpen hebben vast, ook als ze hun predicaat al hebben (bijvoorbeeld een dochter die al Elite is). Ze staan onder "Voor Preferent" met "✓ al Elite" of "✓ al gekeurd". Pas als de stammerrie Preferent is, beoordeelt de app ze weer gewoon.
+
 ## Versie 2026-12-07b
 - **"Familie" zoals Horse Nation het telt:** de app noemde twee paarden "familie" als ze ergens in 4 generaties terug een voorouder deelden. Een veulen van die twee kon in Horse Nation toch 0,00% inteelt hebben, omdat die voorouder dan in de 5e generatie staat. Nu kijkt de app net zo ver terug als Horse Nation: "familie" betekent dat het veulen echt inteelt krijgt. Daardoor zijn er vaak meer eigen hengsten vrij (bijvoorbeeld Urchar voor Clio).
 
