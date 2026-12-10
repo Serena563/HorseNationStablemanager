@@ -1,6 +1,12 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10m
+- **Alleen hengsten met een doel blijven (als je met stammen werkt):** een hengst blijft als hij voor een stam de beste hengst is die schoon is met al haar merries, ook als zijn SDG laag is. Een hengst die geen hele stam kan dekken, of waar een hogere hengst voor dezelfde stam is, komt bij "Gaat weg", met de reden erbij. Dat geldt ook voor jonge hengsten. Hengsten in de Preferent-route en hengsten waarvoor je zelf een stam hebt gekozen blijven gewoon.
+
+## Versie 2026-12-10l
+- **Rondje kiest eerst je echte dekhengsten:** een hengst die nog "dekdienst in opleiding" is, telde in het rondje al als de hengst van een stam. Daardoor stonden je echte dekhengsten op "past bij geen hele stam". Nu kiest de app eerst uit je dekhengsten. Past geen van hen, dan staat er "straks" met de naam van de hengst in opleiding.
+
 ## Versie 2026-12-10k
 - **Een hengst in een stam krijgt de kleur van die stam:** zet je een hengst bij een stam, dan krijgt zijn vakje in het Stalplan de kleur en het teken van die stam (in plaats van "stamvrij").
 - **Namen volgen de gekozen stam:** zet je een merrie bij een andere stam, dan krijgen haar veulens (en hun veulens) de namen en het teken van die stam. Dat geldt ook voor de naamideeën.
