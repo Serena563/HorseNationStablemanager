@@ -1,6 +1,12 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10i
+- **Zelf een stam kiezen (als je met stammen werkt):** in de pop-up van een paard in het Stalplan, en op de paardkaart bij Stamboom, kun je nu de stam kiezen.
+  - Bij een hengst kies je welke stam hij dekt. Achter elke stam staat of hij schoon is met al haar merries; zo niet, dan waarschuwt de app. In het rondje staat hij dan bij die stam. Een jonge hengst die nog niet kan dekken staat er als "straks".
+  - Bij een merrie kies je bij welke stam ze hoort, of je laat haar een nieuwe eigen stam beginnen.
+  - Met "Automatisch" rekent de app het zelf uit, zoals altijd.
+
 ## Versie 2026-12-10h
 - **Samenvoegen vanuit Gegevens nakijken:** hoort het paardnummer dat je invult al bij een paard van buiten je stal (bijvoorbeeld je eigen paard onder zijn oude veulennaam), dan kun je die twee nu met één knop samenvoegen. Je eigen paard krijgt het nummer en de gegevens die nog ontbraken.
 - **"(nog niet bevestigd)" weg:** bij een net gedekte merrie nam de app "(nog niet bevestigd)" over in de naam van de hengst. Dat gebeurt niet meer, en waar het al stond haalt de app het er bij het openen uit.
