@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10k
+- **Een hengst in een stam krijgt de kleur van die stam:** zet je een hengst bij een stam, dan krijgt zijn vakje in het Stalplan de kleur en het teken van die stam (in plaats van "stamvrij").
+- **Namen volgen de gekozen stam:** zet je een merrie bij een andere stam, dan krijgen haar veulens (en hun veulens) de namen en het teken van die stam. Dat geldt ook voor de naamideeën.
+
 ## Versie 2026-12-10j
 - **Het rondje loopt nu vast met de klok mee (als je met stammen werkt):** de stam met L1 staat bovenaan, daarna L2 rechtsonder, L3 linksonder, en zo verder. Dat geldt voor elk ras. Een stam zonder lijnnummer komt achteraan.
 - **Een hengst hoort nu bij een stam, net als een merrie:** in de pop-up en op de paardkaart kies je "Bij welke stam hoort hij?". Hij dekt dan vanzelf de stam die met de klok mee na de zijne komt. Achter elke keuze staat welke stam hij dan dekt en of hij schoon is met die merries. Een keuze uit de vorige versie ("welke stam dekt hij") blijft gewoon werken.
