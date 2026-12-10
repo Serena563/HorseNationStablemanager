@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10h
+- **Samenvoegen vanuit Gegevens nakijken:** hoort het paardnummer dat je invult al bij een paard van buiten je stal (bijvoorbeeld je eigen paard onder zijn oude veulennaam), dan kun je die twee nu met één knop samenvoegen. Je eigen paard krijgt het nummer en de gegevens die nog ontbraken.
+- **"(nog niet bevestigd)" weg:** bij een net gedekte merrie nam de app "(nog niet bevestigd)" over in de naam van de hengst. Dat gebeurt niet meer, en waar het al stond haalt de app het er bij het openen uit.
+
 ## Versie 2026-12-10g
 - **Paardnummer invullen bij Gegevens nakijken:** achter elk paard zonder paardnummer staat nu een vakje. Plak de link van het paard of typ alleen het nummer en tik op Opslaan. Hoort het nummer al bij een ander paard, dan zegt de app dat.
 - **Dekhengstenlijst:** de app knipt de naam niet meer op de verkeerde plek als een stalnaam toevallig aan het begin van de naam staat (zoals "StormchaserJW", dat eerst "chaserJW" met stal "Storm" werd). Staat het paard al in je bestand, dan gebruikt de app die naam en stal.
