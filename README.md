@@ -1,6 +1,15 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10c
+- **Stalplan nieuw (als je met stammen werkt):** bovenaan kies je een ras. Je ziet het rondje van je stammen en daaronder je stalplekken als vakjes. De rand van een vakje heeft de kleur van de stam. Onderin elk vakje staat wat er straks gebeurt ("blijft" of "straks: naam"). Lege plekken hebben een stippelrand.
+- **Hengsten in het rondje:** elke hengst dekt één stam. Een hengst van buiten krijgt het label "stamvrij". Bij een lege hengstenplek staat voor welke stam er nog een hengst nodig is.
+- **Pop-up per paard:** tik op een paard in het Stalplan. Je ziet dan waarom het paard blijft, stopt of weg mag, en je kunt je keuze aanpassen.
+- **Stammen nieuw (als je met stammen werkt):** per ras zie je het rondje. Tik op een stam voor haar stamboom van boven naar beneden. Met Kort zie je alleen je eigen paarden, met Hele lijn ook de moeders en oma's die niet meer in je stal staan. Het uitgebreide overzicht met de tabel staat onder Meer.
+- **Stamnaam = lijnnaam:** een stam heet nu naar de naam uit je namenlijst, bijvoorbeeld "Fantasy-stam" in plaats van "Stam Taygeta".
+- **Stalnamen met rare letters:** namen in kleine hoofdletters (zoals Nᴏʙʟᴇ) worden nu herkend als dezelfde stal als Noble, zodat de app de naam goed splitst en geen dubbele paarden maakt.
+- Wie zonder stammen werkt, ziet het Stalplan en de Stammen-pagina zoals altijd.
+
 ## Versie 2026-12-10b
 - **Inteelt (COI) bij elk paard:** op de paardkaart staat nu het veld "Inteelt (COI %)" (telefoon: tab Stamboom, computer: onder Afstamming). Plak je een paardpagina, dan vult de app het zelf in. Je kunt het ook zelf typen, bijvoorbeeld 0,78. Laat je het leeg, dan rekent de app de inteelt zelf uit.
 - **COI in de Kladblok:** heeft een paard een COI boven 0, dan zie je "COI x%" in de Kladblok staan. Bij 0% staat er niets, zodat de lijst rustig blijft.
