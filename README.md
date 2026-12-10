@@ -1,6 +1,15 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10g
+- **Paardnummer invullen bij Gegevens nakijken:** achter elk paard zonder paardnummer staat nu een vakje. Plak de link van het paard of typ alleen het nummer en tik op Opslaan. Hoort het nummer al bij een ander paard, dan zegt de app dat.
+- **Dekhengstenlijst:** de app knipt de naam niet meer op de verkeerde plek als een stalnaam toevallig aan het begin van de naam staat (zoals "StormchaserJW", dat eerst "chaserJW" met stal "Storm" werd). Staat het paard al in je bestand, dan gebruikt de app die naam en stal.
+- **Meer stalnamen goed geknipt:** namen als "Hades *Svan Elysian St." en Griekse namen zoals "Αθενα *S" worden nu goed gesplitst.
+
+## Versie 2026-12-10e
+- **Stalnamen met vd' en van:** een naam als "Prins Caspervd'Klaverweide" wordt nu goed gesplitst in Prins Casper en de stal vd'Klaverweide. Eerder kon de app daar "Prins Caspervd'" van maken met stal "Klaverweide".
+- **Rechte en schuine aanhalingstekens:** SP'S en SP’S zijn voor de app nu dezelfde stal.
+
 ## Versie 2026-12-10d
 - **Stalnamen beter herkend:** een stalnaam die al bij minstens 2 paarden in je bestand staat (zoals Unjal, SS of Mercury's), herkent de app nu ook zelf als stal. Je hoeft die dus niet meer aan je lijst toe te voegen om te voorkomen dat naam en stal aan elkaar geplakt worden.
 - **Veulens met een "van"-stal:** namen zoals "Veulen van Mirellavan Lieveren" worden nu goed gesplitst in "Veulen van Mirella" en de stal "van Lieveren".
