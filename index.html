@@ -4411,10 +4411,13 @@ function hnRondje0(k,X,MAP){var sp=hnSP(),ST=hnRasStam(X.L,MAP),fmA=(X.mares||[]
  var ready=function(h){return dek.indexOf(h)>=0||hnCanDekM(h)},rc=dek.concat(tr).filter(ready),REL=hnRelFn(MAP),cell={};
  var rel=function(st,m){var q=st.id+"|"+m.id;if(cell[q]!==void 0)return cell[q];var c=null;try{c=hnCoi(st,m,MAP)}catch(e){}var f=c&&c.F!=null?c.F*100:0;return cell[q]=!!(REL(st,m)||f>0)};
  var G={},ord=[];fmA.forEach(function(m){var b=ST.byId[m.id],g=b?b.root:"id:"+m.id;if(!G[g]){G[g]={key:g,c:b?b.c:"#888780",lab:b?hnStamTxt(b):"Stam "+m.name,short:b?(b.ln&&hnLnSplit(b.ln).b||b.n):m.name,em:b?b.em||"":"",mares:[]};ord.push(g)}G[g].mares.push(m)});
- var stams=ord.map(function(g){var s=G[g];s.ok=rc.filter(function(st){return s.mares.every(function(m){return!rel(st,m)})});s.asg=null;return s});
- var asgOf={},used={};X.L.filter(function(h){return h.gender==='H'&&h.stamDek&&G[h.stamDek]}).forEach(function(st){var s=G[st.stamDek];if(s.asg)return;if(rc.indexOf(st)>=0){s.asg=st;s.forced=!0;s.bad=s.mares.some(function(m){return rel(st,m)});asgOf[st.id]=s.key;used[st.id]=1}else{s.plan=st;used[st.id]=1}});
+ var lnN=function(s){var m=/\(L(\d+)\)/.exec(s.lab||"");return m?+m[1]:999};
+ var stams=ord.map(function(g,i){var s=G[g];s.ok=rc.filter(function(st){return s.mares.every(function(m){return!rel(st,m)})});s.asg=null;s.lnr=lnN(s);s.oi=i;return s}).sort(function(a,b){return a.lnr-b.lnr||a.oi-b.oi});
+ var nxt={},prv={};stams.forEach(function(s,i){var t=stams[(i+1)%stams.length];if(t!==s){nxt[s.key]=t.key;prv[t.key]=s.key}});
+ var dekKey=function(h){return h.stamKeuze&&G[h.stamKeuze]?(nxt[h.stamKeuze]||""):(h.stamDek&&G[h.stamDek]?h.stamDek:"")};
+ var asgOf={},used={};X.L.filter(function(h){return h.gender==='H'&&dekKey(h)}).forEach(function(st){var s=G[dekKey(st)];if(s.asg)return;if(rc.indexOf(st)>=0){s.asg=st;s.forced=!0;s.bad=s.mares.some(function(m){return rel(st,m)});asgOf[st.id]=s.key;used[st.id]=1}else{s.plan=st;used[st.id]=1}});
  stams.slice().sort(function(a,b){return a.ok.length-b.ok.length}).forEach(function(s){if(s.asg)return;for(var i=0;i<s.ok.length;i++){var st=s.ok[i];if(!used[st.id]){used[st.id]=1;s.asg=st;asgOf[st.id]=s.key;break}}});
- return{ST:ST,stams:stams,asgOf:asgOf,byKey:G,hoofd:hnHoofd(sp,X.ras),NL:hnLijnen(sp,X.ras),rc:rc,rel:rel,X:X}}
+ return{ST:ST,stams:stams,asgOf:asgOf,byKey:G,nxt:nxt,prv:prv,dekKey:dekKey,hoofd:hnHoofd(sp,X.ras),NL:hnLijnen(sp,X.ras),rc:rc,rel:rel,X:X}}
 function HnRondjeSvg(props){var R=props.R,S=R.stams,n=S.length;if(!n)return null;var W=320,H=n>4?236:204,cx=W/2,cy=n>4?116:(n===2||n===1?86:102),rad=n===1?0:n===2?80:n>4?78:68,cr=n>4?25:30;
  var P=S.map(function(s,i){var a=n===2?(i?0:Math.PI):-Math.PI/2+i*2*Math.PI/n;return{x:cx+rad*Math.cos(a),y:cy+rad*Math.sin(a)}});
  var arrows=n<2?[]:S.map(function(s,i){var j=(i+1)%n,a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,L=Math.sqrt(dx*dx+dy*dy)||1,ux=dx/L,uy=dy/L,off=n===2?(i?10:-10):0,ox=-uy*off,oy=ux*off;return HnE("line",{key:"a"+i,x1:a.x+ux*(cr+4)+ox,y1:a.y+uy*(cr+4)+oy,x2:b.x-ux*(cr+7)+ox,y2:b.y-uy*(cr+7)+oy,stroke:"#9a927f",strokeWidth:1.5,strokeDasharray:S[j].asg?null:"4 3",markerEnd:"url(#hnRonA)"})});
@@ -4516,14 +4519,14 @@ var HN_RFM={g:null,x:null,m:null};
 function HnStamPick(props){var h=props.h,R=props.R||hnRonFor(h.ras);if(!R||!h||!h.id)return null;var ST=R.ST,mare=h.gender!=="H";
  var lab=function(b){return b?hnStamTxt(b):""};
  var opts=[];if(mare){var seen={};ST.R.F.forEach(function(f){var b=ST.byId[f.ids[0]];if(!b||seen[f.root])return;seen[f.root]=1;opts.push({k:f.root,c:f.color,t:lab(b)})});}
- else R.stams.forEach(function(s){var bad=s.mares.some(function(m){return R.rel(h,m)});opts.push({k:s.key,c:s.c,t:s.lab,hint:bad?"niet schoon met "+s.mares.filter(function(m){return R.rel(h,m)}).map(function(m){return m.name}).join(", "):"schoon"})});
- var cur=mare?(h.stamStart?"eigen":h.stamKeuze||""):(h.stamDek||"");
- var autoB=ST.byId[h.id],autoT=mare?(autoB&&!autoB.keuze?lab(autoB):""):(R.asgOf[h.id]&&!h.stamDek?R.byKey[R.asgOf[h.id]].lab:"");
- var pick=function(v){var ch=mare?{stamKeuze:v==="eigen"||!v?"":v,stamStart:v==="eigen"}:{stamDek:v};props.onPick(ch)};
- var row=function(k,t,c,hint,dash){return HnE("button",{key:k||"auto",type:"button",className:"sk-op"+(cur===k?" on":""),onClick:function(){pick(k)}},HnE("span",{className:"lf-dot sk-d"+(dash?" dash":""),style:c?{background:c}:null}),HnE("span",{className:"sk-t"},t),hint?HnE("span",{className:"sk-h"+(/^niet/.test(hint)?" bad":"")},hint):null)};
- return HnE("div",{className:"sk"},HnE("div",{className:"sk-l"},mare?"Bij welke stam hoort ze?":"Welke stam dekt hij?"),
+ else R.stams.forEach(function(s){var t=R.byKey[R.nxt[s.key]];if(!t)return;var bm=t.mares.filter(function(m){return R.rel(h,m)});opts.push({k:s.key,c:s.c,t:s.lab,hint:"dekt dan "+(t.short||t.lab)+" · "+(bm.length?"niet schoon met "+bm.map(function(m){return m.name}).join(", "):"schoon")})});
+ var cur=mare?(h.stamStart?"eigen":h.stamKeuze||""):(h.stamKeuze&&R.byKey[h.stamKeuze]?h.stamKeuze:h.stamDek&&R.prv[h.stamDek]||"");
+ var autoB=ST.byId[h.id],autoT=mare?(autoB&&!autoB.keuze?lab(autoB):""):(R.asgOf[h.id]&&!cur?"dekt "+R.byKey[R.asgOf[h.id]].lab:"");
+ var pick=function(v){var ch=mare?{stamKeuze:v==="eigen"||!v?"":v,stamStart:v==="eigen"}:{stamKeuze:v,stamDek:""};props.onPick(ch)};
+ var row=function(k,t,c,hint,dash){return HnE("button",{key:k||"auto",type:"button",className:"sk-op"+(cur===k?" on":""),onClick:function(){pick(k)}},HnE("span",{className:"lf-dot sk-d"+(dash?" dash":""),style:c?{background:c}:null}),HnE("span",{className:"sk-t"},t),hint?HnE("span",{className:"sk-h"+(/niet schoon/.test(hint)?" bad":"")},hint):null)};
+ return HnE("div",{className:"sk"},HnE("div",{className:"sk-l"},mare?"Bij welke stam hoort ze?":"Bij welke stam hoort hij?"),
   row("", "Automatisch",null,autoT?"nu: "+autoT:"app kiest"),opts.map(function(o){return row(o.k,o.t,o.c,o.hint)}),mare?row("eigen","Nieuwe eigen stam",null,null,!0):null,
-  !mare&&cur&&opts.some(function(o){return o.k===cur&&/^niet/.test(o.hint||"")})?HnE("div",{className:"sk-w"},"Let op: hij is niet schoon met alle merries van deze stam."):null)}
+  !mare&&cur&&opts.some(function(o){return o.k===cur&&/niet schoon/.test(o.hint||"")})?HnE("div",{className:"sk-w"},"Let op: hij is niet schoon met alle merries van de stam die hij dan dekt."):null)}
 function HnPop(props){hnUseMLock();z.useEffect(function(){var f=function(e){if(e.key==="Escape")props.onClose()};window.addEventListener("keydown",f);return function(){window.removeEventListener("keydown",f)}},[]);return hnMPortal(HnE("div",{className:"hn-msheet-bg hn-pop",onClick:function(ev){if(ev.target===ev.currentTarget)props.onClose()}},HnE("div",{className:"hn-msheet",role:"dialog","aria-modal":"true","aria-label":props.title},HnE("div",{className:"hn-msheet-grab","aria-hidden":"true"}),HnE("div",{className:"hn-msheet-head"},HnE("div",null,HnE("div",{className:"hn-msheet-t"},props.title),props.sub?HnE("div",{className:"hn-msheet-s"},props.sub):null),HnE("button",{type:"button",className:"hn-mclose","aria-label":"Sluiten",onClick:props.onClose},"×")),props.children)))}
 
 function HnHardBlock(props){var A=props.A,HD=A.hard,sp=A.sp;if(!HD)return null;var TD=hnToday(),STC=hnStamColors(props.groups,props.ext);
@@ -5019,7 +5022,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-10i";
+var HN_VERSION="2026-12-10j";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};

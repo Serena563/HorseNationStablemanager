@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10j
+- **Het rondje loopt nu vast met de klok mee (als je met stammen werkt):** de stam met L1 staat bovenaan, daarna L2 rechtsonder, L3 linksonder, en zo verder. Dat geldt voor elk ras. Een stam zonder lijnnummer komt achteraan.
+- **Een hengst hoort nu bij een stam, net als een merrie:** in de pop-up en op de paardkaart kies je "Bij welke stam hoort hij?". Hij dekt dan vanzelf de stam die met de klok mee na de zijne komt. Achter elke keuze staat welke stam hij dan dekt en of hij schoon is met die merries. Een keuze uit de vorige versie ("welke stam dekt hij") blijft gewoon werken.
+
 ## Versie 2026-12-10i
 - **Zelf een stam kiezen (als je met stammen werkt):** in de pop-up van een paard in het Stalplan, en op de paardkaart bij Stamboom, kun je nu de stam kiezen.
   - Bij een hengst kies je welke stam hij dekt. Achter elke stam staat of hij schoon is met al haar merries; zo niet, dan waarschuwt de app. In het rondje staat hij dan bij die stam. Een jonge hengst die nog niet kan dekken staat er als "straks".
