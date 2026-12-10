@@ -2701,14 +2701,16 @@ function hnRasFixAll(groups,ext,bands,typing){var C=hnRasCanon(groups,ext,bands)
  var bc=0,b2=(bands||[]).map(function(b){var r=b?fix(b.ras):void 0;if(!b||r===b.ras)return b;bc=1;return Object.assign({},b,{ras:r})});
  return{groups:ch?g2:null,ext:xc?x2:null,bands:bc?b2:null}}
 function hnCapsPfx(n){var m=String(n||"").trim().match(/^([A-Z]{2,5})([A-Z][a-z\u00C0-\u024F'\u2019].*)$/);if(!m||m[2].replace(/[^A-Za-z\u00C0-\u024F]/g,"").length<2)return null;return{stal:m[1],name:m[2].trim()}}
+var HN_SLRN={x:null,g:null,v:[]};function hnStalLearned(){var A=typeof HN_ACT!=="undefined"?HN_ACT:null;if(!A||!A.ext)return[];if(HN_SLRN.x===A.ext&&HN_SLRN.g===A.groups)return HN_SLRN.v;var c={},o=[];var add=function(h){var s0=h&&h.kind!=="note"&&h.stalnaam?String(h.stalnaam).trim():"";if(s0.length>=2)c[s0]=(c[s0]||0)+1};(A.ext||[]).forEach(add);(A.groups||[]).forEach(function(g){(g.subgroups||[]).forEach(function(sg){(sg.items||[]).forEach(add)})});Object.keys(c).forEach(function(k){if(c[k]>=2)o.push(k)});HN_SLRN={x:A.ext,g:A.groups,v:o};return o}
 function hnSplitKnown(name){var f=String(name||"").trim();if(!f)return null;var L;try{L=hnStalExtra()}catch(e){L=typeof HN_STAL_DEF!=="undefined"?HN_STAL_DEF:[]}
  try{var nm=JSON.parse(localStorage.getItem("hn-names-v1")||"{}"),ex=nm&&nm.stalplan&&nm.stalplan.stalExtra;if(ex)L=L.concat(String(ex).split(/[,\n]/).map(function(v){return v.trim()}).filter(Boolean))}catch(e){}
+ try{L=L.concat(hnStalLearned())}catch(e){}
  var N=function(x){return hnScap(String(x)).normalize("NFKC")},C=Array.from(f),best=null,isUp=function(c){return!!c&&c!==c.toLowerCase()&&c===c.toUpperCase()},letters=function(x){return N(x).replace(/[^A-Za-zÀ-ɏ]/g,"").length};
  var veulen=/^veulen\s+van\s/i.test(N(f));
  L.forEach(function(st){var sn=N(st).replace(/\s+/g,"");if(sn.length<2)return;
   var acc="";for(var i=0;i<C.length-1;i++){acc+=N(C[i]).replace(/\s+/g,"");if(acc.length>sn.length)break;if(acc===sn){var rest=C.slice(i+1).join("").trim(),r0=N(rest).charAt(0);if(letters(rest)>=2&&(/\s/.test(C[i+1]||"")||isUp(r0)||!/[A-Za-z]/.test(r0))&&(!best||sn.length>best.l))best={stal:C.slice(0,i+1).join("").trim(),name:rest,l:sn.length};break}}
-  if(veulen&&/^van/i.test(sn))return;
-  acc="";for(var j=C.length-1;j>0;j--){acc=N(C[j]).replace(/\s+/g,"")+acc;if(acc.length>sn.length)break;if(acc===sn){var head=C.slice(0,j).join("").trim(),pc=C[j-1]||"",h0=N(head).charAt(0);if(letters(head)>=2&&isUp(h0)&&(/\s/.test(pc)||/[a-zà-ɏ.]/.test(N(pc))||!/[A-Za-z]/.test(N(pc)))&&(!best||sn.length>best.l))best={stal:C.slice(j).join("").trim(),name:head,l:sn.length};break}}});
+  var vv=veulen&&/^van/i.test(sn);
+  acc="";for(var j=C.length-1;j>0;j--){acc=N(C[j]).replace(/\s+/g,"")+acc;if(acc.length>sn.length)break;if(acc===sn){var head=C.slice(0,j).join("").trim(),pc=C[j-1]||"",h0=N(head).charAt(0);if(vv&&!/[a-zà-ɏ]/.test(N(pc)))break;if(letters(head)>=2&&isUp(h0)&&(/\s/.test(pc)||/[a-zà-ɏ.]/.test(N(pc))||!/[A-Za-z]/.test(N(pc)))&&(!best||sn.length>best.l))best={stal:C.slice(j).join("").trim(),name:head,l:sn.length};break}}});
  return best?{stal:best.stal,name:best.name}:null}
 function hnPfxFix(h){if(!h||h.kind!=="horse"||h.inStal||(h.stalnaam||"").trim()||h.pfxFix)return h;var c=null;try{c=hnSplitKnown(h.name)}catch(e){}if(!c)c=hnCapsPfx(h.name);if(!c)return h;return Object.assign({},h,{name:c.name,stalnaam:c.stal,pfxFix:1})}
 function hnStalMig(h){if(!h||h.kind!=="horse"||h.stalnaam||!h.stal||h.stalMig)return h;return Object.assign({},h,{stalnaam:String(h.stal).trim(),stalMig:1})}
@@ -4987,7 +4989,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-10c";
+var HN_VERSION="2026-12-10d";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};

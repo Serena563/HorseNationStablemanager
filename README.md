@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10d
+- **Stalnamen beter herkend:** een stalnaam die al bij minstens 2 paarden in je bestand staat (zoals Unjal, SS of Mercury's), herkent de app nu ook zelf als stal. Je hoeft die dus niet meer aan je lijst toe te voegen om te voorkomen dat naam en stal aan elkaar geplakt worden.
+- **Veulens met een "van"-stal:** namen zoals "Veulen van Mirellavan Lieveren" worden nu goed gesplitst in "Veulen van Mirella" en de stal "van Lieveren".
+
 ## Versie 2026-12-10c
 - **Stalplan nieuw (als je met stammen werkt):** bovenaan kies je een ras. Je ziet het rondje van je stammen en daaronder je stalplekken als vakjes. De rand van een vakje heeft de kleur van de stam. Onderin elk vakje staat wat er straks gebeurt ("blijft" of "straks: naam"). Lege plekken hebben een stippelrand.
 - **Hengsten in het rondje:** elke hengst dekt één stam. Een hengst van buiten krijgt het label "stamvrij". Bij een lege hengstenplek staat voor welke stam er nog een hengst nodig is.
