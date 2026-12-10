@@ -1,6 +1,13 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-10b
+- **Inteelt (COI) bij elk paard:** op de paardkaart staat nu het veld "Inteelt (COI %)" (telefoon: tab Stamboom, computer: onder Afstamming). Plak je een paardpagina, dan vult de app het zelf in. Je kunt het ook zelf typen, bijvoorbeeld 0,78. Laat je het leeg, dan rekent de app de inteelt zelf uit.
+- **COI in de Kladblok:** heeft een paard een COI boven 0, dan zie je "COI x%" in de Kladblok staan. Bij 0% staat er niets, zodat de lijst rustig blijft.
+
+## Versie 2026-12-10a
+- **Veel sneller:** de app zocht ouders steeds opnieuw op in de hele lijst van alle paarden (ook die van buiten je stal). Nu maakt hij daar één keer een register van. Openen, Vandaag, Stalplan en Stamboom zijn daardoor een stuk sneller. Er verandert niets aan de uitkomsten.
+
 ## Versie 2026-12-08a
 - **Preferent-familie blijft tot de stammerrie Preferent is:** zolang een merrie op de Preferent-route zit, houdt het Stalplan haar kinderen en de kleinkinderen die geholpen hebben vast, ook als ze hun predicaat al hebben (bijvoorbeeld een dochter die al Elite is). Ze staan onder "Voor Preferent" met "✓ al Elite" of "✓ al gekeurd". Pas als de stammerrie Preferent is, beoordeelt de app ze weer gewoon.
 
