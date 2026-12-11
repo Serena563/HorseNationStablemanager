@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-11f
+- **⏸ Even niet dekken:** bij Nu dekken staat naast ✓ Gedekt nu een knop ⏸ Even niet. Daarmee haal je een merrie uit de dekrondes, bijvoorbeeld omdat ze haar doel al heeft gehaald of omdat je eerst iets anders wilt afwachten. Ze komt dan niet meer bij Nu dekken en telt niet mee in de dekgroepen. Op haar kaart in het Kladblok staat ⏸ even niet dekken. Klik daarop om haar weer mee te nemen. Zolang er voor dat ras nog iets te dekken is, staat onder Nu dekken ook een regel met de merries die even niet gedekt worden, met een knop "weer dekken".
+
 ## Versie 2026-12-11e
 - **Dekdienst uitzetten zeurt niet meer:** een hengst op 🎓 Dekdienst in opleiding zonder fokbonus kwam altijd in dit blok op Vandaag, ook als er niets te doen was. Nu staat hij er alleen nog als er veulens van hem buitenshuis zijn of komen. Dat is het teken dat hij misschien nog open staat voor anderen. De vreemde tip "zet hem terug op In opleiding" (dat stond hij al) is weg.
 
