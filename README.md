@@ -1,6 +1,11 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-11d
+- **De juiste stam bij het juiste rondje:** als je op een stam tikte waarvan de fokmerrie de enige van haar lijn in je stal is (zoals Tessa bij de Mérens), liet de app een andere stam zien, met de naam van de stam die je aantikte erboven. Nu zie je altijd de stamboom van de stam waar je op tikt.
+- **Naam van de stam klopt:** de naam boven een stamboom kwam soms van een hengst die zelf een andere stam heeft gekozen. Nu komt de naam altijd van de merries van die stam.
+- **Hoort bij een andere stam:** staat er in een stamboom een paard dat bij een andere stam hoort (bijvoorbeeld een hengst waarvoor je zelf een stam hebt gekozen), dan staat dat er nu bij: "hoort bij stam ...".
+
 ## Versie 2026-12-11c
 - **Stamboom van een stam in de goede kleur:** een fokmerrie die in je stal de eerste van haar stam is (zoals Clio bij Fay) kreeg in de stamboom een grijze rand. Nu krijgt ze dezelfde kleur als haar stam in het rondje.
 

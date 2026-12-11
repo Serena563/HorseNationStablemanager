@@ -4446,7 +4446,7 @@ function HnLnTree(props){var R=props.R,root=props.root,kort=props.kort,MAP=props
  var vis=function(k){var nd=R.node[k];if(kort&&nd.ghost){var o=[];kidsOf(k).forEach(function(c){o=o.concat(vis(c))});return o}return[k]};
  var box=function(k,top){var nd=R.node[k],h=nd.h||{},g=nd.ghost,sire=null;
   if(h.sireName&&h.sireName.trim()){var p=null;try{p=nd.h.id?hnPar(h,"sire",MAP):null}catch(e){}var pk=p?R.key(p):"",oth=pk&&R.famOf[pk]!==void 0&&R.famOf[pk]!==R.famOf[k]?FS[R.F[R.famOf[pk]].root]:null;sire="v: "+(p?p.name:h.sireName.trim())+(oth?" ("+oth+")":"")}
-  var fok=!g&&h.status==="fire",sdg=km(h),l2=[g?"niet in stal":hnLtStat(h,TD),R.via[k]?"via vader":null,sire].filter(Boolean).join(" · ");
+  var fok=!g&&h.status==="fire",sdg=km(h),bo=!g&&h.id&&props.sk?BY[h.id]:null,oth=bo&&bo.root!==props.sk?"hoort bij stam "+(bo.ln&&hnLnSplit(bo.ln).b||bo.n):null,l2=[g?"niet in stal":hnLtStat(h,TD),R.via[k]?"via vader":null,sire,oth].filter(Boolean).join(" · ");
   return HnE("div",{className:"lt-n"+(fok?" f":"")+(g?" o":"")+(!g&&(h.status==="warn"||h.status==="cross")?" w":""),style:g?null:{borderColor:col(k)}},
    HnE("div",{className:"lt-l1"},g||!h.id?HnE("span",{className:"lt-nm"},h.name):HnE("button",{type:"button",className:"lt-nm linkbtn",onClick:function(){hnKbGo(h.id)}},h.name,hnEmoSpan(h)),HnE("span",{className:"lt-r"},h.gender==="H"?"♂ ":"",hnBadge(h.predicaat),sdg!==null&&sdg!==void 0&&!isNaN(sdg)?" "+hnF1(sdg):"")),
    HnE("div",{className:"lt-l2"},l2),g||h.status!=="fire"?null:hnStamBtn(nd,top))};
@@ -4464,9 +4464,10 @@ function HnLijnenNew(props){var S=hnRasStateAll(props.groups||[],props.externalH
  if(!keys.length)return HnE("div",{className:"pred-tab ln-tab"},HnE(HnLnLegend,null),HnE("p",{className:"ras-hint"},"Nog geen rassen met minstens 2 paarden in je stal."));
  var k=keys.indexOf(selR)>=0?selR:keys[0],X=S[k],RON=hnRondje(k,X,MAP),ST=RON?RON.ST:hnRasStam(X.L,MAP);
  var dotOf=function(kk){var Y=S[kk];if(Y.warn)return"bad";var r=hnRondje(kk,Y,MAP);if(r&&r.hoofd&&r.stams.some(function(s){return!s.asg}))return"warn";return""};
- var FS={};ST.R.F.forEach(function(f){var id=f.ids[0],b=id?ST.byId[id]:null;FS[f.root]=b?(b.ln&&hnLnSplit(b.ln).b||b.n):ST.R.node[f.root].h.name});
- var fams=ST.R.F.map(function(f){var id=f.ids[0],b=ST.byId[id]||{};return{key:f.root,c:f.color,lab:hnStamTxt(b),em:b.em||"",R:ST.R,f:f}});
- Object.keys(ST.byId).forEach(function(id){var b=ST.byId[id];if(b.lone){var h=X.L.find(function(x){return String(x.id)===String(id)});if(h)fams.push({key:b.root,c:b.c,lab:hnStamTxt(b),em:b.em||"",R:hnLoneR(h),f:{root:"id:"+h.id,ids:[h.id]},lone:!0})}});
+ var fBy=function(f){var L0=X.L.filter(function(h){return f.ids.indexOf(h.id)>=0}),own=function(h){var b=ST.byId[h.id];return b&&b.root===f.root&&!b.keuze},p=L0.filter(function(h){return own(h)&&h.gender!=="H"})[0]||L0.filter(own)[0];if(p)return ST.byId[p.id];var rt=ST.R.node[f.root]&&ST.R.node[f.root].h,q=null;Object.keys(ST.byId).some(function(i){if(ST.byId[i].root===f.root){q=ST.byId[i];return!0}return!1});return q||(rt&&rt.id?ST.byId[rt.id]:null)};
+ var FS={};ST.R.F.forEach(function(f){var b=fBy(f);FS[f.root]=b?(b.ln&&hnLnSplit(b.ln).b||b.n):ST.R.node[f.root].h.name});
+ var fams=ST.R.F.map(function(f){var b=fBy(f)||{};return{key:f.root,c:f.color,lab:hnStamTxt(b),em:b.em||"",R:ST.R,f:f}});
+ var hasF={};fams.forEach(function(f){hasF[f.key]=1});Object.keys(ST.byId).forEach(function(id){var b=ST.byId[id];if(!hasF[b.root]&&b.root==="id:"+id){var h=X.L.find(function(x){return String(x.id)===String(id)});if(h&&h.gender!=="H"){hasF[b.root]=1;fams.push({key:b.root,c:b.c,lab:hnStamTxt(b),em:b.em||"",R:hnLoneR(h),f:{root:"id:"+h.id,ids:[h.id]},lone:!0})}}});
  var inRon={};if(RON&&RON.hoofd)RON.stams.forEach(function(s){inRon[s.key]=1});
  var fk=fams.map(function(f){return f.key}),cur=fk.indexOf(selS)>=0?selS:(RON&&RON.hoofd&&RON.stams.length?RON.stams[0].key:fk[0]),F=fams.find(function(f){return f.key===cur}),rs0=RON&&RON.byKey[cur];
  var pickR=function(kk){setSelR(kk);hnLsSet("hn-ln-ras",kk);setSelS("")},setK=function(v){setKort(v);hnLsSet("hn-ln-kort",v?"1":"0")};
@@ -4492,7 +4493,7 @@ function HnLijnenNew(props){var S=hnRasStateAll(props.groups||[],props.externalH
      return HnE("div",{className:"ln-dk"},M.act.map(function(a){var h=a.h,sdg=km(h);return HnE("div",{key:h.id,className:"lt-n"+(a.plan?" o ln-dk-p":" f"),style:a.plan?null:{borderColor:F.c}},
       HnE("div",{className:"lt-l1"},HnE("button",{type:"button",className:"lt-nm linkbtn",onClick:function(){hnKbGo(h.id)}},h.name,hnEmoSpan(h)),HnE("span",{className:"lt-r"},"\u2642 ",hnBadge(h.predicaat),sdg!==null&&sdg!==void 0&&!isNaN(sdg)?" "+hnF1(sdg):"")),
       HnE("div",{className:"lt-l2"},(a.plan?"Straks dekker van "+a.t:"Dekt "+a.t)+", stam "+(me&&me.short||F.lab)+(h.stamKeuze?" (zelf gekozen)":"")))}))})():null,
-   HnE(HnLnTree,{R:F.R,root:F.f.root,kort:kort,map:MAP,FS:FS,by:ST.byId,c:F.c}),
+   HnE(HnLnTree,{R:F.R,root:F.f.root,kort:kort,map:MAP,FS:FS,by:ST.byId,c:F.c,sk:F.key}),
    RON&&RON.hoofd&&rs0?(function(){var M=lnMem();if(!M||(!M.rest.length&&!M.MK.length))return null;
      return HnE("div",{className:"ln-mem2"},M.rest.length?HnE("div",{className:"ln-mem-r"},HnE("div",{className:"ln-mem-l"},"Andere hengsten van deze stam"+(M.T?" (zouden "+M.T.short+" dekken)":"")),M.rest.map(function(h){var w=M.what(h);return HnE("div",{key:h.id,className:"ln-mem-i"},HnE("button",{type:"button",className:"linkbtn ln-mem-nm",onClick:function(){hnKbGo(h.id)}},h.name,hnEmoSpan(h))," ",HnE("span",{className:"pc-det"},hnF1(km(h))+(w.t?" · ":"")),w.t?HnE("span",{className:"ln-mem-w "+w.c},w.t):null,h.stamKeuze?HnE("span",{className:"pc-det"}," (zelf gekozen)"):null)})):null,
       M.MK.length?HnE("div",{className:"ln-mem-r"},HnE("div",{className:"ln-mem-l"},"Ook bij deze stam"),HnE("span",null,M.MK.map(function(h){return h.name}).join(", ")),HnE("span",{className:"pc-det"}," (zelf gekozen)")):null)})():null,
@@ -5049,7 +5050,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-11c";
+var HN_VERSION="2026-12-11d";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};
