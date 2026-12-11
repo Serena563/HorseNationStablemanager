@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-11e
+- **Dekdienst uitzetten zeurt niet meer:** een hengst op 🎓 Dekdienst in opleiding zonder fokbonus kwam altijd in dit blok op Vandaag, ook als er niets te doen was. Nu staat hij er alleen nog als er veulens van hem buitenshuis zijn of komen. Dat is het teken dat hij misschien nog open staat voor anderen. De vreemde tip "zet hem terug op In opleiding" (dat stond hij al) is weg.
+
 ## Versie 2026-12-11d
 - **De juiste stam bij het juiste rondje:** als je op een stam tikte waarvan de fokmerrie de enige van haar lijn in je stal is (zoals Tessa bij de Mérens), liet de app een andere stam zien, met de naam van de stam die je aantikte erboven. Nu zie je altijd de stamboom van de stam waar je op tikt.
 - **Naam van de stam klopt:** de naam boven een stamboom kwam soms van een hengst die zelf een andere stam heeft gekozen. Nu komt de naam altijd van de merries van die stam.
