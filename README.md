@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-11b
+- **Rondje rustiger:** de naam van een dekhengst staat nu bij het pijltje tussen zijn eigen stam en de stam die hij dekt, in de kleur van zijn eigen stam. Onder de rondjes staat geen naam meer, zodat niets dubbel staat. Een hengst die er straks komt staat er schuin bij ("straks ...").
+- **Stamkaart rustiger:** het bruine blok bovenaan is weg. De hengst uit deze stam die dekt, staat nu als een vakje in de kleur van de stam, met "Dekt ..., stam ...". De andere hengsten van de stam (en of ze schoon zijn) staan in een apart stukje onder de stamboom.
+
 ## Versie 2026-12-11a
 - **Stalplan veel sneller:** het Stalplan opent nu in ongeveer anderhalve seconde in plaats van zes tot zeven. De app rekent dezelfde inteelt- en nieuw-bloed-berekeningen niet meer twee keer uit, en maakt niet steeds opnieuw een kopie van al je paarden. Wat je ziet is precies hetzelfde gebleven.
 
