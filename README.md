@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-11g
+- **Even niet dekken op de paardkaart:** open een merrie in het Kladblok en ga naar Fokken. Bij Dekking & dracht staat nu naast Gedekt en Echo positief de knop ⏸ Even niet dekken. Aan = ze doet niet mee bij Nu dekken. Nog een keer klikken = ze doet weer mee. Daarna op Opslaan klikken.
+- De knop ⏸ Even niet staat nu ook bij Nu dekken op Fokken → Dracht, niet alleen op Vandaag.
+
 ## Versie 2026-12-11f
 - **⏸ Even niet dekken:** bij Nu dekken staat naast ✓ Gedekt nu een knop ⏸ Even niet. Daarmee haal je een merrie uit de dekrondes, bijvoorbeeld omdat ze haar doel al heeft gehaald of omdat je eerst iets anders wilt afwachten. Ze komt dan niet meer bij Nu dekken en telt niet mee in de dekgroepen. Op haar kaart in het Kladblok staat ⏸ even niet dekken. Klik daarop om haar weer mee te nemen. Zolang er voor dat ras nog iets te dekken is, staat onder Nu dekken ook een regel met de merries die even niet gedekt worden, met een knop "weer dekken".
 
