@@ -1,6 +1,20 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-11a
+- **Stalplan veel sneller:** het Stalplan opent nu in ongeveer anderhalve seconde in plaats van zes tot zeven. De app rekent dezelfde inteelt- en nieuw-bloed-berekeningen niet meer twee keer uit, en maakt niet steeds opnieuw een kopie van al je paarden. Wat je ziet is precies hetzelfde gebleven.
+
+## Versie 2026-12-10o
+- **Het rondje is leidend (als je met stammen werkt):** een hengst hoort bij de stam van zijn moederlijn (of de stam die je zelf kiest) en dekt alleen de stam die met de klok mee daarna komt. Hij wordt niet meer bij een andere stam gezet waar hij toevallig schoon mee is. Ook het advies houden/weg in het Stalplan rekent zo.
+- **Stam van een hengst via de moeder:** een hengst kreeg soms de stam van zijn vader. Nu telt alleen de moederlijn.
+- **Zelf gekozen hengst in opleiding:** die staat nu als "straks …" in het rondje, en niet al als dekker.
+- **Merries bij een stam met één merrie zetten:** stammen met maar één fokmerrie (bijvoorbeeld Fay of Dunwen) staan nu ook in de keuzelijst.
+- **Stammen-pagina:** bij elke stam staat nu "Hengsten van deze stam", met welke stam ze dekken en of ze schoon zijn (of later, met de dochters). Paarden die je zelf bij de stam zet, staan erbij met "(zelf gekozen)". "Nog geen eigen hengst" heet nu "nog niemand dekt deze stam", met uitleg uit welke stam die hengst moet komen.
+- **Stamkeuze kijkt vooruit:** bij een hengst staat nu "nog familie van …, wel schoon met haar dochters" als hij de volgende generatie wel kan dekken.
+
+## Versie 2026-12-10n
+- **Hengsten voor later:** een hengst die nu nog familie is van een stam, maar wel schoon is met de dochters van die merries, krijgt geen "gaat weg" meer. In het Stalplan staat dan "voor later: volgende generatie van …", of hij vult een lege hengstenplek als "straks". Zo kun je hengsten bewaren die je rondje over één generatie wel sluiten.
+
 ## Versie 2026-12-10m
 - **Alleen hengsten met een doel blijven (als je met stammen werkt):** een hengst blijft als hij voor een stam de beste hengst is die schoon is met al haar merries, ook als zijn SDG laag is. Een hengst die geen hele stam kan dekken, of waar een hogere hengst voor dezelfde stam is, komt bij "Gaat weg", met de reden erbij. Dat geldt ook voor jonge hengsten. Hengsten in de Preferent-route en hengsten waarvoor je zelf een stam hebt gekozen blijven gewoon.
 
