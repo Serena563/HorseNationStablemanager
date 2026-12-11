@@ -4441,7 +4441,7 @@ function HnRondjeSvg(props){var R=props.R,S=R.stams,n=S.length;if(!n)return null
   S.map(function(s,i){var p=P[i],on=props.sel===s.key;return HnE("g",{key:s.key,className:"ron-node",role:"button",tabIndex:0,onClick:function(){props.onSel&&props.onSel(s.key)},onKeyDown:function(e){if(e.key==="Enter"&&props.onSel)props.onSel(s.key)}},HnE("title",null,s.lab+": "+(s.asg?s.asg.name+" dekt deze stam":"nog niemand dekt deze stam")),HnE("circle",{cx:p.x,cy:p.y,r:cr,fill:on?"var(--bg-panel-2)":"var(--bg-panel)",stroke:s.c,strokeWidth:s.asg?5:2,strokeDasharray:s.asg?null:"5 3"}),HnE("text",{x:p.x,y:p.y+(s.em?-2:4),textAnchor:"middle",className:"ron-t"+(on?" on":"")},cut(s.short,9)),s.em?HnE("text",{x:p.x,y:p.y+14,textAnchor:"middle",className:"ron-e"},s.em):null)}),lbls)}
 function hnLtStat(h,TD){var st=h.status||"none",t=st==="fire"?"fokmerrie":st==="heart"?"dekhengst":st==="dekopl"?"dekdienst in opleiding":st==="warn"||st==="cross"?"gaat weg":"in opleiding";if(h.gender!=="H"&&hnPreg(h,TD))t+=" · drachtig";return t}
 function HnLnTree(props){var R=props.R,root=props.root,kort=props.kort,MAP=props.map,TD=hnToday(),FS=props.FS||{};
- var col=function(k){var i=R.famOf[k];return i!==void 0&&R.F[i]?R.F[i].color:"#888780"};
+ var BY=props.by||{},col=function(k){var nd=R.node[k],b=nd&&nd.h&&nd.h.id?BY[nd.h.id]:null;if(b&&b.c)return b.c;var i=R.famOf[k];return i!==void 0&&R.F[i]?R.F[i].color:(props.c||"#888780")};
  var kidsOf=function(k){return(R.kids[k]||[]).slice().sort(function(a,b){return String(R.node[a].h.name).localeCompare(R.node[b].h.name)})};
  var vis=function(k){var nd=R.node[k];if(kort&&nd.ghost){var o=[];kidsOf(k).forEach(function(c){o=o.concat(vis(c))});return o}return[k]};
  var box=function(k,top){var nd=R.node[k],h=nd.h||{},g=nd.ghost,sire=null;
@@ -4492,7 +4492,7 @@ function HnLijnenNew(props){var S=hnRasStateAll(props.groups||[],props.externalH
      return HnE("div",{className:"ln-dk"},M.act.map(function(a){var h=a.h,sdg=km(h);return HnE("div",{key:h.id,className:"lt-n"+(a.plan?" o ln-dk-p":" f"),style:a.plan?null:{borderColor:F.c}},
       HnE("div",{className:"lt-l1"},HnE("button",{type:"button",className:"lt-nm linkbtn",onClick:function(){hnKbGo(h.id)}},h.name,hnEmoSpan(h)),HnE("span",{className:"lt-r"},"\u2642 ",hnBadge(h.predicaat),sdg!==null&&sdg!==void 0&&!isNaN(sdg)?" "+hnF1(sdg):"")),
       HnE("div",{className:"lt-l2"},(a.plan?"Straks dekker van "+a.t:"Dekt "+a.t)+", stam "+(me&&me.short||F.lab)+(h.stamKeuze?" (zelf gekozen)":"")))}))})():null,
-   HnE(HnLnTree,{R:F.R,root:F.f.root,kort:kort,map:MAP,FS:FS}),
+   HnE(HnLnTree,{R:F.R,root:F.f.root,kort:kort,map:MAP,FS:FS,by:ST.byId,c:F.c}),
    RON&&RON.hoofd&&rs0?(function(){var M=lnMem();if(!M||(!M.rest.length&&!M.MK.length))return null;
      return HnE("div",{className:"ln-mem2"},M.rest.length?HnE("div",{className:"ln-mem-r"},HnE("div",{className:"ln-mem-l"},"Andere hengsten van deze stam"+(M.T?" (zouden "+M.T.short+" dekken)":"")),M.rest.map(function(h){var w=M.what(h);return HnE("div",{key:h.id,className:"ln-mem-i"},HnE("button",{type:"button",className:"linkbtn ln-mem-nm",onClick:function(){hnKbGo(h.id)}},h.name,hnEmoSpan(h))," ",HnE("span",{className:"pc-det"},hnF1(km(h))+(w.t?" · ":"")),w.t?HnE("span",{className:"ln-mem-w "+w.c},w.t):null,h.stamKeuze?HnE("span",{className:"pc-det"}," (zelf gekozen)"):null)})):null,
       M.MK.length?HnE("div",{className:"ln-mem-r"},HnE("div",{className:"ln-mem-l"},"Ook bij deze stam"),HnE("span",null,M.MK.map(function(h){return h.name}).join(", ")),HnE("span",{className:"pc-det"}," (zelf gekozen)")):null)})():null,
@@ -5049,7 +5049,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-11b";
+var HN_VERSION="2026-12-11c";
 function hnTCS(){try{return JSON.parse(localStorage.getItem("hn-trainingscentrum-v1")||"{}")||{}}catch(e){return{}}}
 function hnWinst(){var o=(HN_ACT.names&&HN_ACT.names.stalplan&&HN_ACT.names.stalplan.winst)||{};return{snap:o.snap||null,log:Array.isArray(o.log)?o.log:[]}}
 var HN_WG={dres:"dres",spr:"spr",xc:"xc",rei:"west",tra:"west",wp:"west"};

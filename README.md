@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-11c
+- **Stamboom van een stam in de goede kleur:** een fokmerrie die in je stal de eerste van haar stam is (zoals Clio bij Fay) kreeg in de stamboom een grijze rand. Nu krijgt ze dezelfde kleur als haar stam in het rondje.
+
 ## Versie 2026-12-11b
 - **Rondje rustiger:** de naam van een dekhengst staat nu bij het pijltje tussen zijn eigen stam en de stam die hij dekt, in de kleur van zijn eigen stam. Onder de rondjes staat geen naam meer, zodat niets dubbel staat. Een hengst die er straks komt staat er schuin bij ("straks ...").
 - **Stamkaart rustiger:** het bruine blok bovenaan is weg. De hengst uit deze stam die dekt, staat nu als een vakje in de kleur van de stam, met "Dekt ..., stam ...". De andere hengsten van de stam (en of ze schoon zijn) staan in een apart stukje onder de stamboom.
