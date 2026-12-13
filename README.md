@@ -1,6 +1,13 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-12b
+- **Stammen tellen altijd mee:** een stam staat nu in het rondje zodra er een merrie in je stal staat, ook als nog geen enkele merrie op Fokmerrie (🔥) staat. Merries die weggaan (❌ of ⚠️) of in de verkoop staan maken geen stam.
+- **⚠️ nog geen fokmerrie actief:** zo'n stam krijgt in het rondje een ⚠️ bij het rondje en op de stamkaart het labeltje "nog geen fokmerrie actief". Bovenaan staat hoeveel stammen nog geen actieve fokmerrie hebben.
+
+## Versie 2026-12-12a
+- **Teken achter de naam volgt nu de stam:** het teken achter een paardnaam (zoals ☘️ of 🧚) kwam soms van een oude stamnaam ergens hoger in de moederlijn. Daardoor had bijvoorbeeld Urchar 🧚 (Fay), terwijl hij in de stam van Elsa zit. Nu krijgt een paard in je stal altijd het teken van de stam waar het nu echt bij hoort, dezelfde stam als in het rondje en de stamboom.
+
 ## Versie 2026-12-11g
 - **Even niet dekken op de paardkaart:** open een merrie in het Kladblok en ga naar Fokken. Bij Dekking & dracht staat nu naast Gedekt en Echo positief de knop ⏸ Even niet dekken. Aan = ze doet niet mee bij Nu dekken. Nog een keer klikken = ze doet weer mee. Daarna op Opslaan klikken.
 - De knop ⏸ Even niet staat nu ook bij Nu dekken op Fokken → Dracht, niet alleen op Vandaag.
