@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-13a
+- **Ras met één merrie telt mee:** een ras met maar één paard in je stal werd overgeslagen bij Lijnen en het rondje. Daardoor ontbrak bijvoorbeeld de Rocky Mountain Horse. Nu staat een hoofdras met één merrie er ook bij, als eerste stam.
+
 ## Versie 2026-12-12b
 - **Stammen tellen altijd mee:** een stam staat nu in het rondje zodra er een merrie in je stal staat, ook als nog geen enkele merrie op Fokmerrie (🔥) staat. Merries die weggaan (❌ of ⚠️) of in de verkoop staan maken geen stam.
 - **⚠️ nog geen fokmerrie actief:** zo'n stam krijgt in het rondje een ⚠️ bij het rondje en op de stamkaart het labeltje "nog geen fokmerrie actief". Bovenaan staat hoeveel stammen nog geen actieve fokmerrie hebben.
