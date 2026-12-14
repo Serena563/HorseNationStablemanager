@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-14g
+- **Fout opgelost: toekomstige lijnhengst sprong heen en weer.** De app keek voor een toekomstige lijnhengst alleen naar merries die al fokmerrie (of vers bloed) waren. Een jonge merrie die straks fokmerrie wordt (opvuller of vervanger) telde niet mee. Daardoor werd Duskwing (lijnhengst voor Ume) soms "niet nuttig" en kreeg hij ⚠️, afhankelijk van de instelling voor vers bloed. Nu tellen die toekomstige fokmerries ook mee.
+
 ## Versie 2026-12-14f
 - **Nieuw (optie): Vers bloed alleen als een ras krap wordt.** Te vinden bij ⚙️ Instellingen → 🏠 Mijn stal. Een ras is krap als minstens de helft van je fokmerries (zonder de Preferent-familie) familie is van bijna alle top-10-dekhengsten van buiten (hooguit 2 vrij) en geen eigen hengst zonder familie heeft. Alleen dan beschermt de app een merrie die nog vrij is met de top. Is een ras niet krap, dan telt vers bloed niet en gaat het gewoon op SDG.
 - **🧬 lijnmaker bij Nu dekken.** In een krap ras krijgen de vastgelopen fokmerries het label "🧬 lijnmaker": dek ze 'laag' met een hengst van buiten zonder familie, zodat hun veulen weer lucht heeft. De Preferent-familie krijgt dit label niet, want die heeft tophengsten nodig voor Ster-veulens.
