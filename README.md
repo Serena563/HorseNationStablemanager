@@ -1,6 +1,11 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-14h
+- **Teksten van de Preferent-familie kloppen nu met de regel.** Er stond "blijft tot hij/zij Elite (of Ster) heeft, daarna mag hij/zij naar de markt", ook bij paarden die al Elite waren (zoals Xyrrak). De app hield ze terecht, maar de tekst kon je laten denken dat ze weg mochten. Nu staat er: blijft tot de stammerrie Preferent is. Kleinkinderen die met hun Ster of Keur meetellen voor de Elite van hun ouder, krijgen dezelfde tekst.
+- **Vers bloed: tekst over fokbonus gecorrigeerd.** Bij een jonge merrie zonder fokbonus stond "Heeft haar fokbonus: zet 🔥". Nu staat er: zet 🔥 zodra ze haar fokbonus heeft.
+- Geen enkel oordeel (houden of weg) is veranderd.
+
 ## Versie 2026-12-14g
 - **Fout opgelost: toekomstige lijnhengst sprong heen en weer.** De app keek voor een toekomstige lijnhengst alleen naar merries die al fokmerrie (of vers bloed) waren. Een jonge merrie die straks fokmerrie wordt (opvuller of vervanger) telde niet mee. Daardoor werd Duskwing (lijnhengst voor Ume) soms "niet nuttig" en kreeg hij ⚠️, afhankelijk van de instelling voor vers bloed. Nu tellen die toekomstige fokmerries ook mee.
 
