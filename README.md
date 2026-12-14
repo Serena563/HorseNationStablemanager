@@ -1,6 +1,17 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-14f
+- **Nieuw (optie): Vers bloed alleen als een ras krap wordt.** Te vinden bij ⚙️ Instellingen → 🏠 Mijn stal. Een ras is krap als minstens de helft van je fokmerries (zonder de Preferent-familie) familie is van bijna alle top-10-dekhengsten van buiten (hooguit 2 vrij) en geen eigen hengst zonder familie heeft. Alleen dan beschermt de app een merrie die nog vrij is met de top. Is een ras niet krap, dan telt vers bloed niet en gaat het gewoon op SDG.
+- **🧬 lijnmaker bij Nu dekken.** In een krap ras krijgen de vastgelopen fokmerries het label "🧬 lijnmaker": dek ze 'laag' met een hengst van buiten zonder familie, zodat hun veulen weer lucht heeft. De Preferent-familie krijgt dit label niet, want die heeft tophengsten nodig voor Ster-veulens.
+- Staat de optie uit, dan werkt alles zoals in 14e.
+
+## Versie 2026-12-14e
+- **Fout opgelost: vers bloed duwde een betere dochter weg.** De beschermde plek voor vers bloed ging soms naar een lagere moeder (bijvoorbeeld Allegra, 28,6) terwijl haar betere dochter (Brimara, 32,4) in dezelfde stam zat. Bij 1 merrie per stam moest de dochter dan weg. Het automatisch bijwerken sprong daardoor ook heen en weer. Nu krijgt een merrie alleen de vers-bloed-plek als er in haar stam niet al genoeg betere merries zijn (ook jonge merries tellen mee). Een betere dochter gaat dus altijd voor.
+
+## Versie 2026-12-14d
+- **Eerlijke tekst bij ⚠️:** heeft de app een paard zelf op ⚠️ gezet (met "Kladblok automatisch bijwerken"), dan staat er nu "De app heeft hem automatisch op ⚠️ gezet" in plaats van "Jij hebt hem op ⚠️ gezet".
+
 ## Versie 2026-12-14c
 - **Fout opgelost: kleinkinderen op de Pref-route werden nooit gedekt.** Een fokmerrie (🔥) die in je stal blijft omdat ze een kleinkind is dat meehelpt aan een Pref-route (zoals Qvenhild en Ulyra, dochters van Xyrrak, voor Wisteria), viel buiten de dekgroepen én buiten het dekken voor de Pref-route. Ze kwam dus nooit bij Nu dekken. Nu wordt ze gedekt zoals de andere Pref-familie: buiten de dekrondes, en ze telt niet mee voor het maximum drachtig.
 
