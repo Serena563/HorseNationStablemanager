@@ -1,6 +1,24 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-14c
+- **Fout opgelost: kleinkinderen op de Pref-route werden nooit gedekt.** Een fokmerrie (🔥) die in je stal blijft omdat ze een kleinkind is dat meehelpt aan een Pref-route (zoals Qvenhild en Ulyra, dochters van Xyrrak, voor Wisteria), viel buiten de dekgroepen én buiten het dekken voor de Pref-route. Ze kwam dus nooit bij Nu dekken. Nu wordt ze gedekt zoals de andere Pref-familie: buiten de dekrondes, en ze telt niet mee voor het maximum drachtig.
+
+## Versie 2026-12-14b
+- **Dek elke merrie zodra ze kan (nieuwe instelling):** bij Instellingen, onder Eerder dekken. Aan = niet meer wachten tot de hele dekgroep klaar is: elke merrie die klaar is, komt bij Nu dekken, tot het maximum drachtig tegelijk van dat ras. Eerder dekken (als een drachtige merrie bijna bevalt) werkt ook in deze stand. Uit = in groepen, zoals het was. Standaard staat hij uit.
+- **Vers bloed (beschermd) ook bij hoofdrassen:** dit veld stond verborgen bij hoofdrassen. Nu kun je het bij elk ras instellen.
+- **Vers bloed geldt ook voor jonge merries:** ook een merrie die nog in opleiding is, kan een beschermde vers-bloed-plek krijgen als ze zonder inteelt te dekken is met genoeg dekhengsten van buiten.
+
+## Versie 2026-12-14a
+- **🏆 Nieuwe pagina Doelen:** je Preferent-verzameling over alle rassen van Horse Nation.
+  - Bovenaan zie je hoeveel rassen je al naar Preferent hebt gebracht.
+  - **Behaald:** elk ras dat Preferent is, krijgt een gouden medaille met de merrie en de datum. Dat gaat vanzelf zodra een paard in je stal Preferent wordt, met een felicitatie erbij.
+  - **Onderweg:** rassen met een merrie op 🏆 Op weg naar Preferent, met haar Elite-kinderen (x van 3) en wie nog bezig is.
+  - **In je stal:** rassen die je hebt maar waar nog geen merrie op de Pref-route staat, met je sterkste merrie.
+  - **Nog te ontdekken:** alle rassen die je nog niet hebt gehad.
+  - Had je een ras al eerder Preferent? Klik op het ras en vul de datum en de merrie in.
+- De pagina staat in het menu tussen Trainen en Plakken. Wie hem niet wil, zet hem uit bij Instellingen → Functies die ik gebruik.
+
 ## Versie 2026-12-13a
 - **Ras met één merrie telt mee:** een ras met maar één paard in je stal werd overgeslagen bij Lijnen en het rondje. Daardoor ontbrak bijvoorbeeld de Rocky Mountain Horse. Nu staat een hoofdras met één merrie er ook bij, als eerste stam.
 
