@@ -1,6 +1,12 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-14j
+- **Fout opgelost: dubbel paard maakte een aparte stam.** Als een paard ook nog als los (extern) paard in je lijst staat, met dezelfde naam, hetzelfde ras en dezelfde ouders, koppelde een veulen met een HN-nummer van de ouder soms aan die losse kopie in plaats van aan het paard in je stal. Dan kreeg het veulen een eigen stam. Voorbeeld: Basilissa (dochter van Allegra) werd een aparte stam, waardoor Bellina geen plek meer kreeg. Nu kiest de app dan het paard uit je stal.
+
+## Versie 2026-12-14i
+- **Nieuw (optie): PowerHouse telt niet mee bij houden of weg.** Te vinden bij ⚙️ Instellingen, onder "Lage merries meteen weg". Staat hij aan, dan wordt een paard in een PowerHouse-team beoordeeld als elk ander paard: de PowerHouse beschermt het niet meer. De PowerHouse-tips (wie een plek in een team beter kan overnemen) blijven staan. Uit = zoals het was.
+
 ## Versie 2026-12-14h
 - **Teksten van de Preferent-familie kloppen nu met de regel.** Er stond "blijft tot hij/zij Elite (of Ster) heeft, daarna mag hij/zij naar de markt", ook bij paarden die al Elite waren (zoals Xyrrak). De app hield ze terecht, maar de tekst kon je laten denken dat ze weg mochten. Nu staat er: blijft tot de stammerrie Preferent is. Kleinkinderen die met hun Ster of Keur meetellen voor de Elite van hun ouder, krijgen dezelfde tekst.
 - **Vers bloed: tekst over fokbonus gecorrigeerd.** Bij een jonge merrie zonder fokbonus stond "Heeft haar fokbonus: zet 🔥". Nu staat er: zet 🔥 zodra ze haar fokbonus heeft.
