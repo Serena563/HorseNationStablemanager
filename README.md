@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-15a
+- **Dekken-blok in het Stalplan volgt nu "Dek elke merrie zodra ze kan".** Staat die optie aan, dan toont het blok geen dekgroepen meer (zoals "groep A · nu dekken" met een drachtige merrie erin), maar gewoon: wie nu dekklaar is, en wie drachtig is (x van max. y). Staat de optie uit, dan zie je de groepen zoals altijd.
+
 ## Versie 2026-12-14j
 - **Fout opgelost: dubbel paard maakte een aparte stam.** Als een paard ook nog als los (extern) paard in je lijst staat, met dezelfde naam, hetzelfde ras en dezelfde ouders, koppelde een veulen met een HN-nummer van de ouder soms aan die losse kopie in plaats van aan het paard in je stal. Dan kreeg het veulen een eigen stam. Voorbeeld: Basilissa (dochter van Allegra) werd een aparte stam, waardoor Bellina geen plek meer kreeg. Nu kiest de app dan het paard uit je stal.
 
