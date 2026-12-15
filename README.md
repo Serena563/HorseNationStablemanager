@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-15b
+- **Dekplanner: "✅ Nu dekken".** Bovenaan de Dekplanner (per merrie) staat nu per ras welke merries je volgens je Stalplan nu mag dekken. 🏆 = Preferent-route (buiten de rondes), 🧬 = dek met een lijnmaker. Tik op een merrie en ze staat meteen gekozen, met de hengsten eronder. In de keuzelijst staat ✅ voor de merries die nu mogen.
+
 ## Versie 2026-12-15a
 - **Dekken-blok in het Stalplan volgt nu "Dek elke merrie zodra ze kan".** Staat die optie aan, dan toont het blok geen dekgroepen meer (zoals "groep A · nu dekken" met een drachtige merrie erin), maar gewoon: wie nu dekklaar is, en wie drachtig is (x van max. y). Staat de optie uit, dan zie je de groepen zoals altijd.
 
