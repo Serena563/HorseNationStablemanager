@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-18d
+- **Nieuw: rondje aan of uit.** Bij ⚙️ Instellingen → 💞 Dekken staat "Dekken in een rondje". Zet je die uit, dan blijven je stammen gewoon bestaan, maar ze staan naast elkaar in plaats van in een driehoek. Er staat dan geen "dekt stam X", geen pijlen en geen "past bij geen hele stam" meer. Wie er blijft of weg gaat, verandert er niet door. Standaard staat het rondje aan, zoals het was.
+- **Maximaal 3 stammen per ras** bij ⚙️ Instellingen → Rassen.
+
 ## Versie 2026-12-18c
 - **Vandaag luistert weer naar je schuifjes.** Het blok "Trainen" verdwijnt als je het tabblad Trainen of het blok "Nu trainen" uit hebt staan. "Bevallen" en "Ruimte komende dagen" volgen nu ook hun schuifje bij Blokken op Vandaag.
 
