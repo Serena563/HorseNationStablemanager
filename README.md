@@ -1,6 +1,12 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-18c
+- **Vandaag luistert weer naar je schuifjes.** Het blok "Trainen" verdwijnt als je het tabblad Trainen of het blok "Nu trainen" uit hebt staan. "Bevallen" en "Ruimte komende dagen" volgen nu ook hun schuifje bij Blokken op Vandaag.
+
+## Versie 2026-12-18b
+- **Dekhengsten per ras zelf instellen, ook bij rassen met stammen.** Bij ⚙️ Instellingen → Rassen staat naast "Stammen" en "Merries per stam" nu ook "Dekhengsten". Eerst was dat altijd gelijk aan het aantal stammen (één hengst per stam, voor het rondje). Pas je het aan, dan blijft jouw getal staan, ook als je later het aantal stammen verandert.
+
 ## Versie 2026-12-18a
 - **Instellingen in een nieuw jasje.** Functies staan in blokken (Tabbladen, Fokken, Stal, Bij elk paard, Blokken op Vandaag) met aan/uit-schuifjes.
 - **Nieuw: ⚖️ Regels houden & weg.** Alle regels die bepalen wie op Kan weg komt staan bij elkaar, en je zet ze zelf aan of uit:
