@@ -1,6 +1,25 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-18a
+- **Instellingen in een nieuw jasje.** Functies staan in blokken (Tabbladen, Fokken, Stal, Bij elk paard, Blokken op Vandaag) met aan/uit-schuifjes.
+- **Nieuw: ⚖️ Regels houden & weg.** Alle regels die bepalen wie op Kan weg komt staan bij elkaar, en je zet ze zelf aan of uit:
+  - Houden: Merries per stam, Preferent-familie blijft, Opvullers en vervangers, Toekomstige lijnhengst, Vers bloed alleen bij een krap ras.
+  - Weg: Hengst die niet past bij je merries, Lage merries meteen weg, Wacht op vervanger, PowerHouse beschermt niet, Kladblok automatisch bijwerken.
+  - Altijd aan: de plekken uit je Stalplan, beste SDG eerst. Alle nieuwe regels staan standaard aan, dus voor andere spelers verandert er niets.
+- **Nieuw: 💞 Dekken** als eigen onderdeel (Dek elke merrie zodra ze kan, Geen maximum drachtig per ras, Eerder dekken, Rust na bevalling). Deze instellingen zijn uit Mijn stal verhuisd.
+- **Minder opslag, voor iedereen.** De losse paarden (stambomen, dekhengsten) worden ingepakt bewaard: ongeveer 10 keer kleiner in de browser. Back-upbestanden en Dropbox worden ongeveer 3 keer kleiner (geen lege velden en geen inspringing meer). Oude back-ups blijven gewoon te openen.
+- **Minder reservekopieën:** de app bewaart er nu 5 (was 12) en maakt er bij openen hooguit één per 12 uur (was 6). Uitslagen bewaren: hooguit de laatste 1500 (was 3000).
+
+## Versie 2026-12-15e
+- **"Geen maximum drachtig per ras" telt nu stal + wei samen, met Kan weg als vertrekkend.** Wie er weg moet als er een veulen bij komt, bepaalt je Kan weg-lijst (beter veulen vervangt de laagste van de stam, slechter veulen komt onder de streep; Pref-route telt niet mee). De app stopt het dekken pas als stal + wei vol zitten terwijl alle Kan weg-paarden al weg zijn. Is er alleen plek als je eerst iets verkoopt, dan staat bovenaan Nu dekken en de Dekplanner welke paarden je eerst moet verkopen. (Vervangt de stal-telling van 15d.)
+
+## Versie 2026-12-15d
+- **"Geen maximum drachtig per ras" kijkt nu alleen naar de stal.** Nieuwe veulens komen in de stal, dus de app telt alleen nog stalplekken: je stal min de paarden die in de stal horen (geen fokbonus of in een PowerHouse-team) min de veulens die al onderweg zijn. Is er geen stalplek meer, dan staat er: "De stal zit vol: geen plek voor nieuwe veulens. Even niet dekken, of ruim eerst op".
+
+## Versie 2026-12-15c
+- **Nieuw (optie): geen maximum drachtig per ras.** Onder "Dek elke merrie zodra ze kan" (⚙️ Instellingen → 🏠 Mijn stal) staat nu "Geen maximum drachtig per ras: stop pas als stal en wei vol raken". Staat die aan, dan telt "Max. drachtig tegelijk" per ras niet meer. De app laat dan iedereen dekken zolang stal + wei (min je noodplekken) plek hebben voor alle veulens die eraan komen. Zit het vol, dan staat er: "Stal en wei zitten vol: even niet dekken, of ruim eerst op". Merries op de Preferent-route gaan voor. Staat de optie uit, dan werkt alles zoals het was.
+
 ## Versie 2026-12-15b
 - **Dekplanner: "✅ Nu dekken".** Bovenaan de Dekplanner (per merrie) staat nu per ras welke merries je volgens je Stalplan nu mag dekken. 🏆 = Preferent-route (buiten de rondes), 🧬 = dek met een lijnmaker. Tik op een merrie en ze staat meteen gekozen, met de hengsten eronder. In de keuzelijst staat ✅ voor de merries die nu mogen.
 
