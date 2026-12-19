@@ -1,6 +1,9 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-19a
+- **Nieuw: 🏁 Afbouwen per ras.** Bij ⚙️ Instellingen → Rassen staat bij elk ras "Afbouwen: alles van dit ras mag weg". Zet je dat aan, dan komt elk paard van dat ras op Kan weg (drachtige merries na hun veulen), en de app stelt bij dat ras niets meer voor om te dekken. Je medaille bij Doelen blijft staan. Een paard dat je zelf op Houden hebt gezet, blijft. Weer uitzetten kan altijd.
+
 ## Versie 2026-12-18d
 - **Nieuw: rondje aan of uit.** Bij ⚙️ Instellingen → 💞 Dekken staat "Dekken in een rondje". Zet je die uit, dan blijven je stammen gewoon bestaan, maar ze staan naast elkaar in plaats van in een driehoek. Er staat dan geen "dekt stam X", geen pijlen en geen "past bij geen hele stam" meer. Wie er blijft of weg gaat, verandert er niet door. Standaard staat het rondje aan, zoals het was.
 - **Maximaal 3 stammen per ras** bij ⚙️ Instellingen → Rassen.
