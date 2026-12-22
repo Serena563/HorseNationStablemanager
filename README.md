@@ -1,6 +1,19 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-22b
+
+- Nieuw: keuze voor het uiterlijk van de app, bij ⚙️ Instellingen → 👁️ Weergave → Uiterlijk.
+  - **Klassiek**: de app zoals hij was (standaard, voor iedereen die niets kiest).
+  - **Zacht & warm**: lichte crème en olijfgroen, koppen in een sierlijke letter (Fraunces).
+  - **Nacht**: heel donker nachtblauw met gedempte kleuren, voor 's avonds of in bed. Groen, rood en blauw blijven herkenbaar.
+- Je keuze gaat mee met Dropbox en de back-up.
+- Dit is stap 1: kleuren en letters op alle pagina's. De nieuwe indeling per pagina (rasrondjes, labels, SDG in kleur) volgt.
+
+## Versie 2026-12-22a
+- **Twee tegenstrijdige teksten opgelost.** Staat de regel "Hengst die niet past bij je merries" uit, dan zegt het Stalplan bij een dekhengst niet meer "past bij geen hele stam" of "niet vrij voor je merries" (ook niet met het rondje aan). En bij een merrie die weg mag omdat haar stam vol is, staat nu gewoon wie de plek van die stam krijgt, in plaats van "die tellen niet als gewone fokmerrie".
+- Geen enkel oordeel (houden of weg) is veranderd.
+
 ## Versie 2026-12-19a
 - **Nieuw: 🏁 Afbouwen per ras.** Bij ⚙️ Instellingen → Rassen staat bij elk ras "Afbouwen: alles van dit ras mag weg". Zet je dat aan, dan komt elk paard van dat ras op Kan weg (drachtige merries na hun veulen), en de app stelt bij dat ras niets meer voor om te dekken. Je medaille bij Doelen blijft staan. Een paard dat je zelf op Houden hebt gezet, blijft. Weer uitzetten kan altijd.
 
