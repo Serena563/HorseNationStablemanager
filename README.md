@@ -1,6 +1,12 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23c
+
+- Fase-plan: een jonge merrie neemt de plek van een fokmerrie pas over als ze zelf gedekt kan worden (volgens je instelling "Melding ‘kan gedekt worden’ vanaf"). Tot dan blijft de oude fokmerrie en mag ze gewoon gedekt worden, zodat een stam nooit zonder merrie zit die gedekt kan worden.
+- Fase-plan: "onder het gemiddelde meteen weg" wacht ook tot de vervanger gedekt kan worden.
+- Fase-plan: de Preferent-merrie en haar familie nemen geen stamplek en geen fokmerrie-plek meer in.
+
 ## Versie 2026-12-23b
 
 - Nieuw (optie): **Fase-plan**. Aanzetten bij ⚙️ Instellingen → ⚖️ Regels houden & weg → "Fase-plan (1 merrie per stam)". Standaard uit: wie het niet aanzet, houdt de oude regels.
