@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23d
+
+- Fase-plan: hebben twee jonge merries uit dezelfde stam allebei kans op de plek, dan houdt de merrie die het eerst gedekt kan worden de plek vast. De merrie met de hoogste SDG neemt het pas over als ze zelf gedekt kan worden. Zo gaat een bijna dekklare merrie niet weg voor een veulen dat net geboren is.
+
 ## Versie 2026-12-23c
 
 - Fase-plan: een jonge merrie neemt de plek van een fokmerrie pas over als ze zelf gedekt kan worden (volgens je instelling "Melding ‘kan gedekt worden’ vanaf"). Tot dan blijft de oude fokmerrie en mag ze gewoon gedekt worden, zodat een stam nooit zonder merrie zit die gedekt kan worden.
