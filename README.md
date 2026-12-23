@@ -1,6 +1,15 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23k
+
+- Nieuwe Dekplanner per ras (💞 Dekken → Bekijk → "Dekplanner per ras (nieuw)"; op de telefoon de knop "Per ras"). Links de merries van het gekozen ras, op volgorde: nu dekken of kan gedekt worden, in training (met niveaus, promoties tot fokbonus en dagen tot je kunt dekken), drachtig (met door wie) of rust, en stopt of gaat weg. Rechts de hengsten voor de merrie die je aantikt, met sorteren, inteelt, dekgeld en Gedekt; die lijst scrolt los van de rest. Op de telefoon komt de hengstenlijst onder de merrie.
+- Dekplanner per merrie: Nu dekken staat er niet meer twee keer.
+
+## Versie 2026-12-23j
+
+- Dekken → Per ras en stam: een merrie op de Preferent-route die alleen meetelt en niet gedekt hoeft te worden, krijgt het label "telt mee · hoeft niet gedekt" in plaats van "wacht op dekgroep".
+
 ## Versie 2026-12-23i
 
 - Nieuw bij 💞 Dekken → Bekijk: "Per ras en stam". Bovenaan de rassen als tabjes, per stam de fokmerrie en wie erbij komt, met wat ze nu doen: nu dekken (met hengst en knop Gedekt), drachtig, rust, training (met dagen tot ze gedekt kan worden) of stopt. Daaronder de Preferent-route. De oude Dekplanner blijft bestaan; de app onthoudt welke je het laatst koos.
