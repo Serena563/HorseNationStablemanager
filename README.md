@@ -1,6 +1,11 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23g
+
+- Fase-plan: de oude fokmerrie wordt alleen nog gedekt als haar veulen er is voordat de vervanger zelf gedekt kan worden. Anders kan ze meteen weg.
+- Fase-plan: een merrie in een PowerHouse-team blijft tot haar vervanger klaar is, ook als "PowerHouse beschermt niet" aan staat.
+
 ## Versie 2026-12-23f
 
 - Fase-plan: kan de vervanger binnen je wachttijd zelf gedekt worden, dan heeft dekken van de oude merrie geen zin meer en kan ze meteen weg. Alleen een drachtige merrie of een merrie in een PowerHouse-team blijft tot de vervanger klaar is.
