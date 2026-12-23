@@ -1,6 +1,15 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23a
+
+- Nieuw (optie): **Stalplan per stam**. Zet het aan bij ⚙️ Instellingen → 👁️ Weergave → Stalplan per ras → Per stam.
+  - Elke stam krijgt een eigen kolom in zijn eigen kleur: fokmerries in de stal (met lege plekken en wie er straks bij komt), fokmerries buiten de stal, de dekhengst, de lijnhengst, de Preferent-route en wie er weg gaat.
+  - Paarden die bij geen stam horen, en lege plekken zonder opvolger, staan in een apart blok "Zonder stam of nog vrij".
+  - Op de telefoon staan de stammen onder elkaar.
+  - Staat de optie uit (standaard), dan blijft het Stalplan zoals het was.
+- Nacht: de stamkleuren blijven nu hun eigen kleur houden.
+
 ## Versie 2026-12-22b
 
 - Nieuw: keuze voor het uiterlijk van de app, bij ⚙️ Instellingen → 👁️ Weergave → Uiterlijk.

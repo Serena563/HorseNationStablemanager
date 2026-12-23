@@ -2719,6 +2719,22 @@ body.nav-hide .hn-navwrap{transform:translateY(-110%)}
 .stam-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}.stam-c{flex:1 1 150px;min-width:0;text-align:left;background:var(--card,#fff);border:2px solid;border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px}.stam-c.on{box-shadow:0 0 0 3px rgba(86,103,51,.25)}.stam-c-h{display:flex;align-items:center;gap:6px}.stam-c-h b{font-size:15px}.stam-c-s{font-size:13px;color:#5f5749}.stam-c-n{font-size:12px;color:#6b6355}
 .set-afb{display:block;margin:6px 0 8px;padding:8px 10px;background:#f7efe4;border-radius:10px}
 </style>
+<style id="hn-stamcol">
+.sk-intro{margin:6px 0 8px}
+.sk-row{display:flex;gap:12px;align-items:flex-start}
+.sk-col{flex:1;min-width:0;border:2px solid var(--border);border-radius:16px;padding:12px 12px 14px;background:color-mix(in srgb,var(--sk,#888) 7%,var(--bg-panel))}
+.sk-loose{margin-top:12px;background:var(--bg-panel);border-style:dashed}
+.sk-h{display:flex;align-items:center;gap:7px;font-size:17px}
+.sk-h b{font-size:18px}
+.sk-sub{margin-top:2px}
+.sk-col .pc-det{font-size:12.5px}
+.sk-col .sp-lab{margin:12px 0 6px}
+.sk-col .sp-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.sk-none{border:2px dashed var(--sk,var(--border));border-radius:10px;padding:8px 10px;background:var(--bg-panel)}
+.sk-weg{color:var(--danger,#b8352b)}
+html[data-hn-theme] .sk-h b{font-family:Fraunces,Georgia,serif;font-weight:600}
+@media (max-width:760px){.sk-row{flex-direction:column}.sk-col{width:100%;box-sizing:border-box}}
+</style>
 <style id="hn-themes">
 /* Thema's: warm en nacht (gegenereerd) */
 
@@ -3059,12 +3075,6 @@ html[data-hn-theme="nacht"] .stam-c.on{box-shadow:0 0 0 3px rgba(101,118,65,.25)
 html[data-hn-theme="nacht"] .stam-c-s{color:#9fa8b9}
 html[data-hn-theme="nacht"] .stam-c-n{color:#9aa3b6}
 html[data-hn-theme="nacht"] .set-afb{background:#261d10}
-html[data-hn-theme="nacht"] [style*="background: rgb(15, 110, 86)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(15, 110, 86)"]{background-color:#209779 !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(15, 110, 86)"],html[data-hn-theme="nacht"] [style*="; color: rgb(15, 110, 86)"]{color:#7ad8c1 !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(15, 110, 86)"],html[data-hn-theme="nacht"] [style*="dashed rgb(15, 110, 86)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(15, 110, 86)"]{border-color:#30a688 !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(29, 158, 117)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(29, 158, 117)"]{background-color:#26926f !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(29, 158, 117)"],html[data-hn-theme="nacht"] [style*="; color: rgb(29, 158, 117)"]{color:#6ed5b4 !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(29, 158, 117)"],html[data-hn-theme="nacht"] [style*="dashed rgb(29, 158, 117)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(29, 158, 117)"]{border-color:#30a681 !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(38, 35, 32)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(38, 35, 32)"]{background-color:#141922 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(38, 35, 32)"],html[data-hn-theme="nacht"] [style*="; color: rgb(38, 35, 32)"]{color:#b4bbc9 !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(38, 35, 32)"],html[data-hn-theme="nacht"] [style*="dashed rgb(38, 35, 32)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(38, 35, 32)"]{border-color:#746b62 !important}
@@ -3074,9 +3084,6 @@ html[data-hn-theme="nacht"] [style*="solid rgb(47, 125, 67)"],html[data-hn-theme
 html[data-hn-theme="nacht"] [style*="background: rgb(53, 122, 65)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(53, 122, 65)"]{background-color:#3d7b48 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(53, 122, 65)"],html[data-hn-theme="nacht"] [style*="; color: rgb(53, 122, 65)"]{color:#7fc78b !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(53, 122, 65)"],html[data-hn-theme="nacht"] [style*="dashed rgb(53, 122, 65)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(53, 122, 65)"]{border-color:#419550 !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(55, 138, 221)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(55, 138, 221)"]{background-color:#317cc7 !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(55, 138, 221)"],html[data-hn-theme="nacht"] [style*="; color: rgb(55, 138, 221)"]{color:#5d96d0 !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(55, 138, 221)"],html[data-hn-theme="nacht"] [style*="dashed rgb(55, 138, 221)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(55, 138, 221)"]{border-color:#273849 !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(63, 158, 107)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(63, 158, 107)"]{background-color:#3f8861 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(63, 158, 107)"],html[data-hn-theme="nacht"] [style*="; color: rgb(63, 158, 107)"]{color:#73c79a !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(63, 158, 107)"],html[data-hn-theme="nacht"] [style*="dashed rgb(63, 158, 107)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(63, 158, 107)"]{border-color:#3f9e6b !important}
@@ -3089,18 +3096,9 @@ html[data-hn-theme="nacht"] [style*="solid rgb(90, 98, 112)"],html[data-hn-theme
 html[data-hn-theme="nacht"] [style*="background: rgb(91, 107, 58)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(91, 107, 58)"]{background-color:#647345 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(91, 107, 58)"],html[data-hn-theme="nacht"] [style*="; color: rgb(91, 107, 58)"]{color:#aebf89 !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(91, 107, 58)"],html[data-hn-theme="nacht"] [style*="dashed rgb(91, 107, 58)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(91, 107, 58)"]{border-color:#768b4b !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(99, 153, 34)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(99, 153, 34)"]{background-color:#608d2a !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(99, 153, 34)"],html[data-hn-theme="nacht"] [style*="; color: rgb(99, 153, 34)"]{color:#a6d56e !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(99, 153, 34)"],html[data-hn-theme="nacht"] [style*="dashed rgb(99, 153, 34)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(99, 153, 34)"]{border-color:#71a630 !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(113, 84, 158)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(113, 84, 158)"]{background-color:#675189 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(113, 84, 158)"],html[data-hn-theme="nacht"] [style*="; color: rgb(113, 84, 158)"]{color:#947cb9 !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(113, 84, 158)"],html[data-hn-theme="nacht"] [style*="dashed rgb(113, 84, 158)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(113, 84, 158)"]{border-color:#71549e !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(127, 119, 221)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(127, 119, 221)"]{background-color:#665dcb !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(127, 119, 221)"],html[data-hn-theme="nacht"] [style*="; color: rgb(127, 119, 221)"]{color:#8881d3 !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(127, 119, 221)"],html[data-hn-theme="nacht"] [style*="dashed rgb(127, 119, 221)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(127, 119, 221)"]{border-color:#252340 !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(133, 79, 11)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(133, 79, 11)"]{background-color:#9e631a !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(133, 79, 11)"],html[data-hn-theme="nacht"] [style*="; color: rgb(133, 79, 11)"]{color:#d7ac76 !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(133, 79, 11)"],html[data-hn-theme="nacht"] [style*="dashed rgb(133, 79, 11)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(133, 79, 11)"]{border-color:#a67230 !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(136, 135, 128)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(136, 135, 128)"]{background-color:#05070b !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(136, 135, 128)"],html[data-hn-theme="nacht"] [style*="; color: rgb(136, 135, 128)"]{color:#8a95aa !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(136, 135, 128)"],html[data-hn-theme="nacht"] [style*="dashed rgb(136, 135, 128)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(136, 135, 128)"]{border-color:#2b3548 !important}
@@ -3110,9 +3108,6 @@ html[data-hn-theme="nacht"] [style*="solid rgb(138, 107, 191)"],html[data-hn-the
 html[data-hn-theme="nacht"] [style*="background: rgb(138, 133, 120)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(138, 133, 120)"]{background-color:#05070b !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(138, 133, 120)"],html[data-hn-theme="nacht"] [style*="; color: rgb(138, 133, 120)"]{color:#8b96ab !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(138, 133, 120)"],html[data-hn-theme="nacht"] [style*="dashed rgb(138, 133, 120)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(138, 133, 120)"]{border-color:#2c3649 !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(153, 53, 86)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(153, 53, 86)"]{background-color:#833650 !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(153, 53, 86)"],html[data-hn-theme="nacht"] [style*="; color: rgb(153, 53, 86)"]{color:#ce718f !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(153, 53, 86)"],html[data-hn-theme="nacht"] [style*="dashed rgb(153, 53, 86)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(153, 53, 86)"]{border-color:#9f3759 !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(154, 146, 127)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(154, 146, 127)"]{background-color:#06080d !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(154, 146, 127)"],html[data-hn-theme="nacht"] [style*="; color: rgb(154, 146, 127)"]{color:#7a879f !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(154, 146, 127)"],html[data-hn-theme="nacht"] [style*="dashed rgb(154, 146, 127)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(154, 146, 127)"]{border-color:#2a3346 !important}
@@ -3137,21 +3132,12 @@ html[data-hn-theme="nacht"] [style*="solid rgb(179, 138, 18)"],html[data-hn-them
 html[data-hn-theme="nacht"] [style*="background: rgb(184, 53, 43)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(184, 53, 43)"]{background-color:#9c3830 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(184, 53, 43)"],html[data-hn-theme="nacht"] [style*="; color: rgb(184, 53, 43)"]{color:#d36e66 !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(184, 53, 43)"],html[data-hn-theme="nacht"] [style*="dashed rgb(184, 53, 43)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(184, 53, 43)"]{border-color:#b03c33 !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(186, 117, 23)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(186, 117, 23)"]{background-color:#9c6820 !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(186, 117, 23)"],html[data-hn-theme="nacht"] [style*="; color: rgb(186, 117, 23)"]{color:#d4a76a !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(186, 117, 23)"],html[data-hn-theme="nacht"] [style*="dashed rgb(186, 117, 23)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(186, 117, 23)"]{border-color:#a67430 !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(192, 96, 106)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(192, 96, 106)"]{background-color:#b0545d !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(192, 96, 106)"],html[data-hn-theme="nacht"] [style*="; color: rgb(192, 96, 106)"]{color:#b66a72 !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(192, 96, 106)"],html[data-hn-theme="nacht"] [style*="dashed rgb(192, 96, 106)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(192, 96, 106)"]{border-color:#45292c !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(192, 138, 30)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(192, 138, 30)"]{background-color:#a27926 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(192, 138, 30)"],html[data-hn-theme="nacht"] [style*="; color: rgb(192, 138, 30)"]{color:#d3af67 !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(192, 138, 30)"],html[data-hn-theme="nacht"] [style*="dashed rgb(192, 138, 30)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(192, 138, 30)"]{border-color:#ac8332 !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(212, 83, 126)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(212, 83, 126)"]{background-color:#c34670 !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(212, 83, 126)"],html[data-hn-theme="nacht"] [style*="; color: rgb(212, 83, 126)"]{color:#c76082 !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(212, 83, 126)"],html[data-hn-theme="nacht"] [style*="dashed rgb(212, 83, 126)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(212, 83, 126)"]{border-color:#472631 !important}
-html[data-hn-theme="nacht"] [style*="background: rgb(216, 90, 48)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(216, 90, 48)"]{background-color:#bc5432 !important}
-html[data-hn-theme="nacht"] [style^="color: rgb(216, 90, 48)"],html[data-hn-theme="nacht"] [style*="; color: rgb(216, 90, 48)"]{color:#d17c5f !important}
-html[data-hn-theme="nacht"] [style*="solid rgb(216, 90, 48)"],html[data-hn-theme="nacht"] [style*="dashed rgb(216, 90, 48)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(216, 90, 48)"]{border-color:#4b3128 !important}
 html[data-hn-theme="nacht"] [style*="background: rgb(217, 242, 227)"],html[data-hn-theme="nacht"] [style*="background-color: rgb(217, 242, 227)"]{background-color:#102318 !important}
 html[data-hn-theme="nacht"] [style^="color: rgb(217, 242, 227)"],html[data-hn-theme="nacht"] [style*="; color: rgb(217, 242, 227)"]{color:#c6e6d3 !important}
 html[data-hn-theme="nacht"] [style*="solid rgb(217, 242, 227)"],html[data-hn-theme="nacht"] [style*="dashed rgb(217, 242, 227)"],html[data-hn-theme="nacht"] [style*="border-color: rgb(217, 242, 227)"]{border-color:#1a2f22 !important}
@@ -4851,7 +4837,7 @@ function hnHard(act,sp,rassen,map,LIM,own){var TD=hnToday(),by={},R={};LIM=LIM||
  return{by:by,R:R,allowIds:allowIds,fireIds:fireIds,plan:plan}}
 function hnHardNext(ras,k){var A=hnAdviceCached(),X=A&&A.hard&&A.hard.R[ras],r=Object.assign({},hnSP().ronde||{});r[k]=X?(X.cur+1)%X.ng:(+r[k]||0)+1;hnSPSave({ronde:r})}
 function hnUIRaw(){var n=HN_ACT.names;if(!n){try{n=JSON.parse(localStorage.getItem("hn-names-v1")||"{}")}catch(e){n={}}}return(n&&n.stalplan&&n.stalplan.ui)||{}}
-function hnUI(){var o=hnUIRaw();return{sex:o.sex||"sym",compact:o.compact!==!1,dot:o.dot!==!1,abc:o.abc!==!1,thema:o.thema==="warm"||o.thema==="nacht"?o.thema:"klassiek"}}
+function hnUI(){var o=hnUIRaw();return{sex:o.sex||"sym",compact:o.compact!==!1,dot:o.dot!==!1,abc:o.abc!==!1,thema:o.thema==="warm"||o.thema==="nacht"?o.thema:"klassiek",perStam:o.perStam===!0}}
 function hnSubSortMode(gid){var r=hnUIRaw(),m=gid&&r.grpSort?r.grpSort[gid]:"";return m==="sdg"||m==="abc"||m==="eigen"||m==="ras"?m:"abc"}
 function hnSubSortSet(gid,v){var o=Object.assign({},hnUIRaw().grpSort);o[gid]=v;hnUISet("grpSort",o)}
 function hnAnySorted(gs){return(gs||[]).some(function(g){return hnSubSortMode(g.id)!=="eigen"})}
@@ -4937,7 +4923,7 @@ function HnSettingsTab(props){var DSK=hnDesk(),SF=DSK?HnSetSec:HnFold,sst=z.useS
    kw("ph","PowerHouse","wedstrijdpaarden; letters erachter (bijv. ‘PowerHouse D’) kiezen de discipline"),kw("sale","Verkoop","groep voor paarden die weggaan")),
   HnE(SF,{sel:SEL,id:"set-plak",cls:"set-fold",def:!1,head:"📋 Plakvlak",sub:"Wat de app doet als je je stal (Mijn stal) plakt."},HnE("div",{className:"set-row"},HnE("div",{className:"set-l"},HnE("b",null,"Nieuwe paarden van je stal"),HnE("div",{className:"pc-det"},"Waar paarden in je Kladblok komen als je de pagina Mijn stal plakt. Geldt niet voor Merrie dekken of de stamboom: die paarden komen alleen in je database.")),HnE(HnPlakPlaats,{label:" "})),HnE("p",{className:"ras-hint"},HN_PLAK_TXT[hnPlakMode()]),HnE(HnStalNamen,null)),
   HnE(SF,{sel:SEL,id:"set-ui",cls:"set-fold",def:!1,head:"👁️ Weergave"},
-   row("Uiterlijk","Klassiek is de app zoals hij was. Zacht & warm en Nacht zijn de nieuwe looks; Nacht is extra donker, voor 's avonds of in bed.",[opt("thema","klassiek","Klassiek"),opt("thema","warm","Zacht & warm"),opt("thema","nacht","Nacht")]),    row("Geslacht tonen als","In het Kladblok en het Stalplan.",[opt("sex","sym","♂ / ♀"),opt("sex","hm","H / M")]),
+   row("Stalplan per ras","Per stam zet je stammen naast elkaar: per stam zie je de merries, de dekhengst, wie er straks bij komt, de Preferent-route en wie er weg gaat.",[opt("perStam",!1,"Per plek (zoals het was)"),opt("perStam",!0,"Per stam")]),    row("Uiterlijk","Klassiek is de app zoals hij was. Zacht & warm en Nacht zijn de nieuwe looks; Nacht is extra donker, voor 's avonds of in bed.",[opt("thema","klassiek","Klassiek"),opt("thema","warm","Zacht & warm"),opt("thema","nacht","Nacht")]),    row("Geslacht tonen als","In het Kladblok en het Stalplan.",[opt("sex","sym","♂ / ♀"),opt("sex","hm","H / M")]),
    row("Kladblok compact","Één regel per paard.",[opt("compact",!0,"Aan"),opt("compact",!1,"Uit")]),
    row("Stipje van de streep","In het Kladblok: groen blijft, rood onder de streep, paars vers bloed.",[opt("dot",!0,"Aan"),opt("dot",!1,"Uit")])),
   HnE(SF,{sel:SEL,id:"set-bk",cls:"set-fold",def:!1,head:"💾 Back-up & Dropbox",sub:"Je gegevens bewaren en op al je apparaten gebruiken."},
@@ -5119,17 +5105,49 @@ function HnHardRas(props){var rs=z.useState(hnLsGet("hn-sp-ras","")),selR=rs[0],
  var chips=function(L,f){return HnE("div",{className:"sp-chips"},L.map(function(h){var b=stc(h);return HnE("button",{key:h.id,type:"button",className:"sp-chip",style:{borderColor:b?b.c:"var(--border)"},onClick:function(){open(h)}},h.name,hnEmoSpan(h),f?HnE("span",{className:"pc-det"}," "+f(h)):null)}))};
  var prefL=X.prefP.filter(function(h){return(X.PFM||[]).indexOf(h)<0}).concat(X.Pk),under=X.Mo.concat(X.Ho,X.Ow,X.warn),PH=A.byCat("ph",r);
  var cnt=function(n,t){return HnE("span",{className:"hr-cnt"+(n>t?" over":n===t?" full":"")},n+"/"+t)};
+ var SKV=null;if(RON&&RON.hoofd&&RON.stams.length&&hnUI().perStam){try{
+  var keys={},byC={};RON.stams.forEach(function(s){keys[s.key]=1;byC[s.c]=s.key});var SK=function(h){var b=stc(h);if(b&&keys[b.root])return b.root;var m=RON.memb?RON.memb(h):"";if(m&&keys[m])return m;if(b&&byC[b.c])return byC[b.c];var x=h;for(var i=0;i<8;i++){var d=null;try{d=hnPar(x,"dam",A.map)}catch(e){}if(!d)break;if(keys[d.id?"id:"+d.id:""])return"id:"+d.id;var bd=stc(d);if(bd&&keys[bd.root])return bd.root;if(bd&&byC[bd.c])return byC[bd.c];x=d}return""};
+  var mine=function(L,k){return(L||[]).filter(function(h){return SK(h)===k})},loose=function(L){return(L||[]).filter(function(h){return!keys[SK(h)]})};
+  var dashSeat=function(h,lab){return HnE("div",{key:"d"+h.id,className:"sp-seat e",style:{borderColor:(stc(h)||{}).c||"var(--border)"},role:"button",tabIndex:0,onClick:function(){open(h)}},HnE("div",{className:"sp-in"},HnE("div",{className:"pc-det"},lab)),HnE("div",{className:"sp-nx warn"},"komt erbij: ",HnE("b",null,h.name)))};
+  var prefF=function(h){return h._prefVia?"🏆 "+h._prefVia.name+(hnRank(h.predicaat)>=0?" ✓":" → Ster"):h._prefOf?"🏆 "+h._prefOf.name+(hnRank(h.predicaat)>=2?" ✓":" → Elite"):X.PI&&X.PI[h.id]?"🏆 "+X.PI[h.id].elite+"/3":""};
+  var wegF=function(h){var pr=hnPreg(h,TD),bd=pr&&h.bevallingsdatum?String(h.bevallingsdatum).slice(8,10)+"-"+String(h.bevallingsdatum).slice(5,7):"";return pr?"🤰"+(bd?" na "+bd:""):""};
+  var lab=function(t){return HnE("div",{className:"sp-lab"},t)};
+  var col=function(s){var k=s.key,fm=mine(fmF,k),ff=mine(fillF,k),hk=mine(X.Hk,k),fh=mine(fillH,k),pr=mine(prefL,k),wg=mine(under,k),lh=mine(X.Lh,k);
+   var idIn=function(L,m){return(L||[]).some(function(x){return x.id===m.id})};var elders=(s.leeg?[]:s.mares).filter(function(m){return!idIn(fmF,m)&&!idIn(fillF,m)&&!idIn(pr,m)&&!idIn(wg,m)&&!idIn(under,m)&&!idIn(X.Hk,m)});
+   var nF=fm.length+elders.length,hn=hk.map(function(h){return h.name});
+   return HnE("section",{key:k,className:"sk-col",style:{borderColor:s.c,"--sk":s.c}},
+    HnE("div",{className:"sk-h"},HnE("span",{className:"lf-dot",style:{background:s.c}}),HnE("b",null,s.short),s.em?HnE("span",null," "+s.em):null),
+    HnE("div",{className:"pc-det sk-sub"},(s.leeg?"nog geen fokmerrie":nF+" fokmerrie"+(nF===1?"":"s"))+" · hengst: "+(hn.length?hn.join(", "):"geen eigen hengst")),
+    lab("Fokmerries in de stal · "+fm.length),
+    fm.length||ff.length?HnE("div",{className:"sp-grid"},fm.map(function(h){return seat(h,{tags:mTags(h),nx:nxOf(h),nxc:h._replBy?"warn":""})}),ff.map(function(h){return dashSeat(h,"lege plek")})):HnE("div",{className:"pc-det"},"geen"),
+    elders.length?HnE(z.Fragment,null,lab("Fokmerries buiten de stal · "+elders.length),chips(elders),HnE("div",{className:"pc-det"},"tellen niet mee voor je stalplekken")):null,
+    lab("Dekhengst"),hk.length||fh.length?HnE("div",{className:"sp-grid"},hk.map(function(h){var q=hNx(h),t=[];if(h._replSoon)t.push(tag("stopt","warn"));if(X.PI&&X.PI[h.id]&&hnPrefOn(h))t.push(tag("🏆 "+X.PI[h.id].elite+"/3",""));return seat(h,{tags:t,nx:q.n,nxc:q.c})}),fh.map(function(h){return dashSeat(h,"lege plek")})):HnE("div",{className:"pc-det sk-none"},"Geen eigen hengst. Deze stam dekt met een hengst van buiten of van een andere stam."),
+    lh.length?HnE(z.Fragment,null,lab("Lijnhengst"),chips(lh,function(h){return"🧬 voor "+h._lijnFor.length+" merrie"+(h._lijnFor.length===1?"":"s")})):null,
+    pr.length?HnE(z.Fragment,null,lab("Preferent-route · "+pr.length),chips(pr,prefF)):null,
+    wg.length?HnE(z.Fragment,null,HnE("div",{className:"sp-lab sk-weg"},"Gaat weg · "+wg.length),chips(wg,wegF)):null)};
+  var lF=loose(fmF),lFf=loose(fillF),lH=loose(X.Hk),lHf=loose(fillH),lP=loose(prefL),lW=loose(under),lL=loose(X.Lh),freeF=Math.max(0,emptyF-fillF.length),freeH=Math.max(0,emptyH-fillH.length);
+  var anyLoose=lF.length+lFf.length+lH.length+lHf.length+lP.length+lW.length+lL.length+freeF+freeH;
+  SKV=HnE(z.Fragment,null,HnE("div",{className:"pc-det sk-intro"},"Elke kolom is één stam. Alles wat bij die stam hoort staat eronder."),
+   HnE("div",{className:"sk-row"},RON.stams.map(col)),
+   anyLoose?HnE("section",{className:"sk-col sk-loose"},HnE("div",{className:"sk-h"},HnE("b",null,"Zonder stam of nog vrij")),
+    freeF||freeH?HnE("div",{className:"pc-det"},[freeF?freeF+" lege fokmerrie-plek"+(freeF===1?"":"ken"):"",freeH?freeH+" lege hengsten-plek"+(freeH===1?"":"ken"):""].filter(Boolean).join(" · ")+" nog zonder opvolger"):null,
+    lF.length||lFf.length?HnE(z.Fragment,null,lab("Fokmerries"),HnE("div",{className:"sp-grid"},lF.map(function(h){return seat(h,{tags:mTags(h),nx:nxOf(h),nxc:h._replBy?"warn":""})}),lFf.map(function(h){return dashSeat(h,"lege plek")}))):null,
+    lH.length||lHf.length?HnE(z.Fragment,null,lab("Hengsten"),HnE("div",{className:"sp-grid"},lH.map(function(h){var q=hNx(h),t=[tag("stamvrij","")];if(h._replSoon)t.push(tag("stopt","warn"));return seat(h,{tags:t,nx:q.n,nxc:q.c})}),lHf.map(function(h){return dashSeat(h,"lege plek")}))):null,
+    lL.length?HnE(z.Fragment,null,lab("Lijnhengst"),chips(lL,function(h){return"🧬 voor "+h._lijnFor.length+" merrie"+(h._lijnFor.length===1?"":"s")})):null,
+    lP.length?HnE(z.Fragment,null,lab("Preferent-route"),chips(lP,prefF)):null,
+    lW.length?HnE(z.Fragment,null,HnE("div",{className:"sp-lab sk-weg"},"Gaat weg"),chips(lW,wegF)):null):null)}catch(e){SKV=null}}
  var popH=pop?A.all.find(function(h){return h.id===pop}):null,popA=popH?A.advice.find(function(a){return a.h.id===pop}):null;
  return HnE("div",{className:"sp-ras"},
   HnE("div",{className:"ln-rchips"},rassen.map(function(q){var d=dotOf(q);return HnE("button",{key:q,type:"button",className:"ln-rc"+(q===r?" on":""),onClick:function(){setSelR(q);hnLsSet("hn-sp-ras",q)}},q,d?HnE("span",{className:"ln-rd "+d}):null)})),
   HnE("div",{className:"pc-det sp-rlg"},"groen stipje = nu dekken · rood = meer drachtig dan je maximum"),
   HnE("div",{className:"sp-rhead"},HnE("b",{className:"hr-rn"},r,X.afbouw?HnE("span",{className:"pc-det"}," \uD83C\uDFC1 afbouwen"):null),HnE("span",{className:"hr-sum"},HnE("span",null,"♀ ",cnt(fmF.length,T.m)),HnE("span",null,"♂ ",cnt(X.Hk.length,T.h)),HnE("span",null,"🤰 ",X.ruimte?String(X.preg.length):cnt(X.preg.length,X.d)))),
-  RON&&RON.hoofd&&RON.stams.length&&RON.off?HnE("div",{className:"sp-ron"},HnE(HnStamRow,{R:RON,sel:null,onSel:function(){window.dispatchEvent(new CustomEvent("hn-nav",{detail:"lijnen"}))}})):RON&&RON.hoofd&&RON.stams.length?HnE("div",{className:"sp-ron"},HnE(HnRondjeSvg,{R:RON,sel:null,onSel:function(){window.dispatchEvent(new CustomEvent("hn-nav",{detail:"lijnen"}))}}),HnE("div",{className:"pc-det"},RON.stams.filter(function(s){return s.asg}).length+" van "+RON.stams.length+" stammen wordt gedekt door een eigen hengst. Een hengst dekt de stam die na de zijne komt. Tik op een stam voor de stamboom.")):null,
+  SKV?null:RON&&RON.hoofd&&RON.stams.length&&RON.off?HnE("div",{className:"sp-ron"},HnE(HnStamRow,{R:RON,sel:null,onSel:function(){window.dispatchEvent(new CustomEvent("hn-nav",{detail:"lijnen"}))}})):RON&&RON.hoofd&&RON.stams.length?HnE("div",{className:"sp-ron"},HnE(HnRondjeSvg,{R:RON,sel:null,onSel:function(){window.dispatchEvent(new CustomEvent("hn-nav",{detail:"lijnen"}))}}),HnE("div",{className:"pc-det"},RON.stams.filter(function(s){return s.asg}).length+" van "+RON.stams.length+" stammen wordt gedekt door een eigen hengst. Een hengst dekt de stam die na de zijne komt. Tik op een stam voor de stamboom.")):null,
+  SKV||HnE(z.Fragment,null,
   HnE("div",{className:"sp-lab"},"Fokmerrie-plekken · "+fmF.length+" van "+T.m),HnE("div",{className:"sp-grid"},mSeats),
   HnE("div",{className:"sp-lab"},"Hengsten-plekken · "+X.Hk.length+" van "+T.h+(RON&&RON.hoofd&&!RON.off?" · elke hengst dekt één stam":"")),HnE("div",{className:"sp-grid"},hSeats),
   X.Lh&&X.Lh.length?HnE(z.Fragment,null,HnE("div",{className:"sp-lab"},"Lijnhengst"),chips(X.Lh,function(h){return"🧬 voor "+h._lijnFor.length+" merrie"+(h._lijnFor.length===1?"":"s")})):null,
   prefL.length?HnE(z.Fragment,null,HnE("div",{className:"sp-lab"},"Preferent-route · blijven tot de stammerrie Preferent is"),chips(prefL,function(h){return h._prefVia?"🏆 "+h._prefVia.name+(hnRank(h.predicaat)>=0?" ✓":" → Ster"):h._prefOf?"🏆 "+h._prefOf.name+(hnRank(h.predicaat)>=2?" ✓":" → Elite"):X.PI&&X.PI[h.id]?"🏆 "+X.PI[h.id].elite+"/3":""})):null,
-  under.length?HnE(z.Fragment,null,HnE("div",{className:"sp-lab"},"Gaat weg"),chips(under,function(h){var pr=hnPreg(h,TD),bd=pr&&h.bevallingsdatum?String(h.bevallingsdatum).slice(8,10)+"-"+String(h.bevallingsdatum).slice(5,7):"";return pr?"🤰"+(bd?" na "+bd:""):""})):null,
+  under.length?HnE(z.Fragment,null,HnE("div",{className:"sp-lab"},"Gaat weg"),chips(under,function(h){var pr=hnPreg(h,TD),bd=pr&&h.bevallingsdatum?String(h.bevallingsdatum).slice(8,10)+"-"+String(h.bevallingsdatum).slice(5,7):"";return pr?"🤰"+(bd?" na "+bd:""):""})):null),
   PH.length?HnE(z.Fragment,null,HnE("div",{className:"sp-lab"},"PowerHouse (niet in de fokdienst)"),chips(PH)):null,
   props.dek(r,X),
   popH?HnE(HnPop,{title:popH.name,sub:hnMSub(popH),onClose:function(){setPop(null)}},
@@ -5651,7 +5669,7 @@ function hnPlanKids(P,all){var sts=P.stal?[P.stal]:[],find=function(nm,own){var 
  var gone=[];if(P.gender==="H"){var hk2=[Se(pn)].concat(par?[Se(xt(par))]:[]),still=mine.map(function(r){return r.h.id});all.forEach(function(m){if(m.inStal&&m.gender!=="H"&&(m.gedekt||m.echoPositief)&&hk2.indexOf(Se(m.gedektMet||""))>=0&&m.bevallingsdatum&&m.bevallingsdatum>hnToday()&&still.indexOf(m.id)<0)gone.push({h:m,patch:{gedekt:!1,echoPositief:!1,bevallingsdatum:"",gedektMet:""}})})}
  var pp=null;if(par){var old=JSON.stringify(par.hnVerwacht||[]),nw=JSON.stringify(others);if(old!==nw)pp={hnVerwacht:others,hnVerwachtDatum:hnToday()}}
  return{par:par,pn:pn,rows:rows,mine:mine,others:others,pp:pp,gone:gone}}
-var HN_VERSION="2026-12-22b";
+var HN_VERSION="2026-12-23a";
 var HN_LZ=(function(){var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 ;return LZString})();
 
