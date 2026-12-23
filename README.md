@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23e
+
+- Fase-plan: je wachttijd voor een vervanger (⚙️ Instellingen → Mijn stal) telt weer mee. Kan de vervanger binnen die tijd zelf gedekt worden, dan dek je de oude merrie niet meer. Ze blijft tot de vervanger gedekt kan worden, zodat haar stam niet leeg staat, en gaat dan weg. Duurt het langer, dan mag ze nog gedekt worden.
+
 ## Versie 2026-12-23d
 
 - Fase-plan: hebben twee jonge merries uit dezelfde stam allebei kans op de plek, dan houdt de merrie die het eerst gedekt kan worden de plek vast. De merrie met de hoogste SDG neemt het pas over als ze zelf gedekt kan worden. Zo gaat een bijna dekklare merrie niet weg voor een veulen dat net geboren is.
