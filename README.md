@@ -1,6 +1,16 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23i
+
+- Nieuw bij 💞 Dekken → Bekijk: "Per ras en stam". Bovenaan de rassen als tabjes, per stam de fokmerrie en wie erbij komt, met wat ze nu doen: nu dekken (met hengst en knop Gedekt), drachtig, rust, training (met dagen tot ze gedekt kan worden) of stopt. Daaronder de Preferent-route. De oude Dekplanner blijft bestaan; de app onthoudt welke je het laatst koos.
+- Jonge merries volgen nu overal je instelling "Melding ‘kan gedekt worden’ vanaf": ze gaan mee in de dekgroep, krijgen het advies 🔥 en (met automatische status) zelf 🔥 zodra ze gedekt kunnen worden, en niet pas bij volle fokbonus.
+
+## Versie 2026-12-23h
+
+- Nieuwe keuze bij ⚙️ Weergave → "Dracht en dekken": Samen (zoals het was) of Apart. Bij Apart toont Drachtig alleen de drachtige merries en daaronder de merries die rusten na een bevalling. Nu dekken en de uitleg over de fokbonus staan dan bij 💞 Dekken.
+- Fase-plan: een dekgroep toont bij een merrie die niet meer gedekt wordt de echte reden ("wordt niet meer gedekt: … neemt haar plek over") in plaats van "rust na bevalling".
+
 ## Versie 2026-12-23g
 
 - Fase-plan: de oude fokmerrie wordt alleen nog gedekt als haar veulen er is voordat de vervanger zelf gedekt kan worden. Anders kan ze meteen weg.
