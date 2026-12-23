@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23f
+
+- Fase-plan: kan de vervanger binnen je wachttijd zelf gedekt worden, dan heeft dekken van de oude merrie geen zin meer en kan ze meteen weg. Alleen een drachtige merrie of een merrie in een PowerHouse-team blijft tot de vervanger klaar is.
+
 ## Versie 2026-12-23e
 
 - Fase-plan: je wachttijd voor een vervanger (⚙️ Instellingen → Mijn stal) telt weer mee. Kan de vervanger binnen die tijd zelf gedekt worden, dan dek je de oude merrie niet meer. Ze blijft tot de vervanger gedekt kan worden, zodat haar stam niet leeg staat, en gaat dan weg. Duurt het langer, dan mag ze nog gedekt worden.
