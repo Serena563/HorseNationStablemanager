@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23l
+
+- Dekplanner per ras: rechts nu een korte hengstenlijst, één regel per hengst (eigen of buiten met dekgeld, verwacht veulen, inteelt, Gedekt). De keuzes (sorteren, alleen eigen ras, familie verbergen, maximaal dekgeld) staan in een klein vak onder de merries. Geen lange uitleg meer in dit scherm; werkt ook op een smal scherm.
+
 ## Versie 2026-12-23k
 
 - Nieuwe Dekplanner per ras (💞 Dekken → Bekijk → "Dekplanner per ras (nieuw)"; op de telefoon de knop "Per ras"). Links de merries van het gekozen ras, op volgorde: nu dekken of kan gedekt worden, in training (met niveaus, promoties tot fokbonus en dagen tot je kunt dekken), drachtig (met door wie) of rust, en stopt of gaat weg. Rechts de hengsten voor de merrie die je aantikt, met sorteren, inteelt, dekgeld en Gedekt; die lijst scrolt los van de rest. Op de telefoon komt de hengstenlijst onder de merrie.
