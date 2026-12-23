@@ -1,6 +1,15 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-23b
+
+- Nieuw (optie): **Fase-plan**. Aanzetten bij ⚙️ Instellingen → ⚖️ Regels houden & weg → "Fase-plan (1 merrie per stam)". Standaard uit: wie het niet aanzet, houdt de oude regels.
+  - Elk ras krijgt 3 stammen (instelbaar 1–3) met elk 1 fokmerrie, en 2 of 3 dekhengsten.
+  - Per ras een fase (bij Rassen): 🌱 Opbouwen, 🏆 Preferent-route (waarschuwing bij meer dan 2 rassen) of 🏁 Afbouwen (met "merries houden bij afbouwen").
+  - Alleen rassen in de fase Preferent-route krijgen de Preferent-bescherming. De Preferent-merrie en haar familie nemen geen stamplek en geen fokmerrie-plek in.
+  - Een merrie die vervangen wordt, mag meteen weg. Uitzonderingen: drachtig (weg na de bevalling) of in een PowerHouse-team (blijft tot de vervanger klaar is).
+  - Een dekhengst blijft tot zijn vervanger klaar is.
+
 ## Versie 2026-12-23a
 
 - Nieuw (optie): **Stalplan per stam**. Zet het aan bij ⚙️ Instellingen → 👁️ Weergave → Stalplan per ras → Per stam.
