@@ -1,6 +1,11 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-26b
+
+- Fase-plan, Afbouwen: nieuwe keuze "Eén merrie per stam houden (hoogste SDG)": de app houdt van elke stam de merrie met het hoogste SDG; de rest van het ras mag weg (drachtige merries na hun veulen).
+- Fase-plan, Afbouwen: nieuwe keuze "Hengsten houden (hoogste SDG)", 0 tot 3: de app houdt zoveel hengsten met het hoogste SDG, als dekhengst voor anderen.
+
 ## Versie 2026-12-26a
 
 - Namen: bij een ras zonder thema kun je weer een thema toevoegen. Er staat nu een knop "+ Nieuw thema", en het keuzelijstje begint met "– kies –", zodat "+ nieuw thema" kiezen ook werkt.
