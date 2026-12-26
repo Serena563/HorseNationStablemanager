@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-26a
+
+- Namen: bij een ras zonder thema kun je weer een thema toevoegen. Er staat nu een knop "+ Nieuw thema", en het keuzelijstje begint met "– kies –", zodat "+ nieuw thema" kiezen ook werkt.
+
 ## Versie 2026-12-23l
 
 - Dekplanner per ras: rechts nu een korte hengstenlijst, één regel per hengst (eigen of buiten met dekgeld, verwacht veulen, inteelt, Gedekt). De keuzes (sorteren, alleen eigen ras, familie verbergen, maximaal dekgeld) staan in een klein vak onder de merries. Geen lange uitleg meer in dit scherm; werkt ook op een smal scherm.
