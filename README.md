@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-28a
+
+- Plakken van Mijn stal: Horse Nation zet de kleur van een paard nu op een eigen regel onder de niveaus. De app las die kleur als status en de gezondheid (100, 85, 70) als groepsnaam, waardoor paarden in groepen als "100" en "Gedekt" belandden. Dat is opgelost.
+
 ## Versie 2026-12-26b
 
 - Fase-plan, Afbouwen: nieuwe keuze "Eén merrie per stam houden (hoogste SDG)": de app houdt van elke stam de merrie met het hoogste SDG; de rest van het ras mag weg (drachtige merries na hun veulen).
