@@ -1,6 +1,10 @@
 # Horse Nation Stalmanager
 
 
+## Versie 2026-12-30a
+
+- Plakken van Merrie dekken: werkt nu ook voor rassen met kleurgenetica (zoals de Falabella). Daar staat de kleur naast de naam, de genen op de regel eronder en S/D/G op een eigen regel. De oude vorm blijft ook werken. De app bewaart bij die hengsten meteen de kleur en de genen.
+
 ## Versie 2026-12-28a
 
 - Plakken van Mijn stal: Horse Nation zet de kleur van een paard nu op een eigen regel onder de niveaus. De app las die kleur als status en de gezondheid (100, 85, 70) als groepsnaam, waardoor paarden in groepen als "100" en "Gedekt" belandden. Dat is opgelost.
